@@ -1,0 +1,2930 @@
+[
+ {
+  "id": 0,
+  "text": "This character’s [Explosive] deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 1,
+  "text": "This character’s [Penetrate] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 2,
+  "text": "This character’s [Break] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 3,
+  "text": "Defeating a wave of enemies restores x cost. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 4,
+  "text": "Defeating a wave of enemies heals all allies for x% of their Max HP. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 5,
+  "text": "Defeating a wave of enemies restores x% of this character’s Max HP. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 6,
+  "text": "Defeating a wave of enemies increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "1%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 7,
+  "text": "Defeating a wave of enemies increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "1%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 8,
+  "text": "Defeating an enemy restores x Cost. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 9,
+  "text": "Defeating an enemy restores x% of this character’s Max HP. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 10,
+  "text": "Defeating an enemy increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 11,
+  "text": "Defeating an enemy increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 12,
+  "text": "This character’s [Penetrate] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 13,
+  "text": "This character’s [Break] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 14,
+  "text": "Defeating a wave of enemies restores x Cost. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 15,
+  "text": "Defeating a wave of enemies heals all allies for x% of their Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 16,
+  "text": "Defeating a wave of enemies restores x% of this character’s Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 17,
+  "text": "Defeating a wave of enemies increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "1%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 18,
+  "text": "Defeating a wave of enemies increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "1%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 19,
+  "text": "Defeating an enemy restores x Cost. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 20,
+  "text": "Defeating an enemy restores x% of this character’s Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 21,
+  "text": "Defeating an enemy increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 22,
+  "text": "Defeating an enemy increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 23,
+  "text": "This character’s [Explosive] deals x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 24,
+  "text": "This character’s [Mech Units] deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 25,
+  "text": "This character’s [Penetrate] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 26,
+  "text": "This character’s [Break] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 27,
+  "text": "Defeating a wave of enemies restores x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 28,
+  "text": "Defeating a wave of enemies heals all allies for x% of their Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 29,
+  "text": "Defeating a wave of enemies restores x% of this character’s Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 30,
+  "text": "Defeating a wave of enemies increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "1%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 31,
+  "text": "Defeating a wave of enemies increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "1%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 32,
+  "text": "Defeating an enemy restores x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 33,
+  "text": "Defeating an enemy restores x% of this character’s Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 34,
+  "text": "Defeating an enemy increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 35,
+  "text": "Defeating an enemy increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "B.C.R.L",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 36,
+  "text": "Gains a x% ATK bonus at the start of battle. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 37,
+  "text": "Gains a x% DEF bonus at the start of battle. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 38,
+  "text": "This character’s [Ricochet] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 39,
+  "text": "This character’s [Slash] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 40,
+  "text": "This character’s [Scorch] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 41,
+  "text": "This character’s [Rend] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 42,
+  "text": "Whenever this character gains [Invisible], increases DEF by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "0.3%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 43,
+  "text": "Whenever this character gains [Invisible], increases ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Night Chain",
+  "min": "0.3%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 44,
+  "text": "Gains a x% ATK bonus at the start of battle. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 45,
+  "text": "Gains a x% DEF bonus at the start of battle. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 46,
+  "text": "Gains [Invincible] for x seconds at the start of battle. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "1",
+  "max": "3",
+  "hasValue": true
+ },
+ {
+  "id": 47,
+  "text": "Gains [Invisible] for x seconds at the start of battle. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "1",
+  "max": "3",
+  "hasValue": true
+ },
+ {
+  "id": 48,
+  "text": "Gains [Hyperarmor] for x seconds at the start of battle. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "2",
+  "max": "5",
+  "hasValue": true
+ },
+ {
+  "id": 49,
+  "text": "This character’s [Ricochet] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 50,
+  "text": "This character’s [Slash] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 51,
+  "text": "This character’s [Scorch] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 52,
+  "text": "This character’s [Rend] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 53,
+  "text": "Whenever this character gains [Invisible], increases DEF by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "0.3%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 54,
+  "text": "Whenever this character gains [Invisible], increases ATK by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Night Chain",
+  "min": "0.3%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 55,
+  "text": "Gains a x% ATK bonus at the start of battle. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 56,
+  "text": "Gains a x% DEF bonus at the start of battle. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 57,
+  "text": "Gains [Invincible] for x seconds at the start of battle. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "1",
+  "max": "3",
+  "hasValue": true
+ },
+ {
+  "id": 58,
+  "text": "Gains [Invisible] for x seconds at the start of battle. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "1",
+  "max": "3",
+  "hasValue": true
+ },
+ {
+  "id": 59,
+  "text": "Gains [Hyperarmor] for x seconds at the start of battle. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "2",
+  "max": "5",
+  "hasValue": true
+ },
+ {
+  "id": 60,
+  "text": "Gains x more Cost at the start of battle. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "0.5",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 61,
+  "text": "This character’s [Ricochet] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 62,
+  "text": "This character’s [Slash] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 63,
+  "text": "This character’s [Scorch] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 64,
+  "text": "This character’s [Rend] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 65,
+  "text": "Whenever this character gains [Invisible], increases DEF by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "0.3%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 66,
+  "text": "Whenever this character gains [Invisible], increases ATK by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Night Chain",
+  "min": "0.3%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 67,
+  "text": "This character’s [Familiar] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 68,
+  "text": "This character’s [Corrupt] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 69,
+  "text": "This character’s [Injure] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 70,
+  "text": "Using a [Strange Spark] increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 71,
+  "text": "[Shadowcraft] deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 72,
+  "text": "[Strange Spark] deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 73,
+  "text": "[Nova], [Elemental Nova], and [Supernova] deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 74,
+  "text": "Whenever this character triggers [Luxrupt], increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 75,
+  "text": "Whenever this character triggers [Luxplinter], increases this character's DEF by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 76,
+  "text": "This character’s [Familiar] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 77,
+  "text": "This character’s [Corrupt] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 78,
+  "text": "This character’s [Injure] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 79,
+  "text": "[Shadowcraft] heals this character for x% of the damage dealt. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 80,
+  "text": "[Strange Spark] deals x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 81,
+  "text": "Whenever a Blue card is played, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "1%",
+  "max": "1.5%",
+  "hasValue": true
+ },
+ {
+  "id": 82,
+  "text": "Whenever a Green card is played, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "1%",
+  "max": "1.5%",
+  "hasValue": true
+ },
+ {
+  "id": 83,
+  "text": "Whenever a Purple card is played, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "1%",
+  "max": "1.5%",
+  "hasValue": true
+ },
+ {
+  "id": 84,
+  "text": "Whenever this character triggers [Luxrupt], increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 85,
+  "text": "Whenever this character triggers [Luxplinter], increases this character's DEF by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 86,
+  "text": "Using a [Strange Spark] increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 87,
+  "text": "When using a [Familiar] card, gains x Cost. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1",
+  "max": "0.2",
+  "hasValue": true
+ },
+ {
+  "id": 88,
+  "text": "Restores x% of Max HP per second. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 89,
+  "text": "This character’s [Familiar] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 90,
+  "text": "This character’s [Corrupt] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 91,
+  "text": "This character’s [Injure] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 92,
+  "text": "[Strange Spark] deals x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 93,
+  "text": "[Shadowcraft] deals x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 94,
+  "text": "[Nova], [Elemental Nova], and [Supernova] deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 95,
+  "text": "[Shadowcraft] heals this character for x% of the damage dealt. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 96,
+  "text": "[Strange Spark] heals this character for x% of the damage dealt. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 97,
+  "text": "Whenever a Blue card is played, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "1%",
+  "max": "1.5%",
+  "hasValue": true
+ },
+ {
+  "id": 98,
+  "text": "Whenever a Green card is played, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "1%",
+  "max": "1.5%",
+  "hasValue": true
+ },
+ {
+  "id": 99,
+  "text": "Whenever a Purple card is played, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "1%",
+  "max": "1.5%",
+  "hasValue": true
+ },
+ {
+  "id": 100,
+  "text": "Whenever a Yellow card is played, grants a x% chance to draw a card. The trigger rate stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 101,
+  "text": "Whenever a Yellow card is played, restores x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 102,
+  "text": "Whenever this character triggers [Luxrupt], increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 103,
+  "text": "Whenever this character triggers [Luxplinter], increases this character's DEF by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 104,
+  "text": "Using a [Strange Spark] increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 105,
+  "text": "When using a [Familiar] card, gains x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1",
+  "max": "0.2",
+  "hasValue": true
+ },
+ {
+  "id": 106,
+  "text": "Restores x% of Max HP per second. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Mundus Empire",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 107,
+  "text": "Increases ATK by x% when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 108,
+  "text": "Increases DEF by x% when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 109,
+  "text": "Deals x% more [Erode] DMG. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Source Citadel",
+  "min": "10%",
+  "max": "25%",
+  "hasValue": true
+ },
+ {
+  "id": 110,
+  "text": "Using [Discard] action restores x Cost. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 111,
+  "text": "[Black 8] deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Source Citadel",
+  "min": "10%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 112,
+  "text": "Increases ATK by x% when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 113,
+  "text": "Increases DEF by x% when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 114,
+  "text": "Deals x% more [Erode] DMG. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Source Citadel",
+  "min": "10%",
+  "max": "25%",
+  "hasValue": true
+ },
+ {
+  "id": 115,
+  "text": "Using [Discard] action restores x% HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Source Citadel",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 116,
+  "text": "Whenever a [Shadowcraft] is generated, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Source Citadel",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 117,
+  "text": "Whenever a Black card is generated, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Source Citadel",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 118,
+  "text": "Increases ATK by x% when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 119,
+  "text": "Increases DEF by x% when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.5%",
+  "max": "1%",
+  "hasValue": true
+ },
+ {
+  "id": 120,
+  "text": "Using [Discard] action restores x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 121,
+  "text": "Using [Discard] action restores x% HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 122,
+  "text": "Deals x% more [Erode] DMG. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "10%",
+  "max": "25%",
+  "hasValue": true
+ },
+ {
+  "id": 123,
+  "text": "[Black 8] deals x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "10%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 124,
+  "text": "Reduces the cooldown of [Discard] action by x seconds. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "0.4",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 125,
+  "text": "This character’s [Wave] deals x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 126,
+  "text": "Whenever a [Shadowcraft] is generated, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 127,
+  "text": "Whenever a Black card is generated, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Source Citadel",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 128,
+  "text": "Gains x Cost when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Anita",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 129,
+  "text": "[Magnetize] inflicted by this character last for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Anita",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 130,
+  "text": "[Paralysis] inflicted by this character lasts for x second longer. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Anita",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 131,
+  "text": "This character’s [Drone] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Anita",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 132,
+  "text": "Using a [Drone] card increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 133,
+  "text": "Using a [Drone] card increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 134,
+  "text": "Gains x Cost when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 135,
+  "text": "Heals this character for x% of Max HP when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "2%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 136,
+  "text": "This character’s [Drone] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 137,
+  "text": "Using a [Drone] card increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 138,
+  "text": "Using a [Drone] card increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 139,
+  "text": "[Magnetize] inflicted by this character last for x seconds longer. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 140,
+  "text": "Whenever a Shield is generated, increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 141,
+  "text": "When this character’s Shield expires, restores x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Anita",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 142,
+  "text": "Gains x Cost when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "0.2",
+  "max": "0.3",
+  "hasValue": true
+ },
+ {
+  "id": 143,
+  "text": "[Magnetize] inflicted by this character last for x seconds longer. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 144,
+  "text": "[Paralysis] inflicted by this character lasts for x second longer. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 145,
+  "text": "Heals this character for x% of Max HP when using a [Leader Skill]. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "2%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 146,
+  "text": "This character’s [Drone] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 147,
+  "text": "This character’s [Drone] lasts for x second longer. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 148,
+  "text": "Whenever a Shield is generated, increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 149,
+  "text": "When this character’s Shield expires, restores x% of Max HP. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 150,
+  "text": "Using a [Drone] card increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 151,
+  "text": "Using a [Drone] card increases this character’s DEF by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Anita",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 152,
+  "text": "This character’s [Moemoe] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 153,
+  "text": "This character’s [Sleep] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 154,
+  "text": "This character’s [Confuse] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 155,
+  "text": "This character’s [Fetter] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 156,
+  "text": "This character’s [Imprison] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 157,
+  "text": "This character’s [Berserk] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 158,
+  "text": "This character’s [Curse] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 159,
+  "text": "Whenever this character inflicts [Wildfire], restores x Cost. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 160,
+  "text": "Whenever this character inflicts [Freeze], restores x Cost. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 161,
+  "text": "Whenever this character inflicts [Bolt], restores x Cost. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 162,
+  "text": "Using [Discard] action increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 163,
+  "text": "This character’s [Confuse] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 164,
+  "text": "This character’s [Fetter] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 165,
+  "text": "This character’s [Imprison] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 166,
+  "text": "This character’s [Berserk] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 167,
+  "text": "This character’s [Curse] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 168,
+  "text": "Whenever this character inflicts [Wildfire], restores x Cost. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 169,
+  "text": "Whenever this character inflicts [Freeze], restores x Cost. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 170,
+  "text": "Whenever this character inflicts [Bolt], restores x Cost. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 171,
+  "text": "Using [Discard] action increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "armor"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 172,
+  "text": "This character’s [Moemoe] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 173,
+  "text": "This character’s [Sleep] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 174,
+  "text": "This character’s [Confuse] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 175,
+  "text": "This character’s [Fetter] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 176,
+  "text": "This character’s [Imprison] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 177,
+  "text": "This character’s [Berserk] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 178,
+  "text": "This character’s [Curse] cards deal x% more damage. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 179,
+  "text": "Whenever this character inflicts [Wildfire], restores x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 180,
+  "text": "Whenever this character inflicts [Freeze], restores x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 181,
+  "text": "Whenever this character inflicts [Bolt], restores x Cost. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "0.05",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 182,
+  "text": "Using [Discard] action increases this character’s ATK by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "Turbulent Sea",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 183,
+  "text": "Increases ATK by x. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "10",
+  "max": "30",
+  "hasValue": true
+ },
+ {
+  "id": 184,
+  "text": "Increases DEF by x. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "10",
+  "max": "30",
+  "hasValue": true
+ },
+ {
+  "id": 185,
+  "text": "Increases Max HP by x. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1000",
+  "max": "3000",
+  "hasValue": true
+ },
+ {
+  "id": 186,
+  "text": "Increases ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 187,
+  "text": "Increases DEF by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 188,
+  "text": "Increases Max HP by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 189,
+  "text": "[Basic Attack] speed increases by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 190,
+  "text": "[Flare] and [Detonate] inflicted by this character deal x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "10%",
+  "max": "25%",
+  "hasValue": true
+ },
+ {
+  "id": 191,
+  "text": "[Ignite], [Blaze], [Wildfire] and [Inferno] inflicted by this character deals x% more burning damage per second. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 192,
+  "text": "[Ignite], [Blaze], [Wildfire] and [Inferno] inflicted by this character last for x second longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 193,
+  "text": "[Electrify] inflicted by this character has a x% better chance to trigger. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 194,
+  "text": "[Electrify], [Lightning], [Thunder], and [Bolt] inflicted by this character deals x% more Lighting DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 195,
+  "text": "[Chill], [Freeze], and [Megafreeze] inflicted by this character last for x second longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 196,
+  "text": "[Stun] inflicted by this character lasts for x second longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 197,
+  "text": "[Sleep] inflicted by this character lasts for x second longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 198,
+  "text": "[Injure] inflicted by this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 199,
+  "text": "[Corrupt] inflicted by this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 200,
+  "text": "[Fetter] and [Imprison] inflicted by this character last for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 201,
+  "text": "[Curse] inflicted by this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 202,
+  "text": "[Confuse] inflicted by this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 203,
+  "text": "[Moemoe] inflicted by this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 204,
+  "text": "[Slash] inflicted by this character deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "8%",
+  "max": "20%",
+  "hasValue": true
+ },
+ {
+  "id": 205,
+  "text": "[Rend] inflicted by this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 206,
+  "text": "[Rend] inflicted by this character deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "7%",
+  "max": "19%",
+  "hasValue": true
+ },
+ {
+  "id": 207,
+  "text": "[Scorch] inflicted by this character triggers x more times. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 208,
+  "text": "[Scorch] inflicted by this character deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "7%",
+  "max": "19%",
+  "hasValue": true
+ },
+ {
+  "id": 209,
+  "text": "[Chill] inflicted by this character has a x% better chance to [Freeze] the target.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1%",
+  "max": "2%",
+  "hasValue": true
+ },
+ {
+  "id": 210,
+  "text": "[Berserk] on this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 211,
+  "text": "All [Ignite] effects on this character last for x seconds shorter. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 212,
+  "text": "All [Chill] effects on this character last for x seconds shorter. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 213,
+  "text": "All [Stun] effects on this character last for x seconds shorter. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "0.5",
+  "max": "0.5",
+  "hasValue": true
+ },
+ {
+  "id": 214,
+  "text": "Deals x% more healing. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 215,
+  "text": "Upon taking lethal damage, draws x card. This effect can trigger only once.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 216,
+  "text": "Upon taking lethal damage, restores x% of Max HP.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "10%",
+  "hasValue": true
+ },
+ {
+  "id": 217,
+  "text": "Upon taking lethal damage, gains [Invincible] for x seconds. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 218,
+  "text": "Whenever a card is discarded, increases this character's DEF by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 219,
+  "text": "Whenever a card is discarded, increases this character's ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "0.1%",
+  "max": "0.3%",
+  "hasValue": true
+ },
+ {
+  "id": 220,
+  "text": "Whenever this character’s skill card is used, gains [Hyperarmor] for x second. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 221,
+  "text": "When attacked, this character has a x% chance to [Block] the incoming attack and nullify the incoming damage. The trigger rate stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 222,
+  "text": "Increases final DMG dealt by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 223,
+  "text": "Whenever this character’s Red card is used, increases ATK by x%. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "0.2%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 224,
+  "text": "Whenever this character’s Red card is used, increases [Basic Attack] speed by x%, up to a maximum of 100%.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 225,
+  "text": "Deals x% more Frost DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 226,
+  "text": "Deals x% more Electro DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 227,
+  "text": "Deals x% more Reverb DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 228,
+  "text": "Deals x% more Fire DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 229,
+  "text": "Deals x% more Physical DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 230,
+  "text": "Deals x% more Reverengy DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 231,
+  "text": "[Basic Attack] deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 232,
+  "text": "Reduces final DMG taken by x%. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 233,
+  "text": "[Invisible] on this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 234,
+  "text": "[Invincible] on this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "1",
+  "hasValue": true
+ },
+ {
+  "id": 235,
+  "text": "[Hyperarmor] on this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 236,
+  "text": "[Block] on this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "2",
+  "hasValue": true
+ },
+ {
+  "id": 237,
+  "text": "[Shield] on this character lasts for x seconds longer. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1",
+  "max": "3",
+  "hasValue": true
+ },
+ {
+  "id": 238,
+  "text": "Increases this character’s [Shield] durability by x%. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 239,
+  "text": "Receives x% more healing. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "5%",
+  "max": "15%",
+  "hasValue": true
+ },
+ {
+  "id": 240,
+  "text": "When this character’s [Block] expires, restores x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 241,
+  "text": "When this character’s [Invisible] expires, restores x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 242,
+  "text": "When this character’s [Invincible] expires, restores x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 243,
+  "text": "When this character’s [Hyperarmor] expires, restores x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 244,
+  "text": "When this character’s [Sleep] expires, restores x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "2%",
+  "max": "3%",
+  "hasValue": true
+ },
+ {
+  "id": 245,
+  "text": "Whenever a card is discarded, heals this character for x% of Max HP. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 246,
+  "text": "Whenever this character’s skill card is used, restores x% of Max HP.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1%",
+  "max": "1.5%",
+  "hasValue": true
+ },
+ {
+  "id": 247,
+  "text": "Whenever this character’s Blue card is used, increases DEF by x%. This effect stacks.",
+  "slots": [
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "0.2%",
+  "max": "0.5%",
+  "hasValue": true
+ },
+ {
+  "id": 248,
+  "text": "[Slash] inflicted by this character deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "10%",
+  "max": "25%",
+  "hasValue": true
+ },
+ {
+  "id": 249,
+  "text": "[Rend] inflicted by this character deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "10%",
+  "max": "25%",
+  "hasValue": true
+ },
+ {
+  "id": 250,
+  "text": "[Scorch] inflicted by this character deals x% more damage. This effect stacks.",
+  "slots": [
+   "weapon",
+   "armor",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "20%",
+  "max": "50%",
+  "hasValue": true
+ },
+ {
+  "id": 251,
+  "text": "Deals x% more Lux DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 252,
+  "text": "Deals x% more Sonic DMG. This effect stacks.",
+  "slots": [
+   "weapon",
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "3%",
+  "max": "5%",
+  "hasValue": true
+ },
+ {
+  "id": 253,
+  "text": "Cards in your hand are replenished x seconds faster. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "0.1",
+  "max": "0.1",
+  "hasValue": true
+ },
+ {
+  "id": 254,
+  "text": "Restores x Cost per second. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "0.01",
+  "max": "0.02",
+  "hasValue": true
+ },
+ {
+  "id": 255,
+  "text": "Increases this character’s all trigger rates by x%. This effect stacks.",
+  "slots": [
+   "accessory"
+  ],
+  "faction": "General",
+  "min": "1%",
+  "max": "5%",
+  "hasValue": true
+ }
+]

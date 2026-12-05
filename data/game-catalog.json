@@ -1,0 +1,1820 @@
+{
+  "characters": {
+    "10000004": {
+      "name": "Katas",
+      "rarity": "SSR",
+      "identity": "Source Citadel: Defense Nexus Member",
+      "ability": "Pyromancy"
+    },
+    "10000025": {
+      "name": "Julian",
+      "rarity": "R",
+      "identity": "B.C.R.L.: Team Ratel Vice-captain",
+      "ability": "None"
+    },
+    "10000027": {
+      "name": "Haruka",
+      "rarity": "R",
+      "identity": "COLUMBA: Repair Technician",
+      "ability": "None"
+    },
+    "10000031": {
+      "name": "Joshua",
+      "rarity": "SSR",
+      "identity": "Source Citadel: Angel",
+      "ability": "Unknown"
+    },
+    "10000032": {
+      "name": "Nicola",
+      "rarity": "SSR",
+      "identity": "Gardener: Head of Energy Research Institute",
+      "ability": "Mind Palace"
+    },
+    "10000034": {
+      "name": "Hayabusa",
+      "rarity": "SSR",
+      "identity": "Night Chains: Executor",
+      "ability": "Remote Control"
+    },
+    "10000035": {
+      "name": "Dustin",
+      "rarity": "SSR",
+      "identity": "Source Citadel: Combat Vanguard",
+      "ability": "Prairie Blaze"
+    },
+    "10000047": {
+      "name": "Valentine",
+      "rarity": "SR",
+      "identity": "Source Citadel: Scribe",
+      "ability": "Memory Enhancement"
+    },
+    "10000051": {
+      "name": "Arina",
+      "rarity": "SSR",
+      "identity": "Night Chains: Waiter",
+      "ability": "Multiple Mirror Images"
+    },
+    "10000052": {
+      "name": "Nabi",
+      "rarity": "SR",
+      "identity": "",
+      "ability": "None"
+    },
+    "10000053": {
+      "name": "Yer",
+      "rarity": "SR",
+      "identity": "Gardener Researcher",
+      "ability": "Memory Enhancement"
+    },
+    "10000054": {
+      "name": "Margiela",
+      "rarity": "SSR",
+      "identity": "Night Chains: Clothing Store Owner",
+      "ability": "Elemental Arcana"
+    },
+    "10000055": {
+      "name": "Livia",
+      "rarity": "SR",
+      "identity": "COLUMBA: Train Assistant",
+      "ability": "Ability Mimicry"
+    },
+    "10000059": {
+      "name": "Connor",
+      "rarity": "SSR",
+      "identity": "Mandus Empire: Freelance Mercenary",
+      "ability": "Morphic Field Shield"
+    },
+    "10000060": {
+      "name": "Tara",
+      "rarity": "R",
+      "identity": "Mandus Empire: Adventure Team Member",
+      "ability": "Communing with Eagles"
+    },
+    "10000062": {
+      "name": "Solum",
+      "rarity": "R",
+      "identity": "Night Chains: Regular Employee",
+      "ability": "Consciousness Transfer"
+    },
+    "10000063": {
+      "name": "Mhar",
+      "rarity": "SR",
+      "identity": "Night Chains: Hotel Waiter",
+      "ability": "Breath Concealment"
+    },
+    "10000064": {
+      "name": "Cecil",
+      "rarity": "SR",
+      "identity": "Night Chains: Researcher",
+      "ability": "Scent Perception and Manipulation"
+    },
+    "10000065": {
+      "name": "Reika",
+      "rarity": "R",
+      "identity": "B.C.R.L.: Team Meerkat Demolitionist",
+      "ability": "None"
+    },
+    "10000068": {
+      "name": "Desiree",
+      "rarity": "SR",
+      "identity": "COLUMBA: Guard Crew",
+      "ability": "Hawk-Eye Vision"
+    },
+    "10000069": {
+      "name": "Charlotte",
+      "rarity": "SSR",
+      "identity": "Mandus Empire: Knight's Hall",
+      "ability": "Physical Enhancement"
+    },
+    "10000071": {
+      "name": "Aoba",
+      "rarity": "SR",
+      "identity": "Night Chains: Personal Guard",
+      "ability": "None"
+    },
+    "10000072": {
+      "name": "Nayuta",
+      "rarity": "SSR",
+      "identity": "Source Citadel: Defense Nexus Member",
+      "ability": "Visual Deception"
+    },
+    "10000094": {
+      "name": "Sommer",
+      "rarity": "SSR",
+      "identity": "Citadel Member",
+      "ability": "Pain Synesthesia"
+    },
+    "10000095": {
+      "name": "Dorothy",
+      "rarity": "SSR",
+      "identity": "B.C.R.L.: Team Ratel Demolitionist",
+      "ability": "None"
+    },
+    "10000101": {
+      "name": "Kaleya",
+      "rarity": "SR",
+      "identity": "Gardener: Pioneer",
+      "ability": "Directional Anchoring"
+    },
+    "10000110": {
+      "name": "Lin",
+      "rarity": "SR",
+      "identity": "Night Chains: Executor",
+      "ability": "Electric Manipulation"
+    },
+    "10000111": {
+      "name": "Galore",
+      "rarity": "R",
+      "identity": "Mandus Empire: Pet Store Owner",
+      "ability": "Deceptive Maneuver"
+    },
+    "10000112": {
+      "name": "Ganya",
+      "rarity": "SR",
+      "identity": "B.C.R.L.: Team Meerkat Captain",
+      "ability": "None"
+    },
+    "10000124": {
+      "name": "Akira",
+      "rarity": "SR",
+      "identity": "Gardener: Pioneer",
+      "ability": "Congealed Snow"
+    },
+    "10000134": {
+      "name": "Eliot",
+      "rarity": "R",
+      "identity": "COLUMBA: Guard Crew",
+      "ability": "None"
+    },
+    "10000139": {
+      "name": "Caroline",
+      "rarity": "SSR",
+      "identity": "Gardener: Pathfinder",
+      "ability": "Sixth Sense"
+    },
+    "10000145": {
+      "name": "Lissandra",
+      "rarity": "SSR",
+      "identity": "Honorary Herald of Source Citadel: Defense Nexus",
+      "ability": "No Information"
+    },
+    "10000153": {
+      "name": "Yoiduki",
+      "rarity": "SR",
+      "identity": "Night Chains: Night Chains Lesage Overseer",
+      "ability": "None"
+    },
+    "10000154": {
+      "name": "Ilona",
+      "rarity": "SSR",
+      "identity": "B.C.R.L.: Team Meerkat Sniper",
+      "ability": "None"
+    },
+    "10000156": {
+      "name": "Shizuru",
+      "rarity": "R",
+      "identity": "B.C.R.L.: Team Ratel Captain",
+      "ability": "None"
+    },
+    "10000157": {
+      "name": "Arcana",
+      "rarity": "R",
+      "identity": "Mandus Empire: Adventure Team Captain",
+      "ability": "Unknown"
+    },
+    "10000159": {
+      "name": "Excalibur BOX",
+      "rarity": "R",
+      "identity": "COLUMBA: Vehicle Assistant",
+      "ability": "None"
+    },
+    "10000160": {
+      "name": "Flan",
+      "rarity": "R",
+      "identity": "COLUMBA: Guard Crew",
+      "ability": "None"
+    },
+    "10000170": {
+      "name": "Karen",
+      "rarity": "R",
+      "identity": "B.C.R.L.: Team Ratel Member",
+      "ability": "None"
+    },
+    "10000254": {
+      "name": "Shire",
+      "rarity": "SSR",
+      "identity": "Turbulent Sea – Deputy Chief of P.U.S. (self-proclaimed)",
+      "ability": "Talking with gooses?"
+    },
+    "10000270": {
+      "name": "Heinrich",
+      "rarity": "SR",
+      "identity": "B.C.R.L. – Shoggolith City C.R.B.S.E. Agency Administrator",
+      "ability": "No Access"
+    },
+    "10000276": {
+      "name": "Tennie",
+      "rarity": "SSR",
+      "identity": "Gardener – Armed Train Technician",
+      "ability": "None"
+    },
+    "10000297": {
+      "name": "Reeva",
+      "rarity": "SSR",
+      "identity": "恶魔捕手（自称）",
+      "ability": "“恶魔捕捉”"
+    },
+    "10000298": {
+      "name": "Stella",
+      "rarity": "SSR",
+      "identity": "Gardener Researcher",
+      "ability": "Iridescent Inspiration"
+    },
+    "10000299": {
+      "name": "Rachel",
+      "rarity": "R",
+      "identity": "B.C.R.L.: Team Meerkat Member",
+      "ability": "None"
+    },
+    "10000300": {
+      "name": "Fenia",
+      "rarity": "SR",
+      "identity": "Source Citadel: Defense Nexus Member",
+      "ability": "Crisis Instinct"
+    },
+    "10000335": {
+      "name": "Yejue",
+      "rarity": "SR",
+      "identity": "Gardener: Pathfinder",
+      "ability": "None"
+    },
+    "10000352": {
+      "name": "Suen",
+      "rarity": "SSR",
+      "identity": "Source Citadel: Defense Nexus",
+      "ability": "Recovery & Physical Enhancement"
+    },
+    "10000372": {
+      "name": "Anfiya",
+      "rarity": "SSR",
+      "identity": "Intern Gardener",
+      "ability": "Mind Palace, Communication with Chaos Remains (Self-proclaimed)"
+    },
+    "10000387": {
+      "name": "Achiwa",
+      "rarity": "SR",
+      "identity": "Gardener: Pioneer",
+      "ability": "Physical Enhancement"
+    },
+    "10000388": {
+      "name": "Wensheng",
+      "rarity": "SSR",
+      "identity": "Night Chains: Safety Director",
+      "ability": "Ice Formation"
+    },
+    "10000389": {
+      "name": "Rina Von",
+      "rarity": "SR",
+      "identity": "Source Citadel: Administrative Director",
+      "ability": "Mental Endurance"
+    },
+    "10000408": {
+      "name": "Box",
+      "rarity": "N",
+      "identity": "COLUMBA: Vehicle Assistant",
+      "ability": "None"
+    },
+    "10000409": {
+      "name": "Tobinezumi",
+      "rarity": "R",
+      "identity": "Night Chains: Ninja",
+      "ability": "None"
+    },
+    "10000414": {
+      "name": "Yamaarashi",
+      "rarity": "R",
+      "identity": "Night Chains: Private Detective",
+      "ability": "None"
+    },
+    "10000468": {
+      "name": "Shizuru the Summer Chaser",
+      "rarity": "SSR",
+      "identity": "B.C.R.L.: Team Ratel Captain",
+      "ability": "None"
+    },
+    "10000499": {
+      "name": "Jalhay",
+      "rarity": "SSR",
+      "identity": "Source Citadel – Subject",
+      "ability": "Unknown (███)"
+    },
+    "10000503": {
+      "name": "Ithos",
+      "rarity": "SSR",
+      "identity": "Source Citadel – Scholar of Ascension Faction",
+      "ability": "Perception Blocking"
+    },
+    "10000546": {
+      "name": "Ikoma",
+      "rarity": "SSR",
+      "identity": "无垠号临时乘员",
+      "ability": "待研究"
+    },
+    "10000572": {
+      "name": "Margiela The Stargazer",
+      "rarity": "SSR",
+      "identity": "黑月锁链·魔女",
+      "ability": "Elemental Arcana"
+    },
+    "10000573": {
+      "name": "Komugi",
+      "rarity": "SSR",
+      "identity": "铁盟·拖车驾驶员",
+      "ability": "None"
+    },
+    "10000607": {
+      "name": "Paladi",
+      "rarity": "SSR",
+      "identity": "B.C.R.L. – Rectification Center Administrator",
+      "ability": "None"
+    },
+    "10000615": {
+      "name": "Pelota",
+      "rarity": "SSR",
+      "identity": "Special Agent 'Gardener'",
+      "ability": "Ballie Force Field'"
+    },
+    "10000623": {
+      "name": "Ms.Gold",
+      "rarity": "R",
+      "identity": "COLUMBA: Guard Crew",
+      "ability": "None"
+    },
+    "10000624": {
+      "name": "Mumei",
+      "rarity": "SSR",
+      "identity": "无垠号临时乘员",
+      "ability": "待研究"
+    },
+    "10000632": {
+      "name": "Raziel The Reminisce",
+      "rarity": "SSR",
+      "identity": "Source Citadel - Mentor",
+      "ability": "Mind Walk"
+    },
+    "10000739": {
+      "name": "Verlaine",
+      "rarity": "SSR",
+      "identity": "Traveler",
+      "ability": "Hypnosis"
+    },
+    "10000748": {
+      "name": "Raziel",
+      "rarity": "SSR",
+      "identity": "·“Citadel - Angel (Failed Subject)",
+      "ability": "Mind Walk（To Be Reserched）"
+    },
+    "10000749": {
+      "name": "Ushana",
+      "rarity": "SSR",
+      "identity": "Citadel - Angel (Failed Subject)",
+      "ability": "“Sky-shatter”"
+    },
+    "10000796": {
+      "name": "Masaki",
+      "rarity": "SSR",
+      "identity": "The following content needs translation: Night Chains・Part…",
+      "ability": "The power of the witch"
+    },
+    "10000843": {
+      "name": "Chloe",
+      "rarity": "SSR",
+      "identity": "索思学会·“天使”、特别先导",
+      "ability": "超感知"
+    },
+    "10000854": {
+      "name": "Jessy＆Simon",
+      "rarity": "SSR",
+      "identity": "Colomba Trading Co.: Conductor",
+      "ability": "None"
+    },
+    "10000855": {
+      "name": "Ren",
+      "rarity": "SSR",
+      "identity": "Night Chains: Executor",
+      "ability": "恶意视界"
+    },
+    "10000890": {
+      "name": "Ikara",
+      "rarity": "SSR",
+      "identity": "曼杜斯帝国·萃境联盟成员",
+      "ability": "需查阅权限"
+    },
+    "10000920": {
+      "name": "Eliade",
+      "rarity": "SSR",
+      "identity": "园丁·导师",
+      "ability": "零度场域"
+    },
+    "10000941": {
+      "name": "Anethum",
+      "rarity": "SSR",
+      "identity": "园丁·导师",
+      "ability": "感知延伸"
+    },
+    "10000942": {
+      "name": "Slokai",
+      "rarity": "SSR",
+      "identity": "赛瑟尼克·枢纽（自称）",
+      "ability": "“神之手”（自称）"
+    },
+    "10000969": {
+      "name": "Lycagia",
+      "rarity": "SSR",
+      "identity": "铁盟·澄明数据中心铁安局负责人",
+      "ability": "强韧（亚人型）"
+    },
+    "10000979": {
+      "name": "Olivien",
+      "rarity": "SSR",
+      "identity": "无垠号·特殊合同护卫乘员",
+      "ability": "“专业女仆的秘密能力”"
+    },
+    "10001003": {
+      "name": "Helena",
+      "rarity": "SSR",
+      "identity": "旅行魔法师",
+      "ability": "宝石魔法"
+    },
+    "10001019": {
+      "name": "D-Ramis",
+      "rarity": "SSR",
+      "identity": "园丁·特殊人员",
+      "ability": "契痛印记"
+    },
+    "10001052": {
+      "name": "Chelsea",
+      "rarity": "SSR",
+      "identity": "索思学会·学者",
+      "ability": "自愈（经改造）"
+    },
+    "10001089": {
+      "name": "Carr",
+      "rarity": "SSR",
+      "identity": "コミティス国・奉星使",
+      "ability": ""
+    },
+    "10001092": {
+      "name": "Chen Shuxian",
+      "rarity": "SSR",
+      "identity": "アニタエネルギー・指導者",
+      "ability": ""
+    },
+    "10001157": {
+      "name": "Hecate",
+      "rarity": "SSR",
+      "identity": "コミティス国・最高仲裁官",
+      "ability": ""
+    },
+    "10001203": {
+      "name": "Vostok",
+      "rarity": "SSR",
+      "identity": "アニタ発射基地の実質的な管理責任者",
+      "ability": ""
+    },
+    "10001220": {
+      "name": "Katas Ignis",
+      "rarity": "SSR",
+      "identity": "（十数個の乱雑な称号の草案）",
+      "ability": "炎操"
+    },
+    "10001222": {
+      "name": "Tistar",
+      "rarity": "SSR",
+      "identity": "マンドゥス帝国・騎士屋さんのメンバー",
+      "ability": ""
+    },
+    "10001246": {
+      "name": "Rada",
+      "rarity": "SSR",
+      "identity": "鉄路同盟前哨基地責任者",
+      "ability": "無"
+    },
+    "10001266": {
+      "name": "Charlotte the Stillheart",
+      "rarity": "SSR",
+      "identity": "Owner of the Knight's Gear Store, Mandus Empire",
+      "ability": "Physical Enhancement"
+    },
+    "10001271": {
+      "name": "Shana",
+      "rarity": "SSR",
+      "identity": "フレイムヘイズ・炎髪灼眼の討ち手",
+      "ability": "非公開"
+    },
+    "10001314": {
+      "name": "Ruby",
+      "rarity": "SSR",
+      "identity": "Anita Energy Lab Weapon Technician",
+      "ability": "無"
+    },
+    "10001327": {
+      "name": "Teresa",
+      "rarity": "SSR",
+      "identity": "Quicksand Mercenary Corps · Mercenary",
+      "ability": "无"
+    },
+    "10001356": {
+      "name": "Dorothy Rosymorn",
+      "rarity": "SSR",
+      "identity": "B.C.R.L.: Team Ratel Demolitionist",
+      "ability": "None"
+    },
+    "10001357": {
+      "name": "Ilona Twilight",
+      "rarity": "SSR",
+      "identity": "B.C.R.L.: Sniper of Team Meerkat",
+      "ability": "None"
+    },
+    "10001377": {
+      "name": "Emilie",
+      "rarity": "SSR",
+      "identity": "Columba Chamber of Commerce · Ward",
+      "ability": "Fairyland Syndrome"
+    },
+    "10001383": {
+      "name": "Lanque",
+      "rarity": "SSR",
+      "identity": "Chief Arbitrator of Comitis",
+      "ability": "Adjudication"
+    },
+    "10001393": {
+      "name": "Meiqi",
+      "rarity": "SSR",
+      "identity": "Iron Union · Communications Soldier",
+      "ability": "None"
+    },
+    "10001478": {
+      "name": "Fenia the Dream Glimmer",
+      "rarity": "SSR",
+      "identity": "Source Citadel: Defense Nexus Member",
+      "ability": "Electromagnetic Manipulation"
+    },
+    "10001491": {
+      "name": "Arina the Fatal Allure",
+      "rarity": "SSR",
+      "identity": "Luoyu Village Student / ???? · ??",
+      "ability": "????"
+    },
+    "10001531": {
+      "name": "Akatsuki",
+      "rarity": "SSR",
+      "identity": "Black Moon Foundation employee",
+      "ability": "Sin Sight"
+    },
+    "10001533": {
+      "name": "Red Hood",
+      "rarity": "SSR",
+      "identity": "Traveler",
+      "ability": "Unknown"
+    },
+    "10001534": {
+      "name": "Alice",
+      "rarity": "SSR",
+      "identity": "???",
+      "ability": "Unknown"
+    }
+  },
+  "equipment": {
+    "11800001": {
+      "name": "Eye of Logos",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Discards your hand at the beginning of each combat.",
+      "source": "Wilderness Station – Rebis – Exchange"
+    },
+    "11800002": {
+      "name": "Blazefire Eroder",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Normal attacks have a 15% chance to Ignite the target.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800003": {
+      "name": "Ancient Polyhedron",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "There is a 30% chance that Shadowcraft will not consume Mana.",
+      "source": "ONEderland – Joshua – Exchange"
+    },
+    "11800006": {
+      "name": "Blue Illusion",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "每生成1个【护盾】，自身攻击力+0.5%，可叠加",
+      "source": "Anita Weapon Factory – Yer – Exchange"
+    },
+    "11800007": {
+      "name": "Kusa Ryujaku",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "每次自身造成【斩裂】时，自身攻击力+0.5%，可叠加",
+      "source": "Shoggolith City – Cecil – Exchange"
+    },
+    "11800008": {
+      "name": "Retraction Bomb MK 3",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "每次累计有33个【爆炸物】爆炸时，朝敌方场上空投1枚【缩退炸弹3号】，同时触发【燎原】\n炸弹的当量会随着累计爆炸物的数量上升，【缩退炸弹3号】为【爆炸物】",
+      "source": "B.C.R.L. Outpost – Dorothy – Exchange"
+    },
+    "11800009": {
+      "name": "Scorching Spike",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "When Ignition is inflicted 8 times or Searing Earth is inflicted 4 times, inflicts Prairie Blaze.",
+      "source": "Wilderness Station – Rebis – Exchange"
+    },
+    "11800011": {
+      "name": "Cactus Plate Armor",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "Playing a Green card with a cost of 2 or more restores 0.5 Mana.",
+      "source": "ONEderland – Ms. Gold – Exchange"
+    },
+    "11800012": {
+      "name": "RAM Cleansing Talisman",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "If there are no Blue cards in your skill deck, takes 15% less final damage.",
+      "source": "澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800013": {
+      "name": "Goose Launcher",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "造成【变萌】时，发射1枚【纷纷扰扰弹】，对范围内的敌方造成1段伤害，同时触发【混乱】，【纷纷扰扰弹】为爆炸物",
+      "source": "ONEderland – Ms. Gold – Exchange"
+    },
+    "11800014": {
+      "name": "Severe Punishment",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Deals 15% more fire damage.",
+      "source": "Rectification Center – Exchange Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800015": {
+      "name": "Celestial Electro Charm",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Discards a random card from your hand at the beginning of each battle. In return, all allies deal 10% more EM damage. This effect stacks.",
+      "source": "“澄明异闻奇谈”-活动商店; 澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800016": {
+      "name": "Fengshui Tactical Drone",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "每使用8张牌，自身攻击力或防御力+2%，上限50%",
+      "source": "“澄明异闻奇谈”-活动商店; 澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800017": {
+      "name": "Electro DS Wood Sword",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Whenever this character Slashes an enemy, also Electrifies them.",
+      "source": "Gate of Paradise' – Event Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800018": {
+      "name": "Octadragon Formation",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "For every 8 cards drawn, restores 0.8 Mana.",
+      "source": "“澄明异闻奇谈”-活动商店"
+    },
+    "11800019": {
+      "name": "Electro DS Wood Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "Takes 50% less Slash and Rending damage. Upon taking damage, this character has a 15% chance to inflict Thunderfall on the attacker.",
+      "source": "Gate of Paradise' – Event Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800020": {
+      "name": "Bone Dragon Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "受到的冰冻伤害降低15%，同时有30%概率免疫【冻结】效果",
+      "source": "Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800021": {
+      "name": "Reversed Mantle",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "每使用4张2费及以上蓝卡，抽1张牌，优先绿卡",
+      "source": "黑月游乐城-歌德-兑换"
+    },
+    "11800022": {
+      "name": "Confiscated Item No.113",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Reduces the cost of 5-cost and higher cards by 1.",
+      "source": "Rectification Center – Exchange Shop"
+    },
+    "11800024": {
+      "name": "Prohibited Crafts",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Normal attacks deal 25% more damage.",
+      "source": "Rectification Center – Exchange Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800027": {
+      "name": "Crimson Prophecy",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "将【蚀灭】/【裂蚀】造成伤害的5%回复自身生命值",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800028": {
+      "name": "Hunting Revolver",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Defeating a wave of enemies increases this character's Attack by 3%. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800029": {
+      "name": "Unbewusstes Probe",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Whenever you play a Red card of cost 3 or more, all enemies receive 3% less healing. This effect stacks up to a maximum of 75%.",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800030": {
+      "name": "Degenerate Blackrock",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Increases this character's final damage dealt by 10%. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Bounty Quest; Mander Mine C.R.B.S.E. Agency Bounty Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800031": {
+      "name": "Pulsar Ripple",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Upon using the leader skill, releases a pulse and makes all enemies take 1% more reverberation damage, stacking up to 5 times.",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800032": {
+      "name": "World Unity",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "All allies take 33% less final damage for the first 20 seconds of each combat. This effect stacks.",
+      "source": "B.C.R.L.'s Onduty Point Exchange Shop"
+    },
+    "11800033": {
+      "name": "Infinite Non-Probability Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "每60秒触发一次，角色受到伤害超过自身最大生命值33%时，免疫此次伤害",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800034": {
+      "name": "World Line β Box",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Draws a card whenever you encounter a wave of enemies, prioritizing this character's skill cards.",
+      "source": "Conductor First Sign-in Event – Day 7"
+    },
+    "11800035": {
+      "name": "A77 Space Pistol",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Playing a Red card increases this character's Normal Attack Speed by 5%, up to a maximum of 100%.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800036": {
+      "name": "Mass Projector",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Using the leader skill increases this character's Attack by 1.5%. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800037": {
+      "name": "Magic Wand",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Playing a Purple card has a 20% chance to restore 1 Mana. The trigger rate stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800038": {
+      "name": "NC Kunai",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Heartburn inflicted by this character deals 15% more damage. This effect stacks.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800039": {
+      "name": "Gardener Multi-Tool",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Playing a Red card increases this character's Attack by 0.5%. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800040": {
+      "name": "Grandfather Reactive Armor",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "开局将防御力最高的我方队友的5%攻击力转化为自身攻击力\n受到伤害时，将伤害的25%转移给防御力最高的我方队友",
+      "source": "开拓！海岛度假物语！兑换"
+    },
+    "11800041": {
+      "name": "Mega Magnet",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Upon using a 3-cost or higher Red or Blue card, adds 2 Red or Blue cards to your hand. This effect can only be triggered once.",
+      "source": "Cloud Bridge Base – Rye – Exchange"
+    },
+    "11800042": {
+      "name": "Electro DS Wood Amulet",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Upon taking damage, this character takes 40% less damage for the next 2 seconds. This effect can be triggered once every 6 seconds.",
+      "source": "Gate of Paradise' – Event Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800043": {
+      "name": "Hunting Knife",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Defeating a wave of enemies increases this character's Defense by 3%. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800044": {
+      "name": "High-Calorie Rations",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Defeating a wave of enemies restores 10% of this character's Max HP. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800045": {
+      "name": "Nuclear Radiation",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Whenever an enemy is killed, restores 1 Mana.",
+      "source": "Shoggolith City Reputation Level 15 Rewards"
+    },
+    "11800046": {
+      "name": "EX Energy Drink",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Defeating a wave of enemies restores 1 Mana. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800047": {
+      "name": "Frag Shell",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Your Explosive effects deal 10% more damage. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800048": {
+      "name": "Lucid Dream Fiber",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "Red cards heal this character for 2% of the damage dealt.",
+      "source": "B.C.R.L.'s Onduty Point Exchange Shop"
+    },
+    "11800049": {
+      "name": "Purple Dawn Armor",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "自身处于【隐形】状态时，使除自身外我方队友受到伤害降低10%",
+      "source": "Shoggolith City – Cecil – Exchange"
+    },
+    "11800050": {
+      "name": "Migawari Magatama",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Upon taking lethal damage, gains Invulnerability and Invisibility for 1 second and restores 60% of Max HP. This effect can only be triggered once.",
+      "source": "Ranshin City – City Reputation Level 15 Rewards"
+    },
+    "11800051": {
+      "name": "Lies Note",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "自身受到【引雷】时，回复0.1点费用",
+      "source": "Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800052": {
+      "name": "Elmo's Fire",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "生成【元素核·火】后，下1张带有【点燃】/【炽地】/【燎原】/【火海】词条的红卡伤害提高50%，可叠加",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800054": {
+      "name": "Healing Flak Suit",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "打出绿卡后，回复自身5%生命值",
+      "source": "Shoggolith City C.R.B.S.E. Agency Bounty Quest; Mander Mine C.R.B.S.E. Agency Bounty Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800055": {
+      "name": "Fireproof Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "受到的火焰伤害降低15%，同时有30%概率免疫【点燃】造成的伤害",
+      "source": "Shoggolith City C.R.B.S.E. Agency Bounty Quest; Mander Mine C.R.B.S.E. Agency Bounty Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800056": {
+      "name": "Rogue Ninja Headband",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "受到的物理伤害降低15%，同时有30%概率免疫【崩坏】效果",
+      "source": "澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800057": {
+      "name": "Insulated Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "受到的电磁伤害降低15%，同时有30%概率免疫【引雷】造成的伤害",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800058": {
+      "name": "Magic Resistant Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "受到的混响伤害降低15%，同时有30%概率免疫【变萌】效果",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800059": {
+      "name": "External Memory Matrix",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "每次最多受到最大生命值33%的伤害",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800060": {
+      "name": "Radiant Galaxy",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "从牌库抽到黑卡【负能】时，将其销毁，同时生成1张【新星】加入手牌",
+      "source": "Confluence Tower – Rina Von – Exchange"
+    },
+    "11800061": {
+      "name": "Oniland Staff",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "自身造成的混响伤害提高15%",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800062": {
+      "name": "Heavenly Exorcist",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "自身造成的物理伤害提高15%",
+      "source": "澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800063": {
+      "name": "Spectral Breaker",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "自身造成的电磁伤害提高15%",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800064": {
+      "name": "LN2 Injector",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "自身造成的冰冻伤害提高15%",
+      "source": "Shoggolith City C.R.B.S.E. Agency Bounty Quest; Mander Mine C.R.B.S.E. Agency Bounty Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800065": {
+      "name": "Nictar's Solution",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "自身造成的负能伤害提高15%",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800066": {
+      "name": "Ball Lightning",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "使用自身技能牌时，释放1个【穿透】敌方的小型球形闪电，每次命中造成1段伤害 ，同时触发【引雷】",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800067": {
+      "name": "Chladni Arc",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "自身【波】造成的伤害提高20%，可叠加",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800068": {
+      "name": "Mecha Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "将【斩裂】/【撕裂】造成伤害的5%回复自身生命值",
+      "source": "澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800078": {
+      "name": "Sealed Tetra-Calamities",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "每次使用带有【使魔】词条的卡牌时，回复自身3%生命值，场上每存在1只【使魔】，额外回复自身2%生命值，可叠加",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800079": {
+      "name": "Phoenix Down",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "我方【使魔】造成的伤害提高20%，场上每存在1只【使魔】，造成的伤害额外提高3%，上限50%",
+      "source": "“命运流转之夜”-奇迹扭蛋机"
+    },
+    "11800080": {
+      "name": "Enchanted Magic Stone",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "橙卡造成的伤害提高50%，弃牌区每有1张卡牌，造成的伤害额外提高1%",
+      "source": "雪金城城市声望15级奖励"
+    },
+    "11800081": {
+      "name": "Familiar Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "生命值上限+5%，场上每存在1只【使魔】，自身受到的最终伤害降低5%，上限35%",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800089": {
+      "name": "Infinite Incineration",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "开局移除1费用，我方全体造成的火焰/物理伤害提高7%",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800090": {
+      "name": "Bound Wind",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "开局移除自身20%生命值，自身造成的冰冻/物理伤害提高10%",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800091": {
+      "name": "Judgment Spiral",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "我方【机械单位】造成的伤害提高20%，使用带有【机械单位】词条的卡牌时，使该卡持有者攻击力+3%，上限30%",
+      "source": "“出地底记”-活动商店"
+    },
+    "11800092": {
+      "name": "Lunarum Covenant",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "",
+      "source": "「森の囁き」-イベントショップ"
+    },
+    "11800093": {
+      "name": "Ech of Dawn",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "",
+      "source": "ヴィティ伐採場-ロゼ-交換"
+    },
+    "11800094": {
+      "name": "Million-Tons Revelation",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "",
+      "source": "ケープシティ鉄安局懸賞任務; 黒月商店; 鉄道沿線混構浮標-氷河の骨竜; 鉄道沿線混構浮標-災厄の岩キノコ; 鉄道沿線混構浮標-首裂け骨竜; 学会装備箱"
+    },
+    "11800095": {
+      "name": "Self-polishing Knife",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800096": {
+      "name": "Veteran's Rifle",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Killing an enemy increases this character's Attack by 1%. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800097": {
+      "name": "Incarnate Light Arc",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800098": {
+      "name": "Power Felling Axe",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Killing an enemy increases this character's Defense by 1%. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800099": {
+      "name": "Weight of Fate",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800100": {
+      "name": "X-27 Pulse",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800101": {
+      "name": "Skull Shield",
+      "rarity": "SR",
+      "slot": "armor",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800102": {
+      "name": "N.A. Defense Fiber",
+      "rarity": "SR",
+      "slot": "armor",
+      "effect": "Killing an enemy restores 5% of Max HP. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800103": {
+      "name": "Kinetic Recycler",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "Killing an enemy restores 0.4 Mana. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800104": {
+      "name": "Extended Timeline",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Increases this character's Normal Attack Speed by 25%. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Bounty Quest; Mander Mine C.R.B.S.E. Agency Bounty Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800105": {
+      "name": "Blackrock Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "Reduces this character's final damage taken by 10%. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Bounty Quest; Mander Mine C.R.B.S.E. Agency Bounty Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800106": {
+      "name": "Ascension Surgery Tool",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Defeating a wave of enemies heals all allies for 8% of their Max HP. This effect stacks.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Bounty Quest; Mander Mine C.R.B.S.E. Agency Bounty Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800107": {
+      "name": "First Aid Armor",
+      "rarity": "R",
+      "slot": "armor",
+      "effect": "When this character's HP falls below 30%, injects adrenaline and restores 10% of Max HP.\nIncreases this character's Normal Attack Speed to the maximum for 10 seconds. This effect can only be triggered once.",
+      "source": "Shoggolith City C.R.B.S.E. Agency Quest; Mander Mine C.R.B.S.E. Agency Quest; Wilderness Station Battle Plan; Night Chains Shop; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Chillwave Airbladder; 铁盟装备箱"
+    },
+    "11800108": {
+      "name": "Sick Leave Candy",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800109": {
+      "name": "Riot Shield",
+      "rarity": "R",
+      "slot": "armor",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800110": {
+      "name": "絶境を歩む者",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "",
+      "source": "アニタエネルギーラボ-ニコラ-交換"
+    },
+    "11800237": {
+      "name": "Non-metallic Coating",
+      "rarity": "R",
+      "slot": "armor",
+      "effect": "Playing a Blue card increases this character's Defense by 0.5%. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800238": {
+      "name": "Portable AED",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "自身造成的【引雷】，【落雷】，【轰雷】和【轰顶】的落雷伤害+15%，可叠加",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800239": {
+      "name": "Thunder Coil MK-1",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "This character has a 8% better chance to Electrify the target. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800240": {
+      "name": "Viscera Collector MK 0",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Using the leader skill restores 0.4 Mana. This effect stacks.",
+      "source": "商城-列车长上任装备礼包; Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800241": {
+      "name": "Resonance Fiber",
+      "rarity": "SR",
+      "slot": "armor",
+      "effect": "Whenever this character's skill card is used, restores 2% of Max HP.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800242": {
+      "name": "\"PCS\" Command Drone",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "Your Drone cards deal 20% more damage. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Quest; Energy Institute Battle Plan; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800243": {
+      "name": "Anti-Entrophy Frost",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Chill and Freeze inflicted by this character last for 2 seconds longer. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800244": {
+      "name": "Living Lava",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Ignition, Searing Earth, and Prairie Blaze inflicted by this character last for 2 seconds longer. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800245": {
+      "name": "Simulated Stars",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "Using the leader skill restores 5% of this character's Max HP. This effect stacks.",
+      "source": "商城-列车长上任装备礼包; Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800246": {
+      "name": "Monopole Magnet Drone",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Your Drones last for 2 seconds longer. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800247": {
+      "name": "Exile Code",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Using the leader skill enables the next Purple card to deal 50% more damage.",
+      "source": "Freeport Ⅶ Reputation Level 15 Rewards"
+    },
+    "11800248": {
+      "name": "Space Tangent",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Draws a card at the beginning of each battle, prioritizing the FINALE cards.",
+      "source": "Anita Launch Center Reputation Level 15 Rewards"
+    },
+    "11800249": {
+      "name": "False God Whisper",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "All friendly Drones last for 1 second longer. This effect stacks.",
+      "source": "Anita Launch Center – Kaleya – Exchange"
+    },
+    "11800250": {
+      "name": "Toy No. 2",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Using the leader skill increases this character's Defense by 1.5%. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800251": {
+      "name": "Standard Defense Fiber",
+      "rarity": "R",
+      "slot": "armor",
+      "effect": "When attacked, this character has a 5% chance to Block the incoming attack and nullify the incoming damage. The trigger rate stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800252": {
+      "name": "Refreshing Device",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Increases this character's all trigger rates by 3%. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800253": {
+      "name": "Destroyer Torch",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "This character's skill cards have a 10% chance to release an additional dazzling ray, dealing damage once and Stunning the target.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800254": {
+      "name": "Dissection Tool C",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Using the Discard action restores 1 Mana. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800255": {
+      "name": "Destroyer Metal",
+      "rarity": "SR",
+      "slot": "armor",
+      "effect": "Using the Discard action restores 10% of Max HP. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800256": {
+      "name": "Unconscious Trainer",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "Reduces the cooldown of the Discard action by 1 second. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800257": {
+      "name": "Cunning Betrayal",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Using the leader skill has a 20% chance to generate a Shadowcraft at the top of your deck. The trigger rate stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800258": {
+      "name": "Invisible Touch",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Shadowcraft deals 20% more damage. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800259": {
+      "name": "High-Dimension Construct",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "Generating a Black card restores 5% of Max HP. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800260": {
+      "name": "Hyperdimensional Gaze",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Generating Shadowcraft restores 5% of this character's Max HP. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800261": {
+      "name": "Critical Unpredicted Protype",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "牌库中每有1张黑卡【负能】，红卡造成的最终伤害提高5%，上限100%",
+      "source": "“识海深潜”-活动商店"
+    },
+    "11800262": {
+      "name": "Hook of Regret",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Using Shadowcraft enables all subsequent Shadowcraft and Darkest Hour to deal 13% more damage. This effect stacks.",
+      "source": "ONEderland – Joshua – Exchange"
+    },
+    "11800263": {
+      "name": "Pardon Fabric",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "Generating a Shadowcraft increases this character's Defense by 2.5%, up to a maximum of 65%.",
+      "source": "Confluence Tower – Rina Von – Exchange"
+    },
+    "11800264": {
+      "name": "Karma Dice",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Increases all allies' all trigger rates by 3%. This effect stacks.",
+      "source": "Cape City Reputation Level 15 Rewards"
+    },
+    "11800265": {
+      "name": "Enchanted Sword",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Playing a Purple card has a 10% chance to draw a card. The trigger rate stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800266": {
+      "name": "Red Copper Armor",
+      "rarity": "R",
+      "slot": "armor",
+      "effect": "Shadowcraft heals the caster for 10% of the damage dealt. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800267": {
+      "name": "Cat Emblem",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Cuteness inflicted by this character lasts for 1 second longer. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800268": {
+      "name": "Wish of Light",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Nova Interrupts the target.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800269": {
+      "name": "Distant Stars",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Playing a Purple card restores 2% of this character's Max HP.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800270": {
+      "name": "Otherworldly Starlight",
+      "rarity": "SR",
+      "slot": "armor",
+      "effect": "Strange Spark heals the caster for 5% of the damage dealt. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800271": {
+      "name": "Lion Emblem",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "Purple cards deal 15% more damage. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800272": {
+      "name": "Radiance Chaser",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Strange Spark deals 20% more damage. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800273": {
+      "name": "Nightfall Starquest",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Playing a Purple card has a 10% chance to generate a Nova in your hand. The trigger rate stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800274": {
+      "name": "Garden Guardian",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "Restores 0.5% of HP every second.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800275": {
+      "name": "Stellar Ember",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Nova, Elemental Nova, and Supernova deal 20% more damage. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800276": {
+      "name": "Outer Stars",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "每有1张【新星】/【元素新星】/【超新星】被生成时，我方全体攻击力+1%，上限30%",
+      "source": "贡露城城市声望15级奖励"
+    },
+    "11800280": {
+      "name": "Lancet Tanto",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Rending inflicted by this character deals 15% more damage. This effect stacks.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800281": {
+      "name": "Kevlar Suit",
+      "rarity": "R",
+      "slot": "armor",
+      "effect": "When this character's Invisibility expires, restores 3% of Max HP. This effect stacks.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800282": {
+      "name": "NC Smoke Grenade",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Gains Invisibility for 2 seconds at the beginning of each battle. This effect stacks.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800283": {
+      "name": "\"Shouko\"",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Critical Injury inflicted by this character lasts for 2 seconds longer. This effect stacks.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800284": {
+      "name": "\"Seisan\"",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Rending inflicted by this character lasts for 2 seconds longer. This effect stacks.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800285": {
+      "name": "Thermal Optic Camo",
+      "rarity": "SR",
+      "slot": "armor",
+      "effect": "When this character's HP drops below 30%, gains Invisibility for 5 seconds. This effect can only be triggered once.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800286": {
+      "name": "\"Four-Winged Wyrm\"",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "Using the leader skill summons a support Drone.",
+      "source": "澄明数据中心铁安局任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800287": {
+      "name": "Kitsune Bow",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "This character's Ricochet cards ricochet once more.",
+      "source": "商城- 科伦巴乘员支援礼包; 澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800288": {
+      "name": "Yogiri Ryusei",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "This character's Invisibility lasts for 2 seconds longer. This effect stacks.",
+      "source": "澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800289": {
+      "name": "Tenno Armor",
+      "rarity": "SSR",
+      "slot": "armor",
+      "effect": "Whenever this character's skill card is used, gains Poise for 2 seconds. This effect stacks.",
+      "source": "澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800290": {
+      "name": "Divinity Seal",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Gains 2 Mana at the beginning of each battle. This effect stacks.",
+      "source": "澄明数据中心铁安局悬赏任务; Night Chains Shop; Chaos Buoy Along the Line – Dust Resonating Phosphor; Chaos Buoy Along the Line – Dusk Direphant; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 黑月装备箱"
+    },
+    "11800291": {
+      "name": "Tenryu Rangetsu Chain",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Upon using a 2-cost or higher Fetter card, reduces a random enemy's Attack by 1%, up to a maximum of 15%.\nUpon using a 2-cost or higher Imprisonment card, reduces a random enemy's Defense by 1%, up to a maximum of 15%.",
+      "source": "Gate of Paradise' – Event Shop"
+    },
+    "11800292": {
+      "name": "Kageha Tanto",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Whenever your deck runs out of cards and is shuffled, draws a card, prioritizing a Red one.",
+      "source": "The Fortress City – City Reputation Level 15 Rewards"
+    },
+    "11800293": {
+      "name": "Kaifu Keien Armor",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "每次有我方【隐形】，回复自身10%生命值",
+      "source": "远星大桥-苏利耶-兑换"
+    },
+    "11800294": {
+      "name": "Dawncloud Seal",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Increases your hand limit by 1 card.",
+      "source": "CDCA Bureau Reputation Level 15 Rewards"
+    },
+    "11800295": {
+      "name": "Off-Peak Travel",
+      "rarity": "UR",
+      "slot": "armor",
+      "effect": "Whenever a character (allies and enemies alike) triggers Electrification, restores 0.4% of their Max HP.",
+      "source": "B.C.R.L.'s Onduty Point Exchange Shop"
+    },
+    "11800296": {
+      "name": "Hulton Balloon",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "Draws a card after playing a 3-cost or higher Yellow card.",
+      "source": "B.C.R.L.'s Onduty Point Exchange Shop"
+    },
+    "11800297": {
+      "name": "Critical Mass",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "Stun inflicted by this character lasts for 1 second longer. This effect stacks.",
+      "source": "Cape City C.R.B.S.E. Agency Quest; Night Chains Shop; Chaos Buoy Along the Line – Glacial Bone Dragon; Chaos Buoy Along the Line – Chaos-Infused Stone Fungus; 学会装备箱"
+    },
+    "11800298": {
+      "name": "Agunato",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Corruption inflicted by this character lasts for 2 seconds longer. This effect stacks.",
+      "source": "Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800299": {
+      "name": "Seven-String Bow",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Curse inflicted by this character lasts for 2 seconds longer. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800300": {
+      "name": "Northern Thorn",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Fetter and Imprisonment inflicted by this character last for 2 seconds longer. This effect stacks.",
+      "source": "Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800301": {
+      "name": "Ambition",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Slashing inflicted by this character deals 25% more damage. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800302": {
+      "name": "Mjollnir",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "自身造成的【引雷】，【落雷】，【轰雷】和【轰顶】的落雷伤害+25%，可叠加",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800303": {
+      "name": "Volcano",
+      "rarity": "SSR",
+      "slot": "weapon",
+      "effect": "Ignition, Searing Earth, Prairie Blaze, and Sea of Fire inflicted by this character deal 25% more burning damage per second. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800304": {
+      "name": "Harrison Device",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Playing a Yellow card restores 0.3 Mana. This effect does not stack.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800305": {
+      "name": "Iron Pot",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Gains a +5% Attack bonus at the beginning of each combat. This effect stacks.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800306": {
+      "name": "Tin Foil Cap",
+      "rarity": "R",
+      "slot": "accessory",
+      "effect": "Gains immunity to Confusion.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800307": {
+      "name": "Revival Aid",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "All Stun and Sleep effects on this character last for 1 second shorter. This effect stacks.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800308": {
+      "name": "N-ray Gun",
+      "rarity": "R",
+      "slot": "weapon",
+      "effect": "Confusion inflicted by this character lasts for 1 second longer. This effect stacks.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800309": {
+      "name": "Crean Camera",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "Gains immunity to Curse.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800310": {
+      "name": "Treasure Gun",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "使用【弃牌】指令时，从弃牌区回收1张牌加入手牌",
+      "source": "Mander Mine Reputation Level 15 Rewards"
+    },
+    "11800311": {
+      "name": "Purple Thursday",
+      "rarity": "SR",
+      "slot": "weapon",
+      "effect": "This character's Berserk lasts for 2 seconds longer. This effect stacks.\nAll Sleep effects on this character last for 2 seconds shorter. This effect stacks.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800312": {
+      "name": "Lockwell Metal",
+      "rarity": "R",
+      "slot": "armor",
+      "effect": "Gains a +5% Defense bonus at the beginning of each combat. This effect stacks.",
+      "source": "ONEderland Battle Plan; Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800313": {
+      "name": "Hypnotic Watch",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Sleeping inflicted by this character lasts for 2 seconds longer. This effect stacks.",
+      "source": "Chaos Buoy Along the Line - Blastcall Matriarch; Chaos Buoy Along the Line – Dust Resonating Phosphor; 混沌海装备箱"
+    },
+    "11800314": {
+      "name": "Magic Spring",
+      "rarity": "SR",
+      "slot": "accessory",
+      "effect": "Restores 0.02 Mana per second. This effect stacks.",
+      "source": "Night Chains Shop; Chaos Buoy Along the Line – Dusk Direphant; 帝国装备箱"
+    },
+    "11800315": {
+      "name": "Mobius",
+      "rarity": "SSR",
+      "slot": "accessory",
+      "effect": "Cards in your hand are replenished 0.25 seconds faster. This effect stacks.",
+      "source": "Freeport Ⅶ C.R.B.S.E. Agency Bounty Quest; Night Chains Shop; Chaos Buoy Along the Line – Chillwave Airbladder; Chaos Buoy Along the Line – Glacial Bone Dragon; 阿妮塔装备箱"
+    },
+    "11800316": {
+      "name": "2nd Phase Transition",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Whenever this character uses a 3-cost or lower card with Electrification, this character has a 2% chance to Electrify the target. This effect stacks.",
+      "source": "Anita Energy Research Institute – Nicola – Exchange"
+    },
+    "11800317": {
+      "name": "Solo Arpeggio",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "",
+      "source": "\"Mandus Knight Tales: Blazing Flames\" - Event Shop"
+    },
+    "11800318": {
+      "name": "White Night: True Radiance",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "",
+      "source": "\"Mandus Knight Tales: Blazing Flames\" - Event Shop"
+    },
+    "11800400": {
+      "name": "静影、壁に沈む",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "コストを1Pt使用するごとに、味方全体が与える精神ダメージ+0.5%、最大60%まで",
+      "source": "武林源紀-交換ストア"
+    },
+    "11800401": {
+      "name": "玄鉄の契文",
+      "rarity": "UR",
+      "slot": "accessory",
+      "effect": "コストを1Pt使用するごとに、HPが最も低い味方1名を3%回復する与えた精神ダメージの1%分、自身のHPを回復させる",
+      "source": "武林源紀-交換ストア"
+    },
+    "11800402": {
+      "name": "緋雷の律",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "イエローカードを使用すると、味方全体が与える電磁ダメージ+2%。最大60%まで",
+      "source": "不思議なパレード・禁書編「書林迷宮」-ミャオミャオガチャ"
+    },
+    "11800403": {
+      "name": "Black Blade",
+      "rarity": "UR",
+      "slot": "weapon",
+      "effect": "Increases Dark DMG dealt by all allies by 20%. For each card in the deck, increases it by an additional 3%.",
+      "source": "Limited-time collaboration event \"Inside and Outside the Miniature Garden\" - Book Return Desk"
+    }
+  }
+}

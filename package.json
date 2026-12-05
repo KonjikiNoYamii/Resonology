@@ -1,0 +1,31 @@
+{
+  "name": "reso-companion",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite --config client/vite.config.js",
+    "build": "vite build --config client/vite.config.js",
+    "start": "NODE_ENV=production node server/index.js",
+    "db:seed": "node server/seed.js",
+    "db:sync-game-data": "node server/sync-game-catalog.js",
+    "db:import-wiki": "node server/import-wiki.js",
+    "db:import-progress": "node server/import-character-progress.js",
+    "db:import-equipment-meta": "node server/import-equipment-meta.js",
+    "db:import-prydwen": "node server/import-prydwen.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "concurrently": "^10.0.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.1"
+  }
+}
