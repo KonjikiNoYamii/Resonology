@@ -3,7 +3,7 @@ import Icon from '../Icon.jsx';
 import { Avatar, EmptyState, RarityBadge } from '../ui.jsx';
 
 const GRADE_COLOR = { S: 'var(--good)', A: '#7dd3fc', B: 'var(--accent)', C: 'var(--warn)', D: 'var(--bad)' };
-const MAX_MEMBERS = 4;
+const MAX_MEMBERS = 5;
 
 function signature(memberIds) {
   return [...(memberIds || [])].map(Number).sort((a, b) => a - b).join('-');
@@ -127,7 +127,7 @@ export default function TeamPlan({
                     <div>
                       <span className="field-label">Saran {index + 1}</span>
                       <div className="row wrap">
-                        <strong>{Math.round(Number(team.score))}/100</strong>
+                        <strong>{Number(team.score).toFixed(1)}/100</strong>
                         <span className="chip tiny">Grade {team.grade}</span>
                         {team.leader && (
                           <span className="chip tiny leader-chip">
@@ -268,7 +268,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
               '--pct': `${Math.max(0, Math.min(100, team.score))}%`,
               '--ring': GRADE_COLOR[team.grade] || 'var(--accent)',
             }}
-            title={`Skor Tim ${index + 1}: ${Math.round(Number(team.score))}/100`}
+            title={`Skor Tim ${index + 1}: ${Number(team.score).toFixed(1)}/100`}
           >
             <span>{Math.round(team.score)}</span>
           </div>
@@ -277,11 +277,11 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
         )}
         <div className="squad-score-body">
           <div className="row wrap">
-            <strong>{filled ? `Skor tim ${Math.round(Number(team.score))}/100` : 'Belum ada anggota'}</strong>
+            <strong>{filled ? `Skor tim ${Number(team.score).toFixed(1)}/100` : 'Belum ada anggota'}</strong>
             {filled > 0 && <span className="chip tiny">Grade {team.grade}</span>}
           </div>
           <p className="muted tiny">
-            {filled}/{MAX_MEMBERS} anggota · {team.avgReadiness || 0}/100 kesiapan · {team.filledSlots || 0}/{team.slotTarget || 12} gear
+            {filled}/{MAX_MEMBERS} anggota · {team.avgReadiness || 0}/100 kesiapan · {team.filledSlots || 0}/{team.slotTarget || 15} gear
           </p>
           {team.leader && (
             <div

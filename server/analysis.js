@@ -708,7 +708,7 @@ function teamMembers(char) {
   };
 }
 
-const TEAM_TARGET_SIZE = 4;
+const TEAM_TARGET_SIZE = 5;
 const TEAM_ROLE_TARGETS = ['Offense', 'Defense', 'Healing', 'Support'];
 
 const RARITY_LEADER_POINTS = { UR: 20, SSR: 16, SR: 10, R: 4, N: 0 };
@@ -863,7 +863,7 @@ function suggestTeams(owned, seedId = null, gearByChar = new Map()) {
     : null;
   const seeds = preferredSeed
     ? [preferredSeed]
-    : [...pool].sort((a, b) => (Number(b.level) || 0) - (Number(a.level) || 0)).slice(0, 4);
+    : [...pool].sort((a, b) => (Number(b.level) || 0) - (Number(a.level) || 0)).slice(0, 5);
   const teams = [];
   for (const seed of seeds) {
     const members = [seed];

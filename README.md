@@ -61,7 +61,7 @@ Lalu buka http://localhost:5174. Server akan menyajikan hasil build React dari
    kandidat equipment per slot beserta skor dan alasannya. Tombol **Assign**
    langsung memasangkan equipment ke karakter tersebut.
 5. **Tim & Squad** — susun tim sendiri seperti slot tim di game. Setiap tim
-   punya nomor (Tim 1, Tim 2, …), nama opsional, maksimal 4 anggota, dan skor
+   punya nomor (Tim 1, Tim 2, …), nama opsional, maksimal 5 anggota, dan skor
    tim 0–100 yang dihitung terpisah dari skor karakter. Tiap tim punya
    **Core Leader** yang bisa dipilih manual atau dibiarkan otomatis memilih
    kandidat terbaik. Saran komposisi otomatis juga bisa langsung disimpan
@@ -125,7 +125,7 @@ Nilainya dinormalisasi ke 0–100 dengan komponen berikut:
 | Role | 15 | Kelengkapan Offense / Defense / Healing / Support |
 | Faction | 10 | Faction dominan yang dipakai minimal dua anggota |
 | Elemen | 10 | Elemen yang dimiliki minimal dua anggota |
-| Gear | 10 | Slot gear terpasang dibanding target 4 karakter × 3 slot |
+| Gear | 10 | Slot gear terpasang dibanding target 5 karakter × 3 slot |
 | Leader | 10 | Kecocokan Core Leader: role, rarity, level/awakening, tag utility, dan sinergi faction/elemen dengan tim |
 
 Grade mengikuti skor: **S** ≥ 85, **A** ≥ 70, **B** ≥ 50, **C** ≥ 30,
@@ -226,7 +226,7 @@ Tim/squad yang kamu susun sendiri.
 | Kolom | Isi |
 | --- | --- |
 | `name` | nama tim opsional; nomor Tim 1, Tim 2, … mengikuti urutan |
-| `members` | JSON array `owned_characters.id`, maksimal 4 anggota |
+| `members` | JSON array `owned_characters.id`, maksimal 5 anggota |
 | `leader_owned_character_id` | `owned_characters.id` anggota yang dipilih sebagai Core Leader |
 | `notes` | catatan bebas |
 | `position` | urutan tim |
