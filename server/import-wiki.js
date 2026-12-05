@@ -118,7 +118,7 @@ async function fetchText(url) {
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     const res = await fetch(url, {
       headers: {
-        'user-agent': 'reso-companion/0.1 (+local personal tool)',
+        'user-agent': 'resonology/0.1 (+local personal tool)',
         accept: 'text/html,application/xhtml+xml',
       },
     });

@@ -43,7 +43,7 @@ async function fetchBatch(names) {
   url.searchParams.set('titles', names.join('|'));
 
   const res = await fetch(url, {
-    headers: { 'user-agent': 'ResoCompanion/0.1 (local roster helper)' },
+    headers: { 'user-agent': 'Resonology/0.1 (local roster helper)' },
     signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);

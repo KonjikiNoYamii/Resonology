@@ -84,7 +84,7 @@ async function fetchPage(id) {
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
       const res = await fetch(url, {
-        headers: { 'user-agent': 'ResoCompanion/0.1 (local roster helper)' },
+        headers: { 'user-agent': 'Resonology/0.1 (local roster helper)' },
         signal: AbortSignal.timeout(25000),
       });
       if (res.status === 404) return null;

@@ -1,4 +1,4 @@
-# Reso Companion
+# Resonology
 
 Aplikasi web lokal untuk menyimpan roster **Resonance Solstice** milikmu sendiri:
 karakter yang kamu punya, equipment yang kamu punya, sampai rekomendasi

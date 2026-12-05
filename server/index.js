@@ -27,5 +27,5 @@ if (fs.existsSync(distDir)) {
 seedIfNeeded();
 
 app.listen(PORT, () => {
-  console.log(`Reso Companion running at http://localhost:${PORT}`);
+  console.log(`Resonology running at http://localhost:${PORT}`);
 });

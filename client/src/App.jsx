@@ -328,7 +328,7 @@ export default function App() {
         <div className="brand">
           <span className="brand-mark">R</span>
           <div>
-            <strong>Reso Companion</strong>
+            <strong>Resonology</strong>
             <span>Resonance Solstice</span>
           </div>
         </div>
