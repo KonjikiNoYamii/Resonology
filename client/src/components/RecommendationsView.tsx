@@ -1,8 +1,8 @@
 import React from 'react';
-import Icon from './Icon.jsx';
-import { Avatar, EmptyState, GearImage, RarityBadge } from './ui.jsx';
-import { SLOTS, SLOT_LABEL } from '../lib/constants.js';
-import { affixSummary } from '../lib/affix.js';
+import Icon from './Icon';
+import { Avatar, EmptyState, GearImage, RarityBadge } from './ui';
+import { SLOTS, SLOT_LABEL } from '../lib/constants';
+import { affixSummary } from '../lib/affix';
 
 const SLOT_ICON = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
 

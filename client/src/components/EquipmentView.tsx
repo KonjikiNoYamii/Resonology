@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import Icon from './Icon.jsx';
-import AffixEditor from './AffixEditor.jsx';
-import { NumberField, RarityBadge, SearchBox, StatusPill, EmptyState, GearImage } from './ui.jsx';
-import { SLOTS, SLOT_LABEL } from '../lib/constants.js';
-import { affixCount } from '../lib/affix.js';
-import { useDraft } from '../lib/useDraft.js';
+import Icon from './Icon';
+import AffixEditor from './AffixEditor';
+import { NumberField, RarityBadge, SearchBox, StatusPill, EmptyState, GearImage } from './ui';
+import { SLOTS, SLOT_LABEL } from '../lib/constants';
+import { affixCount } from '../lib/affix';
+import { useDraft } from '../lib/useDraft';
 
 export default function EquipmentView({
   ownedEq,

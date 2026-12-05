@@ -27,12 +27,12 @@ const seedFile = path.join(dataDir, 'seed-equipment.json');
 const API = 'https://resonance-solstice.fandom.com/api.php';
 const BATCH_SIZE = 40;
 
-function templateField(wikitext, key) {
+function templateField(wikitext: string, key: string): string {
   const match = String(wikitext || '').match(new RegExp(`\\|${key}=([^\\n|]*)`));
   return match ? match[1].trim() : '';
 }
 
-async function fetchBatch(names) {
+async function fetchBatch(names: string[]): Promise<Map<string, any>> {
   const url = new URL(API);
   url.searchParams.set('action', 'query');
   url.searchParams.set('prop', 'revisions');
@@ -47,11 +47,11 @@ async function fetchBatch(names) {
     signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
+  const json = await res.json() as any;
   const pages = json?.query?.pages || {};
 
-  const byTitle = new Map();
-  for (const page of Object.values(pages)) {
+  const byTitle = new Map<string, any>();
+  for (const page of Object.values(pages) as any[]) {
     if (!page.revisions) continue;
     const wikitext = page.revisions[0]?.slots?.main?.['*'] || '';
     byTitle.set(page.title, {
@@ -69,8 +69,8 @@ async function fetchBatch(names) {
   return byTitle;
 }
 
-async function fetchMetadata(names) {
-  const byTitle = new Map();
+async function fetchMetadata(names: string[]): Promise<Map<string, any>> {
+  const byTitle = new Map<string, any>();
   for (let i = 0; i < names.length; i += BATCH_SIZE) {
     const chunk = names.slice(i, i + BATCH_SIZE);
     const found = await fetchBatch(chunk);
@@ -88,7 +88,7 @@ console.log(`Mengambil metadata faction/affix untuk ${names.length} equipment…
 const meta = await fetchMetadata(names);
 
 const seedRows = fs.existsSync(seedFile) ? JSON.parse(fs.readFileSync(seedFile, 'utf8')) : [];
-const seedById = new Map(seedRows.map(row => [row.id, row]));
+const seedById = new Map<any, any>(seedRows.map((row: any) => [row.id, row] as [any, any]));
 
 let updated = 0;
 let missing = 0;

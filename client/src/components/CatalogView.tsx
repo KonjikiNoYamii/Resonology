@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import Icon from './Icon.jsx';
-import { Avatar, GearImage, RarityBadge, SearchBox } from './ui.jsx';
-import { RARITY_ORDER, SLOT_LABEL, SLOTS } from '../lib/constants.js';
+import Icon from './Icon';
+import { Avatar, GearImage, RarityBadge, SearchBox } from './ui';
+import { RARITY_ORDER, SLOT_LABEL, SLOTS } from '../lib/constants';
 
 export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq }) {
   const [kind, setKind] = useState('characters');

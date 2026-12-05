@@ -2,17 +2,17 @@ import db from './db.js';
 
 export const SLOTS = ['weapon', 'armor', 'accessory'];
 
-const RARITY_POINTS = { UR: 6, SSR: 5, SR: 3, R: 1, N: 0 };
-const RARITY_ORDER = { UR: 0, SSR: 1, SR: 2, R: 3, N: 4 };
+const RARITY_POINTS: Record<string, number> = { UR: 6, SSR: 5, SR: 3, R: 1, N: 0 };
+const RARITY_ORDER: Record<string, number> = { UR: 0, SSR: 1, SR: 2, R: 3, N: 4 };
 
-const ROLE_STATS = {
+const ROLE_STATS: Record<string, Record<string, number>> = {
   Offense: { atk: 1, hp: 0.12, def: 0.08 },
   Defense: { atk: 0.08, hp: 0.55, def: 1 },
   Healing: { atk: 0.1, hp: 1, def: 0.35 },
   Support: { atk: 0.35, hp: 0.6, def: 0.35 },
 };
 
-const ROLE_TARGETS = { Offense: 3, Defense: 2, Healing: 2, Support: 2 };
+const ROLE_TARGETS: Record<string, number> = { Offense: 3, Defense: 2, Healing: 2, Support: 2 };
 
 const TAG_GROUPS = {
   fire: ['fire', 'ignite', 'ignition', 'blaze', 'wildfire', 'inferno', 'burn', 'burning'],
@@ -34,7 +34,7 @@ const TAG_GROUPS = {
   offense: ['offense', 'damage', 'atk', 'attack', 'kill', 'ultimate', 'penetrate', 'break', 'explosive', 'crit'],
 };
 
-const ROLE_EFFECT_TAGS = {
+const ROLE_EFFECT_TAGS: Record<string, string[]> = {
   Offense: ['offense', 'fire', 'electro', 'frost', 'umbra', 'physical', 'atk-buff', 'kill', 'ultimate', 'penetrate', 'break', 'explosive', 'crit'],
   Defense: ['guard', 'shield', 'damage-reduction', 'def-buff', 'survive', 'invincible', 'hp'],
   Healing: ['heal', 'hp', 'all-allies', 'damage-reduction', 'survive'],
@@ -52,26 +52,44 @@ const MECHANIC_TERMS = [
 
 const ELEMENT_KEYS = new Set(['fire', 'electro', 'frost', 'umbra', 'reverb', 'physical']);
 
-function normalize(value) {
+type Row = Record<string, any>;
+interface Profile {
+  faction: string;
+  position: string;
+  identity: string;
+}
+interface CharacterContext {
+  row: Row;
+  role: string;
+  tags: any[];
+  elements: string[];
+  profile: Profile;
+  tagSet: Set<string>;
+  elementSet: Set<string>;
+  allTags: Set<string>;
+  ownedCharacterId: number | null;
+}
+
+function normalize(value: unknown): string {
   return String(value || '').toLowerCase().trim();
 }
 
-function parseJson(value, fallback) {
-  try { return JSON.parse(value || ''); } catch { return fallback; }
+function parseJson<T>(value: unknown, fallback: T): T {
+  try { return JSON.parse(String(value || '')) as T; } catch { return fallback; }
 }
 
-function splitList(value) {
+function splitList(value: unknown): string[] {
   return String(value || '')
     .split(/[,;/]+/)
     .map(v => normalize(v))
     .filter(Boolean);
 }
 
-function round1(value) {
+function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-function parseProfileNotes(notes = '') {
+function parseProfileNotes(notes = ''): Profile {
   const factionMatch = /Faction:\s*([^·|]+)/i.exec(notes);
   const positionMatch = /Position:\s*([^·|]+)/i.exec(notes);
   const identityMatch = /Identity:\s*([^·|]+)/i.exec(notes);
@@ -82,7 +100,7 @@ function parseProfileNotes(notes = '') {
   };
 }
 
-function canonical(value) {
+function canonical(value: unknown): string {
   const key = normalize(value).replace(/[[\]]/g, '').trim();
   if (!key) return '';
   for (const [group, terms] of Object.entries(TAG_GROUPS)) {
@@ -91,9 +109,9 @@ function canonical(value) {
   return key;
 }
 
-function extractMechanics(text) {
+function extractMechanics(text: unknown): Set<string> {
   const source = normalize(text);
-  const out = new Set();
+  const out = new Set<string>();
   if (!source) return out;
   for (const term of MECHANIC_TERMS) {
     if (source.includes(term)) out.add(canonical(term));
@@ -101,32 +119,32 @@ function extractMechanics(text) {
   return out;
 }
 
-function toArray(value) {
+function toArray(value: unknown): any[] {
   return Array.isArray(value) ? value : [];
 }
 
-function countAffixes(raw) {
+function countAffixes(raw: unknown): number {
   if (!raw) return 0;
-  const parsed = parseJson(raw, null);
+  const parsed = parseJson<any>(raw, null);
   if (Array.isArray(parsed)) return parsed.length;
   return String(raw).trim() ? 1 : 0;
 }
 
-function groupGearByCharacter(rows = []) {
-  const map = new Map();
+function groupGearByCharacter(rows: any[] = []): Map<number, any[]> {
+  const map = new Map<number, any[]>();
   for (const row of rows) {
     const characterId = Number(row.assigned_owned_character_id);
     if (!characterId) continue;
     if (!map.has(characterId)) map.set(characterId, []);
-    map.get(characterId).push(row);
+    map.get(characterId)!.push(row);
   }
   return map;
 }
 
-function affixSynergy(raw, character) {
+function affixSynergy(raw: unknown, character: CharacterContext): number {
   if (!raw) return 0;
-  const parsed = parseJson(raw, null);
-  const texts = [];
+  const parsed = parseJson<any>(raw, null);
+  const texts: string[] = [];
   if (Array.isArray(parsed)) {
     for (const entry of parsed) if (entry && typeof entry === 'object' && entry.text) texts.push(entry.text);
   } else {
@@ -142,7 +160,7 @@ function affixSynergy(raw, character) {
   return Math.min(6, points);
 }
 
-function characterContext(row) {
+function characterContext(row: Row): CharacterContext {
   const tags = toArray(parseJson(row.tags, []));
   const elements = splitList(row.element);
   const profile = parseProfileNotes(row.notes);
@@ -164,7 +182,7 @@ function characterContext(row) {
   };
 }
 
-function itemContext(item) {
+function itemContext(item: Row): { effectTags: any[]; set: Set<string> } {
   const effectTags = toArray(parseJson(item.effect_tags, []));
   const set = new Set([
     ...effectTags.map(canonical),
@@ -174,24 +192,24 @@ function itemContext(item) {
   return { effectTags, set };
 }
 
-function maxStatsBySlot() {
+function maxStatsBySlot(): Record<string, { atk: number; def: number; hp: number }> {
   const rows = db.prepare(`
     SELECT slot, MAX(COALESCE(atk_max, atk, 0)) AS atk, MAX(COALESCE(def_max, def, 0)) AS def,
            MAX(COALESCE(hp_max, hp, 0)) AS hp
     FROM game_equipment GROUP BY slot
   `).all();
-  const out = {};
+  const out: Record<string, { atk: number; def: number; hp: number }> = {};
   for (const row of rows) out[row.slot] = { atk: row.atk || 1, def: row.def || 1, hp: row.hp || 1 };
   return out;
 }
 
-function statKeyForSlot(slot) {
+function statKeyForSlot(slot: string): 'atk' | 'def' | 'hp' {
   if (slot === 'weapon') return 'atk';
   if (slot === 'armor') return 'def';
   return 'hp';
 }
 
-function pickBestCopy(copies, character) {
+function pickBestCopy(copies: any[], character: CharacterContext): any {
   if (!copies.length) return null;
   return [...copies].sort((a, b) => {
     const aRank = a.assigned_owned_character_id === character.ownedCharacterId ? 0 : a.assigned_owned_character_id ? 2 : 1;
@@ -201,7 +219,7 @@ function pickBestCopy(copies, character) {
   })[0];
 }
 
-function scoreEquipment(item, character, owned, maxStats) {
+function scoreEquipment(item: Row, character: CharacterContext, owned: any, maxStats: Record<string, any>) {
   let score = 0;
   const reasons = [];
   const rarity = String(item.rarity || '').toUpperCase();
@@ -282,7 +300,7 @@ function scoreEquipment(item, character, owned, maxStats) {
   return { score: round1(score), reasons };
 }
 
-function suggestTeammates(character, allChars, ownedByGame, wishlistByGame) {
+function suggestTeammates(character: CharacterContext, allChars: any[], ownedByGame: Map<any, any>, wishlistByGame: Map<any, any>) {
   const base = character;
   return allChars
     .filter(c => c.id !== base.row.id)
@@ -342,7 +360,7 @@ function suggestTeammates(character, allChars, ownedByGame, wishlistByGame) {
     .slice(0, 6);
 }
 
-export function getRecommendations(ownedCharacterId) {
+export function getRecommendations(ownedCharacterId: number | string) {
   const row = db.prepare(`
     SELECT oc.*, gc.name, gc.rarity, gc.role, gc.element, gc.tags, gc.notes AS game_notes, gc.image_url
     FROM owned_characters oc JOIN game_characters gc ON gc.id = oc.game_character_id
@@ -354,8 +372,8 @@ export function getRecommendations(ownedCharacterId) {
   const allChars = db.prepare('SELECT * FROM game_characters ORDER BY name COLLATE NOCASE').all();
   const ownedChars = db.prepare('SELECT * FROM owned_characters').all();
   const wishlist = db.prepare('SELECT * FROM wishlist').all();
-  const ownedByGame = new Map(ownedChars.map(c => [c.game_character_id, c]));
-  const wishlistByGame = new Map(wishlist.map(w => [w.game_character_id, w]));
+  const ownedByGame = new Map<any, any>(ownedChars.map(c => [c.game_character_id, c] as [any, any]));
+  const wishlistByGame = new Map<any, any>(wishlist.map(w => [w.game_character_id, w] as [any, any]));
 
   const equipment = db.prepare('SELECT * FROM game_equipment').all();
   const ownedEquipment = db.prepare(`
@@ -366,15 +384,15 @@ export function getRecommendations(ownedCharacterId) {
     LEFT JOIN game_characters gc ON gc.id = oc.game_character_id
     WHERE oe.owned = 1
   `).all();
-  const copiesByGame = new Map();
+  const copiesByGame = new Map<any, any[]>();
   for (const item of ownedEquipment) {
     if (!copiesByGame.has(item.game_equipment_id)) copiesByGame.set(item.game_equipment_id, []);
-    copiesByGame.get(item.game_equipment_id).push(item);
+    copiesByGame.get(item.game_equipment_id)!.push(item);
   }
   const maxStats = maxStatsBySlot();
   const gearByChar = groupGearByCharacter(ownedEquipment);
 
-  const slots = {};
+  const slots: Record<string, any[]> = {};
   for (const slot of SLOTS) {
     const candidates = equipment
       .filter(item => item.slot === slot)
@@ -466,7 +484,7 @@ export function getRecommendations(ownedCharacterId) {
   };
 }
 
-function ownedCharacterRows() {
+function ownedCharacterRows(): any[] {
   return db.prepare(`
     SELECT oc.*, gc.name, gc.rarity, gc.role, gc.element, gc.tags, gc.notes AS game_notes, gc.image_url
     FROM owned_characters oc JOIN game_characters gc ON gc.id = oc.game_character_id
@@ -479,11 +497,11 @@ function ownedCharacterRows() {
   }));
 }
 
-function buildCoverage(owned) {
-  const roleCounts = {};
+function buildCoverage(owned: any[]) {
+  const roleCounts: Record<string, number> = {};
   for (const role of Object.keys(ROLE_TARGETS)) roleCounts[role] = 0;
-  const elementCounts = {};
-  const factionCounts = {};
+  const elementCounts: Record<string, number> = {};
+  const factionCounts: Record<string, number> = {};
   for (const char of owned) {
     roleCounts[char.role] = (roleCounts[char.role] || 0) + 1;
     for (const element of splitList(char.element)) {
@@ -506,7 +524,7 @@ function buildCoverage(owned) {
     .map(([faction, count]) => ({ faction, count }))
     .sort((a, b) => b.count - a.count || a.faction.localeCompare(b.faction));
   const gearRows = db.prepare('SELECT owned, assigned_owned_character_id FROM owned_equipment').all();
-  const gearBySlot = {};
+  const gearBySlot: Record<string, { owned: number; assigned: number; slots?: number }> = {};
   for (const slot of SLOTS) gearBySlot[slot] = { owned: 0, assigned: 0, slots: 0 };
   const gearOwnedRows = db.prepare(`
     SELECT ge.slot, oe.assigned_owned_character_id
@@ -534,7 +552,7 @@ function buildCoverage(owned) {
   };
 }
 
-function gearMatchesForCharacter(char, equipment) {
+function gearMatchesForCharacter(char: any, equipment: any[]): number {
   const ctx = characterContext({ ...char, notes: char.notes || '', tags: JSON.stringify(char.tags || []) });
   let matches = 0;
   for (const item of equipment) {
@@ -544,9 +562,9 @@ function gearMatchesForCharacter(char, equipment) {
   return matches;
 }
 
-function buildNext(owned, coverage, wishlistByGame) {
+function buildNext(owned: any[], coverage: any, wishlistByGame: Map<any, any>) {
   const equipment = db.prepare('SELECT * FROM game_equipment').all();
-  const roleGaps = new Map(coverage.roles.map(role => [role.role, role.gap]));
+  const roleGaps = new Map<string, number>(coverage.roles.map((role: any) => [role.role, role.gap]));
   return owned
     .map(char => {
       const level = Number(char.level) || 1;
@@ -616,13 +634,13 @@ function buildNext(owned, coverage, wishlistByGame) {
     .slice(0, 6);
 }
 
-function pullScoreFor(char, coverage, owned, wishlistPriority) {
+function pullScoreFor(char: any, coverage: any, owned: any[], wishlistPriority: number) {
   const profile = char.profile || parseProfileNotes(char.notes || '');
   const role = char.role;
-  const roleCoverage = coverage.roles.find(row => row.role === role);
+  const roleCoverage = coverage.roles.find((row: any) => row.role === role);
   const elements = splitList(char.element);
-  const elementSet = new Set(coverage.elements.map(row => row.element));
-  const factionCoverage = coverage.factions.find(row => row.faction === profile.faction);
+  const elementSet = new Set(coverage.elements.map((row: any) => row.element));
+  const factionCoverage = coverage.factions.find((row: any) => row.faction === profile.faction);
   let score = RARITY_POINTS[char.rarity] || 0;
   const reasons = [];
   if (char.rarity) reasons.push(`Rarity ${char.rarity} (+${RARITY_POINTS[char.rarity] || 0})`);
@@ -668,7 +686,7 @@ function pullScoreFor(char, coverage, owned, wishlistPriority) {
   return { score: round1(score), reasons };
 }
 
-function pullNext(allChars, owned, coverage, wishlistByGame) {
+function pullNext(allChars: any[], owned: any[], coverage: any, wishlistByGame: Map<any, any>) {
   const ownedIds = new Set(owned.map(char => char.game_character_id));
   return allChars
     .filter(char => !ownedIds.has(char.id))
@@ -692,7 +710,7 @@ function pullNext(allChars, owned, coverage, wishlistByGame) {
     .sort((a, b) => b.score - a.score || (RARITY_ORDER[a.rarity] ?? 9) - (RARITY_ORDER[b.rarity] ?? 9) || a.name.localeCompare(b.name));
 }
 
-function teamMembers(char) {
+function teamMembers(char: any) {
   return {
     ownedCharacterId: Number(char.id),
     gameCharacterId: char.game_character_id,
@@ -711,15 +729,15 @@ function teamMembers(char) {
 const TEAM_TARGET_SIZE = 5;
 const TEAM_ROLE_TARGETS = ['Offense', 'Defense', 'Healing', 'Support'];
 
-const RARITY_LEADER_POINTS = { UR: 20, SSR: 16, SR: 10, R: 4, N: 0 };
-const LEADER_ROLE_BASE = { Support: 24, Healing: 22, Defense: 16, Offense: 12 };
+const RARITY_LEADER_POINTS: Record<string, number> = { UR: 20, SSR: 16, SR: 10, R: 4, N: 0 };
+const LEADER_ROLE_BASE: Record<string, number> = { Support: 24, Healing: 22, Defense: 16, Offense: 12 };
 const LEADER_TAGS = ['buff', 'heal', 'guard', 'shield', 'cost', 'draw', 'control', 'support', 'survive'];
 
 // Core Leader cocok dipilih dari karakter yang punya peran pendukung/utility,
 // rarity tinggi, level/awakening tinggi, dan sinergi faction/elemen dengan tim.
 // Seed data belum punya field leader skill eksplisit, jadi skornya heuristik dan
 // selalu ditampilkan alasannya di UI.
-function leaderSuitability(member, members = []) {
+function leaderSuitability(member: any, members: any[] = []): number {
   const tags = new Set(toArray(member.tags).map(tag => canonical(tag)));
   const others = members.filter(other => Number(other.id) !== Number(member.id));
   let score = LEADER_ROLE_BASE[member.role] ?? 8;
@@ -738,7 +756,7 @@ function leaderSuitability(member, members = []) {
   return Math.round(Math.max(0, Math.min(100, score)));
 }
 
-function pickLeader(members, preferredId = null) {
+function pickLeader(members: any[], preferredId: number | string | null = null): any {
   if (!members.length) return null;
   const preferred = preferredId
     ? members.find(member => Number(member.id) === Number(preferredId))
@@ -751,7 +769,7 @@ function pickLeader(members, preferredId = null) {
   )[0];
 }
 
-function characterBuildScore(member, gearRows = []) {
+function characterBuildScore(member: any, gearRows: any[] = []): number {
   const level = Number(member.level) || 1;
   const breakLevel = Number(member.break_level) || 0;
   const resonance = Number(member.resonance) || 0;
@@ -768,10 +786,10 @@ function characterBuildScore(member, gearRows = []) {
   );
 }
 
-function scoreTeam(members, gearByChar = new Map(), leaderId = null) {
-  const roleCounts = {};
-  const elementCounts = {};
-  const factionCounts = {};
+function scoreTeam(members: any[], gearByChar: Map<number, any[]> = new Map(), leaderId: number | string | null = null) {
+  const roleCounts: Record<string, number> = {};
+  const elementCounts: Record<string, number> = {};
+  const factionCounts: Record<string, number> = {};
   let readinessSum = 0;
   let filledSlots = 0;
   let affixTotal = 0;
@@ -855,16 +873,16 @@ function scoreTeam(members, gearByChar = new Map(), leaderId = null) {
   };
 }
 
-function suggestTeams(owned, seedId = null, gearByChar = new Map()) {
+function suggestTeams(owned: any[], seedId: number | string | null = null, gearByChar: Map<number, any[]> = new Map()) {
   if (owned.length < 2) return [];
-  const pool = owned.map(char => ({ ...char, profile: char.profile || parseProfileNotes(char.notes || '') }));
+  const pool: any[] = owned.map(char => ({ ...char, profile: char.profile || parseProfileNotes(char.notes || '') }));
   const preferredSeed = seedId
     ? pool.find(char => Number(char.id) === Number(seedId))
     : null;
   const seeds = preferredSeed
     ? [preferredSeed]
     : [...pool].sort((a, b) => (Number(b.level) || 0) - (Number(a.level) || 0)).slice(0, 5);
-  const teams = [];
+  const teams: any[] = [];
   for (const seed of seeds) {
     const members = [seed];
     while (members.length < Math.min(TEAM_TARGET_SIZE, pool.length)) {
@@ -916,7 +934,7 @@ function suggestTeams(owned, seedId = null, gearByChar = new Map()) {
       avgReadiness: power.avgReadiness,
     });
   }
-  const seen = new Set();
+  const seen = new Set<string>();
   return teams
     .filter(team => {
       if (seen.has(team.key)) return false;
@@ -927,7 +945,7 @@ function suggestTeams(owned, seedId = null, gearByChar = new Map()) {
     .slice(0, 3);
 }
 
-function teamGearMap() {
+function teamGearMap(): Map<number, any[]> {
   return groupGearByCharacter(db.prepare(`
     SELECT oe.assigned_owned_character_id, ge.slot, oe.affix
     FROM owned_equipment oe JOIN game_equipment ge ON ge.id = oe.game_equipment_id
@@ -935,9 +953,9 @@ function teamGearMap() {
   `).all());
 }
 
-function savedTeamPayload(row, ownedById, gearByChar) {
+function savedTeamPayload(row: any, ownedById: Map<number, any>, gearByChar: Map<number, any[]>) {
   const rawMembers = parseJson(row.members, []);
-  const seen = new Set();
+  const seen = new Set<number>();
   const members = [];
   for (const value of Array.isArray(rawMembers) ? rawMembers : []) {
     const id = Number(value);
@@ -980,20 +998,20 @@ function savedTeamPayload(row, ownedById, gearByChar) {
   };
 }
 
-export function getTeams() {
+export function getTeams(): any[] {
   const rows = db.prepare('SELECT * FROM teams ORDER BY position ASC, id ASC').all();
   if (!rows.length) return [];
-  const ownedById = new Map(
-    ownedCharacterRows().filter(char => char.owned).map(char => [Number(char.id), char]),
+  const ownedById = new Map<number, any>(
+    ownedCharacterRows().filter(char => char.owned).map(char => [Number(char.id), char] as [number, any]),
   );
   const gearByChar = teamGearMap();
   return rows.map(row => savedTeamPayload(row, ownedById, gearByChar));
 }
 
-function normalizeMemberIds(raw) {
+function normalizeMemberIds(raw: unknown): number[] {
   if (!Array.isArray(raw)) return [];
-  const seen = new Set();
-  const ids = [];
+  const seen = new Set<number>();
+  const ids: number[] = [];
   for (const value of raw) {
     const id = Number(value);
     if (!id || seen.has(id)) continue;
@@ -1004,11 +1022,11 @@ function normalizeMemberIds(raw) {
   return ids;
 }
 
-function validOwnedIds() {
+function validOwnedIds(): Set<number> {
   return new Set(ownedCharacterRows().filter(char => char.owned).map(char => Number(char.id)));
 }
 
-function resolveLeaderId(memberIds, preferredId = null) {
+function resolveLeaderId(memberIds: number[], preferredId: number | string | null = null): number | null {
   const ids = new Set(memberIds.map(Number));
   if (!ids.size) return null;
   const members = ownedCharacterRows().filter(char => char.owned && ids.has(Number(char.id)));
@@ -1016,20 +1034,20 @@ function resolveLeaderId(memberIds, preferredId = null) {
   return leader ? Number(leader.id) : null;
 }
 
-export function createTeam(body = {}) {
+export function createTeam(body: any = {}) {
   const valid = validOwnedIds();
   const members = normalizeMemberIds(body.members).filter(id => valid.has(id));
   const name = String(body.name || '').trim().slice(0, 60);
   const notes = String(body.notes || '').slice(0, 500);
   const leaderId = resolveLeaderId(members, body.leaderOwnedCharacterId);
-  const maxPosition = Number(db.prepare('SELECT COALESCE(MAX(position), 0) AS max FROM teams').get().max) || 0;
+  const maxPosition = Number(db.prepare('SELECT COALESCE(MAX(position), 0) AS max FROM teams').get()?.max) || 0;
   const info = db.prepare(`
     INSERT INTO teams (name, members, leader_owned_character_id, notes, position) VALUES (?,?,?,?,?)
   `).run(name, JSON.stringify(members), leaderId, notes, maxPosition + 1);
   return getTeams().find(team => team.id === Number(info.lastInsertRowid)) || null;
 }
 
-export function updateTeam(id, body = {}) {
+export function updateTeam(id: number | string, body: any = {}) {
   const teamId = Number(id);
   const existing = db.prepare('SELECT * FROM teams WHERE id=?').get(teamId);
   if (!existing) return null;
@@ -1054,7 +1072,7 @@ export function updateTeam(id, body = {}) {
   return getTeams().find(team => team.id === teamId) || null;
 }
 
-export function deleteTeam(id) {
+export function deleteTeam(id: number | string): boolean {
   const info = db.prepare('DELETE FROM teams WHERE id=?').run(Number(id));
   return info.changes > 0;
 }
@@ -1065,7 +1083,7 @@ export function getInsights() {
   const allChars = db.prepare('SELECT * FROM game_characters ORDER BY name COLLATE NOCASE').all()
     .map(char => ({ ...char, tags: toArray(parseJson(char.tags, [])), profile: parseProfileNotes(char.notes || '') }));
   const wishlist = db.prepare('SELECT * FROM wishlist').all();
-  const wishlistByGame = new Map(wishlist.map(item => [item.game_character_id, item]));
+  const wishlistByGame = new Map<any, any>(wishlist.map(item => [item.game_character_id, item] as [any, any]));
   const coverage = buildCoverage(owned);
   const builds = buildNext(owned, coverage, wishlistByGame);
   const pulls = pullNext(allChars, owned, coverage, wishlistByGame);
@@ -1075,7 +1093,7 @@ export function getInsights() {
     WHERE oe.owned = 1 AND oe.assigned_owned_character_id IS NOT NULL
   `).all();
   const teamSuggestions = suggestTeams(owned, null, groupGearByCharacter(equippedRows));
-  const pullScores = {};
+  const pullScores: Record<string, { score: number; reasons: string[] }> = {};
   for (const char of pulls) pullScores[char.gameCharacterId] = { score: char.score, reasons: char.reasons };
   return {
     generatedAt: new Date().toISOString(),

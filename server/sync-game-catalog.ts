@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const catalogPath = path.join(__dirname, '..', 'data', 'game-catalog.json');
 
 // Some community translations differ slightly from the wiki names we already use.
-const CHARACTER_ALIASES = {
+const CHARACTER_ALIASES: Record<string, string> = {
   'mhar': 'maruha',
   'yoiduki': 'yoizuki',
   'excalibur box': 'box excalibur',
@@ -16,7 +16,7 @@ const CHARACTER_ALIASES = {
   'katas ignis': 'katas the ignis',
 };
 
-function normalize(s) {
+function normalize(s: unknown): string {
   return String(s || '')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -26,16 +26,16 @@ function normalize(s) {
     .trim();
 }
 
-function slugify(s) {
+function slugify(s: unknown): string {
   return normalize(s).replace(/\s+/g, '-');
 }
 
-function readCatalog() {
+function readCatalog(): any {
   if (!fs.existsSync(catalogPath)) return null;
   return JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
 }
 
-function uniqueId(base, gameId) {
+function uniqueId(base: string, gameId: string): string {
   let id = base;
   let n = 1;
   while (db.prepare('SELECT id FROM game_equipment WHERE id=?').get(id)) {
@@ -46,7 +46,7 @@ function uniqueId(base, gameId) {
   return id;
 }
 
-export function syncGameCatalog({ verbose = false } = {}) {
+export function syncGameCatalog({ verbose = false }: { verbose?: boolean } = {}) {
   const catalog = readCatalog();
   if (!catalog) {
     if (verbose) console.log('No data/game-catalog.json found; skipping game catalog sync.');
@@ -70,14 +70,14 @@ export function syncGameCatalog({ verbose = false } = {}) {
 
   let characters = 0;
   let equipment = 0;
-  const unknownCharacters = [];
-  const unknownEquipment = [];
+  const unknownCharacters: any[] = [];
+  const unknownEquipment: any[] = [];
 
   const tx = db.transaction(() => {
-    const localChars = new Map(
-      db.prepare('SELECT id, name FROM game_characters').all().map(r => [normalize(r.name), r])
+    const localChars = new Map<string, any>(
+      db.prepare('SELECT id, name FROM game_characters').all().map(r => [normalize(r.name), r] as [string, any])
     );
-    for (const [gameId, c] of Object.entries(catalog.characters || {})) {
+    for (const [gameId, c] of Object.entries(catalog.characters || {}) as [string, any][]) {
       const key = CHARACTER_ALIASES[normalize(c.name)] || normalize(c.name);
       const local = localChars.get(key);
       if (!local) {
@@ -88,12 +88,12 @@ export function syncGameCatalog({ verbose = false } = {}) {
       characters++;
     }
 
-    const localEq = new Map();
+    const localEq = new Map<string, any>();
     for (const r of db.prepare('SELECT id, name FROM game_equipment').all()) {
       const key = normalize(r.name);
       if (key) localEq.set(key, r);
     }
-    for (const [gameId, e] of Object.entries(catalog.equipment || {})) {
+    for (const [gameId, e] of Object.entries(catalog.equipment || {}) as [string, any][]) {
       const existingByGameId = db.prepare('SELECT id FROM game_equipment WHERE game_id=?').get(gameId);
       if (existingByGameId) {
         updateEquipment.run(gameId, e.rarity || '', e.slot || '', e.effect || '', e.source || '', existingByGameId.id);
@@ -137,6 +137,6 @@ export function syncGameCatalog({ verbose = false } = {}) {
   return { characters, equipment, unknownCharacters, unknownEquipment };
 }
 
-if (process.argv[1] && process.argv[1].endsWith('sync-game-catalog.js')) {
+if (process.argv[1] && process.argv[1].endsWith('sync-game-catalog.ts')) {
   syncGameCatalog({ verbose: true });
 }

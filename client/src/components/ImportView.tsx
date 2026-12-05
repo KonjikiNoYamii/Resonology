@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import Icon from './Icon.jsx';
-import { SLOT_LABEL } from '../lib/constants.js';
+import Icon from './Icon';
+import { SLOT_LABEL } from '../lib/constants';
 
 export default function ImportView({ onImport, onGoCharacters, onOpenAddEq }) {
   const [code, setCode] = useState('');

@@ -5,11 +5,11 @@ import { createTeam, deleteTeam, getInsights, getRecommendations, getTeams, upda
 
 export const router = Router();
 
-function parseJson(v, fallback) {
+function parseJson(v: any, fallback: any): any {
   try { return JSON.parse(v || ''); } catch { return fallback; }
 }
 
-function mapGameCharacter(r) {
+function mapGameCharacter(r: any) {
   return {
     ...r,
     tags: parseJson(r.tags, []),
@@ -17,7 +17,7 @@ function mapGameCharacter(r) {
     awakening_data: parseJson(r.awakening_data, []),
   };
 }
-function mapGameEquipment(r) {
+function mapGameEquipment(r: any) {
   return { ...r, effect_tags: parseJson(r.effect_tags, []) };
 }
 
@@ -64,7 +64,7 @@ router.post('/game/equipment', (req, res) => {
   res.json(mapGameEquipment(db.prepare('SELECT * FROM game_equipment WHERE id=?').get(b.id)));
 });
 
-function num(v) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+function num(v: any) { const n = Number(v); return Number.isFinite(n) ? n : null; }
 
 // --- Import from game team code ---
 router.post('/import/team-code', (req, res) => {
@@ -74,7 +74,7 @@ router.post('/import/team-code', (req, res) => {
     if (!input) return res.status(400).json({ error: 'Kode tim wajib diisi.' });
     res.json(importTeamCodes(input));
   } catch (e) {
-    res.status(400).json({ error: e.message || 'Gagal mengimpor kode tim.' });
+    res.status(400).json({ error: (e as Error).message || 'Gagal mengimpor kode tim.' });
   }
 });
 
@@ -134,7 +134,7 @@ router.put('/owned/characters/:gameCharacterId', (req, res) => {
     FROM owned_characters oc JOIN game_characters gc ON gc.id=oc.game_character_id
     WHERE oc.game_character_id=?
   `).get(gameCharacterId);
-  res.json({ ...row, tags: parseJson(row.tags, []), owned: !!row.owned });
+  res.json({ ...row!, tags: parseJson(row!.tags, []), owned: !!row!.owned });
 });
 
 router.delete('/owned/characters/:gameCharacterId', (req, res) => {
@@ -158,7 +158,7 @@ router.get('/owned/equipment', (req, res) => {
   res.json(rows);
 });
 
-function enforceOnePerSlot(assignedId, ownedEquipmentId, gameEquipmentId) {
+function enforceOnePerSlot(assignedId: any, ownedEquipmentId: any, gameEquipmentId: any) {
   if (!assignedId) return;
   const ge = db.prepare('SELECT slot FROM game_equipment WHERE id=?').get(gameEquipmentId);
   if (!ge) return;
@@ -190,7 +190,7 @@ router.post('/owned/equipment', (req, res) => {
   const id = Number(info.lastInsertRowid);
   enforceOnePerSlot(assigned, id, b.game_equipment_id);
   const row = db.prepare('SELECT * FROM owned_equipment WHERE id=?').get(id);
-  res.json({ ...row, owned: !!row.owned });
+  res.json({ ...row!, owned: !!row!.owned });
 });
 
 router.put('/owned/equipment/:id', (req, res) => {
@@ -215,7 +215,7 @@ router.put('/owned/equipment/:id', (req, res) => {
     notes: b.notes !== undefined ? b.notes : (existing.notes || '')
   });
   const row = db.prepare('SELECT * FROM owned_equipment WHERE id=?').get(id);
-  res.json({ ...row, owned: !!row.owned });
+  res.json({ ...row!, owned: !!row!.owned });
 });
 
 router.delete('/owned/equipment/:id', (req, res) => {
@@ -251,7 +251,7 @@ router.put('/wishlist/:gameCharacterId', (req, res) => {
     ON CONFLICT(game_character_id) DO UPDATE SET priority=excluded.priority, notes=excluded.notes
   `).run(gameCharacterId, priority, body.notes || '');
   const row = db.prepare('SELECT * FROM wishlist WHERE game_character_id=?').get(gameCharacterId);
-  res.json({ ...row, priority: Number(row.priority) || 3 });
+  res.json({ ...row!, priority: Number(row!.priority) || 3 });
 });
 
 router.delete('/wishlist/:gameCharacterId', (req, res) => {
@@ -260,9 +260,9 @@ router.delete('/wishlist/:gameCharacterId', (req, res) => {
 });
 
 // --- Banners / gacha planner ---
-function mapBanner(row) {
+function mapBanner(row: any) {
   const featuredIds = parseJson(row.featured, []);
-  const featured = featuredIds.map(id => {
+  const featured = featuredIds.map((id: any) => {
     const char = db.prepare(`
       SELECT gc.id, gc.name, gc.rarity, gc.role, gc.element, gc.notes, gc.image_url,
              oc.id AS owned_character_id, oc.owned, oc.level,
@@ -295,7 +295,7 @@ function mapBanner(row) {
   };
 }
 
-function sanitizeDate(value) {
+function sanitizeDate(value: any) {
   const text = String(value || '').trim();
   if (!text) return null;
   return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : null;

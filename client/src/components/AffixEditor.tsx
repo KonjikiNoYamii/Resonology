@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import AffixPicker from './AffixPicker.jsx';
-import Icon from './Icon.jsx';
+import AffixPicker from './AffixPicker';
+import Icon from './Icon';
 import {
   affixRangeValue,
   affixRolls,
@@ -12,7 +12,7 @@ import {
   parseAffix,
   serializeAffix,
   subAffixCount,
-} from '../lib/affix.js';
+} from '../lib/affix';
 
 export default function AffixEditor({ value, onChange, slot, faction, affixCount, compact = false }) {
   const { entries, legacy } = parseAffix(value);

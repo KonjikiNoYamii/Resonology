@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import Icon from './Icon.jsx';
-import { SearchBox, RarityBadge, GearImage } from './ui.jsx';
-import { RARITY_ORDER, SLOTS, SLOT_LABEL } from '../lib/constants.js';
+import Icon from './Icon';
+import { SearchBox, RarityBadge, GearImage } from './ui';
+import { RARITY_ORDER, SLOTS, SLOT_LABEL } from '../lib/constants';
 
 export default function EquipmentAddModal({
   open,

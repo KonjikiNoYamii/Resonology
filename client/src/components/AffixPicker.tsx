@@ -7,8 +7,8 @@ import React, {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import Icon from './Icon.jsx';
-import { affixRangeValue, affixValueText, formatAffixText } from '../lib/affix.js';
+import Icon from './Icon';
+import { affixRangeValue, affixValueText, formatAffixText } from '../lib/affix';
 
 function affixLabel(affix) {
   return formatAffixText(affix.text, affixRangeValue(affix, affix.text) || affixValueText(affix.max));

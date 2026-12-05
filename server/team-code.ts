@@ -4,7 +4,7 @@ import { syncGameCatalog } from './sync-game-catalog.js';
 
 const SLOT_NAMES = ['weapon', 'armor', 'accessory'];
 
-export function decodeTeamCode(input) {
+export function decodeTeamCode(input: unknown): any {
   let code = String(input || '').trim();
   if (!code) throw new Error('Kode tim kosong.');
 
@@ -16,7 +16,7 @@ export function decodeTeamCode(input) {
     // Not a URL; treat as a raw code.
   }
   if (code.includes('deckCode=')) {
-    code = decodeURIComponent(code.split('deckCode=').pop().split('&')[0]);
+    code = decodeURIComponent((code.split('deckCode=').pop() || '').split('&')[0]);
   }
   try { code = decodeURIComponent(code); } catch { /* keep raw */ }
 
@@ -49,7 +49,7 @@ export function decodeTeamCode(input) {
   return parsed;
 }
 
-function ensureOwnedCharacter(gameId) {
+function ensureOwnedCharacter(gameId: unknown): any {
   const gc = db.prepare('SELECT id, name FROM game_characters WHERE game_id=?').get(String(gameId));
   if (!gc) return null;
 
@@ -59,10 +59,10 @@ function ensureOwnedCharacter(gameId) {
     ON CONFLICT(game_character_id) DO UPDATE SET owned=1, updated_at=datetime('now')
   `).run(gc.id);
   const oc = db.prepare('SELECT * FROM owned_characters WHERE game_character_id=?').get(gc.id);
-  return { ownedId: oc.id, gameId: String(gameId), name: gc.name };
+  return { ownedId: oc!.id, gameId: String(gameId), name: gc.name };
 }
 
-function ensureOwnedEquipment(gameId, assignedOwnedId) {
+function ensureOwnedEquipment(gameId: unknown, assignedOwnedId?: number | null): any {
   const ge = db.prepare('SELECT id, name, slot FROM game_equipment WHERE game_id=?').get(String(gameId));
   if (!ge) return null;
 
@@ -77,16 +77,16 @@ function ensureOwnedEquipment(gameId, assignedOwnedId) {
     db.prepare("UPDATE owned_equipment SET assigned_owned_character_id=?, updated_at=datetime('now') WHERE id=?")
       .run(assignedOwnedId, oe.id);
   }
-  return { ownedEquipmentId: oe.id, gameId: String(gameId), name: ge.name, slot: ge.slot };
+  return { ownedEquipmentId: oe!.id, gameId: String(gameId), name: ge.name, slot: ge.slot };
 }
 
-function toSlotValues(v) {
+function toSlotValues(v: any): any[] {
   if (Array.isArray(v)) return v;
   if (v && typeof v === 'object') return [v.weapon, v.armor, v.accessory];
   return [];
 }
 
-function normalizeEquipmentList(raw) {
+function normalizeEquipmentList(raw: any): { slotIndex: number; values: any[] }[] {
   if (!raw) return [];
   if (Array.isArray(raw)) {
     return raw.map((v, i) => ({ slotIndex: i, values: toSlotValues(v) }));
@@ -99,7 +99,7 @@ function normalizeEquipmentList(raw) {
   return [];
 }
 
-export function importTeamCodes(input) {
+export function importTeamCodes(input: unknown) {
   // Make sure the catalog is linked even if the DB was created before this feature.
   syncGameCatalog();
 
@@ -109,10 +109,10 @@ export function importTeamCodes(input) {
     .filter(Boolean);
   if (!lines.length) throw new Error('Masukkan minimal satu kode tim.');
 
-  const teams = [];
+  const teams: any[] = [];
   const summary = { teams: 0, characters: 0, equipment: 0, unknownCharacters: 0, unknownEquipment: 0 };
-  const unknownCharacters = [];
-  const unknownEquipment = [];
+  const unknownCharacters: any[] = [];
+  const unknownEquipment: any[] = [];
 
   const tx = db.transaction(() => {
     for (const [lineIndex, line] of lines.entries()) {
@@ -120,7 +120,7 @@ export function importTeamCodes(input) {
       const roleList = parsed.roleList || [];
       const equipmentList = normalizeEquipmentList(parsed.equipment);
 
-      const team = {
+      const team: any = {
         index: lineIndex + 1,
         leaderGameId: parsed.header && parsed.header !== -1 ? String(parsed.header) : null,
         characters: [],
@@ -128,9 +128,9 @@ export function importTeamCodes(input) {
       };
 
       // roleIndex -> owned character, so each gear piece can be assigned correctly.
-      const byRoleIndex = new Map();
-      const byGameCharacterId = new Map();
-      roleList.forEach((gameId, i) => {
+      const byRoleIndex = new Map<number, any>();
+      const byGameCharacterId = new Map<string, any>();
+      roleList.forEach((gameId: any, i: number) => {
         const n = Number(gameId);
         if (!Number.isFinite(n) || n <= 0) return;
         const owned = ensureOwnedCharacter(n);
@@ -146,8 +146,8 @@ export function importTeamCodes(input) {
         summary.characters++;
       });
 
-      const importedEquipmentKeys = new Set();
-      function addEquipment(gameId, owner, slotHint) {
+      const importedEquipmentKeys = new Set<string>();
+      function addEquipment(gameId: any, owner: any, slotHint?: string) {
         const n = Number(gameId);
         if (!Number.isFinite(n) || n <= 0) return;
         const key = `${owner?.ownedId || 0}:${n}`;

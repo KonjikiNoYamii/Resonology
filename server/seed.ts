@@ -13,14 +13,14 @@ const CHARACTER_ID_ALIASES = {
   'shizuru-summer': 'shizuru-the-summer-chaser',
 };
 
-function readJson(file) {
+function readJson(file: string): any[] {
   const p = path.join(dataDir, file);
   if (!fs.existsSync(p)) return [];
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
-function count(table) {
-  return db.prepare(`SELECT COUNT(*) AS c FROM ${table}`).get().c;
+function count(table: string): number {
+  return db.prepare(`SELECT COUNT(*) AS c FROM ${table}`).get()?.c;
 }
 
 export function syncEquipmentImages() {
@@ -68,7 +68,7 @@ export function seedCharacters() {
       notes=CASE WHEN excluded.notes!='' THEN excluded.notes ELSE game_characters.notes END,
       source=excluded.source
   `);
-  const tx = db.transaction((items) => {
+  const tx = db.transaction((items: any[]) => {
     for (const r of items) {
       stmt.run({
         id: r.id,
@@ -103,7 +103,7 @@ export function seedEquipment() {
       atk_break=excluded.atk_break, hp_break=excluded.hp_break, def_break=excluded.def_break,
       effect=excluded.effect, effect_tags=excluded.effect_tags, source=excluded.source, notes=excluded.notes
   `);
-  const tx = db.transaction((items) => {
+  const tx = db.transaction((items: any[]) => {
     for (const r of items) {
       stmt.run({
         id: r.id,
@@ -155,7 +155,7 @@ export function migrateCharacterAliases() {
   tx();
 }
 
-if (process.argv[1] && process.argv[1].endsWith('seed.js')) {
+if (process.argv[1] && process.argv[1].endsWith('seed.ts')) {
   const chars = seedCharacters();
   migrateCharacterAliases();
   const equipment = seedEquipment();

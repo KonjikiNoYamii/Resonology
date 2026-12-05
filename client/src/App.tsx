@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { api } from './api.js';
-import Icon from './components/Icon.jsx';
-import CharacterView from './components/CharacterView.jsx';
-import EquipmentView from './components/EquipmentView.jsx';
-import EquipmentAddModal from './components/EquipmentAddModal.jsx';
-import PlannerView from './components/PlannerView.jsx';
-import ImportView from './components/ImportView.jsx';
-import CatalogView from './components/CatalogView.jsx';
-import { toInt } from './lib/constants.js';
+import { api } from './api';
+import Icon from './components/Icon';
+import CharacterView from './components/CharacterView';
+import EquipmentView from './components/EquipmentView';
+import EquipmentAddModal from './components/EquipmentAddModal';
+import PlannerView from './components/PlannerView';
+import ImportView from './components/ImportView';
+import CatalogView from './components/CatalogView';
+import { toInt } from './lib/constants';
 
 const NAV = [
   { id: 'characters', label: 'Karakter', icon: 'characters' },

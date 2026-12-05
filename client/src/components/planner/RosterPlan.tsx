@@ -1,7 +1,7 @@
 import React from 'react';
-import Icon from '../Icon.jsx';
-import { Avatar, RarityBadge } from '../ui.jsx';
-import { wishlistPriorityLabel } from '../../lib/planner.js';
+import Icon from '../Icon';
+import { Avatar, RarityBadge } from '../ui';
+import { wishlistPriorityLabel } from '../../lib/planner';
 
 export default function RosterPlan({
   insights,

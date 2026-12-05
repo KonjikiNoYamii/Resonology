@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import Icon from '../Icon.jsx';
-import { Avatar, EmptyState, RarityBadge, SearchBox } from '../ui.jsx';
+import Icon from '../Icon';
+import { Avatar, EmptyState, RarityBadge, SearchBox } from '../ui';
 import {
   bannerStatus,
   formatDay,
   formatNumber,
   gachaStats,
   wishlistPriorityLabel,
-} from '../../lib/planner.js';
+} from '../../lib/planner';
 
 function toDraft(profile) {
   return {

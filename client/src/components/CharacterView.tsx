@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import Icon from './Icon.jsx';
-import { Avatar, EmptyState, NumberField, RarityBadge, SearchBox, StatusPill } from './ui.jsx';
-import { SLOTS, SLOT_LABEL, RARITY_ORDER } from '../lib/constants.js';
-import { affixCount, affixSummary } from '../lib/affix.js';
-import { wishlistPriorityLabel } from '../lib/planner.js';
-import { useDraft } from '../lib/useDraft.js';
+import Icon from './Icon';
+import { Avatar, EmptyState, NumberField, RarityBadge, SearchBox, StatusPill } from './ui';
+import { SLOTS, SLOT_LABEL, RARITY_ORDER } from '../lib/constants';
+import { affixCount, affixSummary } from '../lib/affix';
+import { wishlistPriorityLabel } from '../lib/planner';
+import { useDraft } from '../lib/useDraft';
 
 const SLOT_ICON = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
 

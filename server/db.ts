@@ -7,7 +7,26 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(__dirname, '..', 'data');
 fs.mkdirSync(dataDir, { recursive: true });
 const dbPath = path.join(dataDir, 'reso.sqlite');
-const db = new Database(dbPath);
+
+// SQLite rows are dynamic by nature. We type the database boundary as records of
+// `any` so callers keep strict checking in their own code without every query
+// result turning into `unknown` and cascading through the analysis layer.
+type DbRow = Record<string, any>;
+
+interface TypedStatement {
+  all(...params: any[]): DbRow[];
+  get(...params: any[]): DbRow | undefined;
+  run(...params: any[]): Database.RunResult;
+}
+
+interface TypedDatabase {
+  prepare(sql: string): TypedStatement;
+  exec(sql: string): void;
+  pragma(source: string, options?: Record<string, unknown>): unknown;
+  transaction<T extends (...args: any[]) => any>(fn: T): T;
+}
+
+const db = new Database(dbPath) as unknown as TypedDatabase;
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
@@ -121,7 +140,7 @@ CREATE TABLE IF NOT EXISTS app_settings (
 `);
 
 // Lightweight migrations for databases created before game IDs were tracked.
-function ensureColumn(table, column, definition) {
+function ensureColumn(table: string, column: string, definition: string) {
   const cols = db.prepare(`PRAGMA table_info(${table})`).all();
   if (!cols.some(c => c.name === column)) {
     db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);

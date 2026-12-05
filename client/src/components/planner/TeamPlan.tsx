@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import Icon from '../Icon.jsx';
-import { Avatar, EmptyState, RarityBadge } from '../ui.jsx';
+import Icon from '../Icon';
+import { Avatar, EmptyState, RarityBadge } from '../ui';
 
 const GRADE_COLOR = { S: 'var(--good)', A: '#7dd3fc', B: 'var(--accent)', C: 'var(--warn)', D: 'var(--bad)' };
 const MAX_MEMBERS = 5;

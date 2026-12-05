@@ -23,9 +23,9 @@ const onlyArg = args.find(arg => arg.startsWith('--only='));
 const only = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').map(s => s.trim()).filter(Boolean)) : null;
 const force = args.includes('--all');
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const sleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
 
-function decodeEntities(s) {
+function decodeEntities(s: unknown): string {
   return String(s || '')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
@@ -38,7 +38,7 @@ function decodeEntities(s) {
     .replace(/&hellip;/g, '…');
 }
 
-function cleanText(html) {
+function cleanText(html: unknown): string {
   return decodeEntities(String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''))
     .split('\n')
     .map(line => line.replace(/[ \t]+/g, ' ').trim())
@@ -47,7 +47,7 @@ function cleanText(html) {
     .trim();
 }
 
-function panel(html, tab) {
+function panel(html: string, tab: string): string {
   const marker = `data-tabpanel="${tab}"`;
   const start = html.indexOf(marker);
   if (start < 0) return '';
@@ -55,7 +55,7 @@ function panel(html, tab) {
   return html.slice(start, next < 0 ? html.length : next);
 }
 
-function parseCards(html, tab) {
+function parseCards(html: string, tab: string) {
   const segment = panel(html, tab);
   return [...segment.matchAll(/<article class="skill-card">([\s\S]*?)<\/article>/g)]
     .map(([, inner]) => {
@@ -79,7 +79,7 @@ function parseCards(html, tab) {
     .filter(card => card.level && card.name);
 }
 
-async function fetchPage(id) {
+async function fetchPage(id: string): Promise<string | null> {
   const url = `${BASE}/characters/${encodeURIComponent(id)}`;
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
@@ -93,7 +93,7 @@ async function fetchPage(id) {
     } catch (err) {
       if (attempt === MAX_RETRIES) throw err;
       const wait = REQUEST_DELAY_MS * attempt * 2;
-      console.warn(`  retry ${attempt}/${MAX_RETRIES - 1} for ${id}: ${err.message}`);
+      console.warn(`  retry ${attempt}/${MAX_RETRIES - 1} for ${id}: ${(err as Error).message}`);
       await sleep(wait);
     }
   }
@@ -119,7 +119,7 @@ if (!targets.length) {
 console.log(`Mengambil data Resonance/Awakening untuk ${targets.length} karakter…`);
 
 const seedRows = fs.existsSync(seedFile) ? JSON.parse(fs.readFileSync(seedFile, 'utf8')) : [];
-const seedById = new Map(seedRows.map(row => [row.id, row]));
+const seedById = new Map<any, any>(seedRows.map((row: any) => [row.id, row] as [any, any]));
 const update = db.prepare(`
   UPDATE game_characters SET resonance_data=?, awakening_data=? WHERE id=?
 `);
@@ -152,7 +152,7 @@ for (const [index, row] of targets.entries()) {
     }
   } catch (err) {
     failed++;
-    console.warn(`${label}: gagal — ${err.message}`);
+    console.warn(`${label}: gagal — ${(err as Error).message}`);
   }
   await sleep(REQUEST_DELAY_MS);
 }

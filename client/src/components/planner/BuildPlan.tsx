@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
-import Icon from '../Icon.jsx';
-import { Avatar, EmptyState, GearImage, RarityBadge } from '../ui.jsx';
-import { SLOTS, SLOT_LABEL } from '../../lib/constants.js';
-import { affixValueText, formatAffixText, suggestAffixes } from '../../lib/affix.js';
-import { relativeScore, wishlistPriorityLabel } from '../../lib/planner.js';
+import Icon from '../Icon';
+import { Avatar, EmptyState, GearImage, RarityBadge } from '../ui';
+import { SLOTS, SLOT_LABEL } from '../../lib/constants';
+import { affixValueText, formatAffixText, suggestAffixes } from '../../lib/affix';
+import { relativeScore, wishlistPriorityLabel } from '../../lib/planner';
 
 const SLOT_ICON = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
 const GRADE_COLOR = { S: 'var(--good)', A: '#7dd3fc', B: 'var(--accent)', C: 'var(--warn)', D: 'var(--bad)' };

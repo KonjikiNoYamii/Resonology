@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import Icon from './Icon.jsx';
-import { clampNum, initialOf, rarityKey } from '../lib/constants.js';
-import { statusLabel } from '../lib/useDraft.js';
+import Icon from './Icon';
+import { clampNum, initialOf, rarityKey } from '../lib/constants';
+import { statusLabel } from '../lib/useDraft';
 
 export function NumberField({ label, value, onChange, min = 0, max = 999, step = 1, hint }) {
   function bump(delta) {

@@ -19,7 +19,7 @@ const dataDir = path.join(__dirname, '..', 'data');
 const rawDir = path.join(dataDir, 'raw');
 fs.mkdirSync(rawDir, { recursive: true });
 
-function slug(s) {
+function slug(s: unknown): string {
   return String(s).toLowerCase().replace(/\[/g, '').replace(/\]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 

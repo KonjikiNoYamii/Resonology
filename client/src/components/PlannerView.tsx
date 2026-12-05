@@ -1,9 +1,9 @@
 import React from 'react';
-import Icon from './Icon.jsx';
-import BuildPlan from './planner/BuildPlan.jsx';
-import TeamPlan from './planner/TeamPlan.jsx';
-import RosterPlan from './planner/RosterPlan.jsx';
-import GachaPlan from './planner/GachaPlan.jsx';
+import Icon from './Icon';
+import BuildPlan from './planner/BuildPlan';
+import TeamPlan from './planner/TeamPlan';
+import RosterPlan from './planner/RosterPlan';
+import GachaPlan from './planner/GachaPlan';
 
 const TABS = [
   { id: 'build', label: 'Build & Gear', icon: 'sliders' },

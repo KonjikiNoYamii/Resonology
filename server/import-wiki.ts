@@ -32,16 +32,16 @@ const ELEMENT_TAGS = new Set([
   'umbra', '虚光', '爆音',
 ]);
 
-const TAG_ALIASES = {
+const TAG_ALIASES: Record<string, string> = {
   'rever.': 'reverb',
   'enviro.': 'environment',
 };
 
-function sleep(ms) {
+function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function decodeEntities(s) {
+function decodeEntities(s: unknown): string {
   return String(s || '')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
@@ -51,15 +51,15 @@ function decodeEntities(s) {
     .replace(/&nbsp;/g, ' ');
 }
 
-function cleanText(s) {
+function cleanText(s: unknown): string {
   return decodeEntities(String(s || '').replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function normalizeTags(tags) {
-  const seen = new Set();
-  const out = [];
+function normalizeTags(tags: string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
   for (const raw of tags) {
     let tag = cleanText(raw).toLowerCase();
     tag = TAG_ALIASES[tag] || tag;
@@ -70,10 +70,10 @@ function normalizeTags(tags) {
   return out;
 }
 
-function parseList(html) {
+function parseList(html: string) {
   const cards = [...html.matchAll(/<a class="char-grid-card[^"]*" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)];
   return cards.map(([, href, attrs, inner]) => {
-    const slug = href.split('/').filter(Boolean).pop();
+    const slug = href.split('/').filter(Boolean).pop() || '';
     const name = cleanText((inner.match(/char-grid-name">([\s\S]*?)<\/div>/) || [])[1] || slug);
     const faction = cleanText((inner.match(/char-grid-faction">([\s\S]*?)<\/span>/) || [])[1] || '');
     const rarity = (attrs.match(/data-rarity="([^"]*)"/) || [])[1] || '';
@@ -93,8 +93,8 @@ function parseList(html) {
   }).filter(x => x.id && x.name);
 }
 
-function parseDetail(html) {
-  const meta = {};
+function parseDetail(html: string) {
+  const meta: Record<string, string> = {};
   for (const m of html.matchAll(/<div class="meta-cell"><div class="mono-tiny dim">([^<]+)<\/div><div class="b">([^<]+)<\/div><\/div>/g)) {
     meta[cleanText(m[1]).toLowerCase()] = cleanText(m[2]);
   }
@@ -109,12 +109,12 @@ function parseDetail(html) {
   };
 }
 
-function deriveElement(tags) {
+function deriveElement(tags: string[]): string {
   return [...new Set(tags.filter(t => ELEMENT_TAGS.has(t)))].join(', ');
 }
 
-async function fetchText(url) {
-  let lastErr;
+async function fetchText(url: string): Promise<string> {
+  let lastErr: Error | undefined;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     const res = await fetch(url, {
       headers: {
@@ -129,16 +129,16 @@ async function fetchText(url) {
     console.warn(`    retry ${attempt + 1}/${MAX_RETRIES} in ${wait / 1000}s (${res.status})`);
     await sleep(wait);
   }
-  throw lastErr;
+  throw lastErr ?? new Error(`Failed to fetch ${url}`);
 }
 
 async function main() {
   fs.mkdirSync(dataDir, { recursive: true });
-  let previous = [];
+  let previous: any[] = [];
   if (fs.existsSync(outFile)) {
     try { previous = JSON.parse(fs.readFileSync(outFile, 'utf8')); } catch { previous = []; }
   }
-  const previousById = new Map(previous.map(r => [r.id, r]));
+  const previousById = new Map<any, any>(previous.map((r: any) => [r.id, r] as [any, any]));
 
   console.log('Fetching character list from wiki...');
   const listHtml = await fetchText(`${BASE}/characters`);
@@ -146,7 +146,7 @@ async function main() {
   if (!list.length) throw new Error('No characters parsed from wiki list page');
   console.log(`Found ${list.length} characters.`);
 
-  const rows = [];
+  const rows: any[] = [];
   let fetched = 0;
   for (let i = 0; i < list.length; i++) {
     const item = list[i];
@@ -156,7 +156,7 @@ async function main() {
       position: prev?.position || '',
       faction: prev?.faction || '',
       identity: prev?.identity || '',
-      tags: [],
+      tags: [] as string[],
     };
 
     if (!detail.role) {
@@ -165,7 +165,7 @@ async function main() {
         detail = { ...detail, ...parseDetail(await fetchText(`${BASE}/characters/${item.id}`)) };
         fetched++;
       } catch (e) {
-        console.warn(`  ! ${item.name}: ${e.message}`);
+        console.warn(`  ! ${item.name}: ${(e as Error).message}`);
       }
     }
 
