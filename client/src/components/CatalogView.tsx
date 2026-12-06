@@ -3,24 +3,29 @@ import Icon from './Icon';
 import { Avatar, GearImage, RarityBadge, SearchBox } from './ui';
 import { RARITY_ORDER, SLOT_LABEL, SLOTS } from '../lib/constants';
 
-export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq }) {
+export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq }: {
+  gameChars: any[];
+  gameEq: any[];
+  onSaveChar: (data: any) => any;
+  onSaveEq: (data: any) => any;
+}) {
   const [kind, setKind] = useState('characters');
   const [query, setQuery] = useState('');
-  const [charDraft, setCharDraft] = useState(null);
-  const [eqDraft, setEqDraft] = useState(null);
+  const [charDraft, setCharDraft] = useState<any>(null);
+  const [eqDraft, setEqDraft] = useState<any>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   const filteredChars = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return gameChars.filter(c => !q || `${c.name} ${c.rarity} ${c.role} ${c.element} ${(c.tags || []).join(' ')}`.toLowerCase().includes(q));
+    return gameChars.filter((c: any) => !q || `${c.name} ${c.rarity} ${c.role} ${c.element} ${(c.tags || []).join(' ')}`.toLowerCase().includes(q));
   }, [gameChars, query]);
 
   const filteredEq = useMemo(() => {
     const q = query.trim().toLowerCase();
     return gameEq
-      .filter(e => !q || `${e.name} ${e.rarity} ${e.slot} ${e.effect} ${e.source}`.toLowerCase().includes(q))
-      .sort((a, b) => (RARITY_ORDER[a.rarity] ?? 9) - (RARITY_ORDER[b.rarity] ?? 9) || String(a.name).localeCompare(String(b.name)));
+      .filter((e: any) => !q || `${e.name} ${e.rarity} ${e.slot} ${e.effect} ${e.source}`.toLowerCase().includes(q))
+      .sort((a: any, b: any) => (RARITY_ORDER[a.rarity] ?? 9) - (RARITY_ORDER[b.rarity] ?? 9) || String(a.name).localeCompare(String(b.name)));
   }, [gameEq, query]);
 
   function newCharacter() {
@@ -33,37 +38,37 @@ export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq })
     setEqDraft({ id: '', name: '', rarity: '', slot: 'weapon', atk: '', hp: '', def: '', effect: '', effect_tags: '', source: '', image_url: '', notes: '' });
   }
 
-  async function saveCharacter(event) {
+  async function saveCharacter(event: any) {
     event.preventDefault();
     setSaving(true);
     setError('');
     try {
       await onSaveChar({
         ...charDraft,
-        tags: String(charDraft.tags || '').split(',').map(s => s.trim()).filter(Boolean),
+        tags: String(charDraft.tags || '').split(',').map((s: string) => s.trim()).filter(Boolean),
       });
       setCharDraft(null);
-    } catch (e) {
+    } catch (e: any) {
       setError(e.message);
     } finally {
       setSaving(false);
     }
   }
 
-  async function saveEquipment(event) {
+  async function saveEquipment(event: any) {
     event.preventDefault();
     setSaving(true);
     setError('');
     try {
       await onSaveEq({
         ...eqDraft,
-        effect_tags: String(eqDraft.effect_tags || '').split(',').map(s => s.trim()).filter(Boolean),
+        effect_tags: String(eqDraft.effect_tags || '').split(',').map((s: string) => s.trim()).filter(Boolean),
         atk: eqDraft.atk || null,
         hp: eqDraft.hp || null,
         def: eqDraft.def || null,
       });
       setEqDraft(null);
-    } catch (e) {
+    } catch (e: any) {
       setError(e.message);
     } finally {
       setSaving(false);
@@ -101,7 +106,7 @@ export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq })
       {charDraft && (
         <form className="panel edit-panel" onSubmit={saveCharacter}>
           <div className="panel-head">
-            <h3>{gameChars.some(c => c.id === charDraft.id) ? 'Edit karakter' : 'Karakter baru'}</h3>
+            <h3>{gameChars.some((c: any) => c.id === charDraft.id) ? 'Edit karakter' : 'Karakter baru'}</h3>
             <button type="button" className="icon-btn" onClick={() => setCharDraft(null)}><Icon name="x" size={17} /></button>
           </div>
           <div className="form-grid">
@@ -124,7 +129,7 @@ export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq })
       {eqDraft && (
         <form className="panel edit-panel" onSubmit={saveEquipment}>
           <div className="panel-head">
-            <h3>{gameEq.some(e => e.id === eqDraft.id) ? 'Edit equipment' : 'Equipment baru'}</h3>
+            <h3>{gameEq.some((e: any) => e.id === eqDraft.id) ? 'Edit equipment' : 'Equipment baru'}</h3>
             <button type="button" className="icon-btn" onClick={() => setEqDraft(null)}><Icon name="x" size={17} /></button>
           </div>
           <div className="form-grid">
@@ -133,7 +138,7 @@ export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq })
             <label><span>Rarity</span><input value={eqDraft.rarity} onChange={e => setEqDraft({ ...eqDraft, rarity: e.target.value })} /></label>
             <label><span>Slot</span>
               <select value={eqDraft.slot} onChange={e => setEqDraft({ ...eqDraft, slot: e.target.value })}>
-                {SLOTS.map(s => <option key={s} value={s}>{SLOT_LABEL[s]}</option>)}
+                {SLOTS.map((s: any) => <option key={s} value={s}>{SLOT_LABEL[s]}</option>)}
               </select>
             </label>
             <label><span>ATK</span><input value={eqDraft.atk || ''} onChange={e => setEqDraft({ ...eqDraft, atk: e.target.value })} /></label>
@@ -154,7 +159,7 @@ export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq })
 
       {kind === 'characters' ? (
         <div className="catalog-list">
-          {filteredChars.map(c => (
+          {filteredChars.map((c: any) => (
             <article className="catalog-row" key={c.id}>
               <Avatar name={c.name} imageUrl={c.image_url} size="sm" />
               <div className="catalog-row-main">
@@ -164,7 +169,7 @@ export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq })
                   <span className="muted small">{c.role}{c.element ? ` · ${c.element}` : ''}</span>
                 </div>
                 {(c.tags || []).length > 0 && (
-                  <div className="tag-row">{c.tags.slice(0, 10).map(t => <span key={t} className="chip tiny">{t}</span>)}</div>
+                  <div className="tag-row">{c.tags.slice(0, 10).map((t: any) => <span key={t} className="chip tiny">{t}</span>)}</div>
                 )}
               </div>
               <button type="button" className="btn subtle sm" onClick={() => { setCharDraft({ ...c, tags: (c.tags || []).join(', ') }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
@@ -176,7 +181,7 @@ export default function CatalogView({ gameChars, gameEq, onSaveChar, onSaveEq })
         </div>
       ) : (
         <div className="catalog-list">
-          {filteredEq.map(e => (
+          {filteredEq.map((e: any) => (
             <article className="catalog-row" key={e.id}>
               <GearImage name={e.name} imageUrl={e.image_url} slot={e.slot} size="sm" />
               <div className="catalog-row-main">

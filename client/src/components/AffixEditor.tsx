@@ -14,17 +14,24 @@ import {
   subAffixCount,
 } from '../lib/affix';
 
-export default function AffixEditor({ value, onChange, slot, faction, affixCount, compact = false }) {
-  const { entries, legacy } = parseAffix(value);
+export default function AffixEditor({ value, onChange, slot, faction, affixCount, compact = false }: {
+  value: any;
+  onChange: (value: string) => void;
+  slot: string;
+  faction: any;
+  affixCount: any;
+  compact?: boolean;
+}) {
+  const { entries, legacy }: { entries: any[]; legacy: any } = parseAffix(value);
   const subCount = Math.max(subAffixCount(slot, affixCount), entries.length);
   const pools = useMemo(() => buildAffixPools(slot, faction), [slot, faction]);
   const total = Number(affixCount) || defaultAffixCount(slot);
 
-  function commit(next) {
+  function commit(next: any[]) {
     onChange(serializeAffix(next.filter(Boolean)));
   }
 
-  function pickAfter(index, affix) {
+  function pickAfter(index: number, affix: any) {
     const next = [...entries];
     while (next.length <= index) next.push(null);
     if (!affix) next[index] = null;
@@ -32,12 +39,12 @@ export default function AffixEditor({ value, onChange, slot, faction, affixCount
     commit(next);
   }
 
-  function updateRoll(index, roll) {
-    commit(entries.map((entry, i) => (i === index ? { ...entry, value: roll } : entry)));
+  function updateRoll(index: number, roll: any) {
+    commit(entries.map((entry: any, i: number) => (i === index ? { ...entry, value: roll } : entry)));
   }
 
-  function clearRow(index) {
-    commit(entries.filter((_, i) => i !== index));
+  function clearRow(index: number) {
+    commit(entries.filter((_: any, i: number) => i !== index));
   }
 
   return (
@@ -81,7 +88,7 @@ export default function AffixEditor({ value, onChange, slot, faction, affixCount
                 <AffixPicker
                   value={entry}
                   pools={pools}
-                  onSelect={affix => pickAfter(index, affix)}
+                  onSelect={(affix: any) => pickAfter(index, affix)}
                   placeholder={`Pilih sub-affix ${index + 1}`}
                 />
               </div>
@@ -94,7 +101,7 @@ export default function AffixEditor({ value, onChange, slot, faction, affixCount
                     onChange={event => updateRoll(index, event.target.value)}
                   >
                     <option value="">Roll</option>
-                    {rolls.values.map(value => (
+                    {rolls.values.map((value: any) => (
                       <option key={value} value={value}>{value}{rolls.unit}</option>
                     ))}
                   </select>

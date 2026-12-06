@@ -9,7 +9,7 @@ import {
   wishlistPriorityLabel,
 } from '../../lib/planner';
 
-function toDraft(profile) {
+function toDraft(profile: any) {
   return {
     currency: String(profile?.currency ?? 0),
     pity: String(profile?.pity ?? 0),
@@ -33,26 +33,37 @@ export default function GachaPlan({
   onDeleteBanner,
   onToggleWishlist,
   onSaveWishlist,
+}: {
+  profile: any;
+  banners: any[];
+  wishlist: any[];
+  gameChars: any[];
+  insights: any;
+  onSaveProfile: (data: any) => any;
+  onSaveBanner: (id: any, data: any) => any;
+  onDeleteBanner: (id: any) => any;
+  onToggleWishlist: (id: any) => any;
+  onSaveWishlist: (id: any, priority: any) => any;
 }) {
   const [draft, setDraft] = useState(() => toDraft(profile));
   const [saving, setSaving] = useState(false);
   const [profileError, setProfileError] = useState('');
-  const [editingBanner, setEditingBanner] = useState(null);
+  const [editingBanner, setEditingBanner] = useState<any>(null);
 
   useEffect(() => setDraft(toDraft(profile)), [profile]);
 
   const wishlistByGameId = useMemo(
-    () => new Map(wishlist.map(item => [item.game_character_id, item])),
+    () => new Map<any, any>(wishlist.map(item => [item.game_character_id, item])),
     [wishlist],
   );
   const stats = useMemo(() => gachaStats({ ...draft, guaranteed: draft.guaranteed ? 1 : 0 }), [draft]);
-  const targetBanner = banners.find(banner => String(banner.id) === String(profile?.target_banner_id));
+  const targetBanner = banners.find((banner: any) => String(banner.id) === String(profile?.target_banner_id));
 
-  function setField(key, value) {
-    setDraft(prev => ({ ...prev, [key]: value }));
+  function setField(key: string, value: any) {
+    setDraft((prev: any) => ({ ...prev, [key]: value }));
   }
 
-  async function saveProfile(event) {
+  async function saveProfile(event: any) {
     event.preventDefault();
     setSaving(true);
     setProfileError('');
@@ -67,29 +78,29 @@ export default function GachaPlan({
         target_banner_id: draft.target_banner_id ? Number(draft.target_banner_id) : null,
         notes: draft.notes,
       });
-    } catch (error) {
+    } catch (error: any) {
       setProfileError(error.message);
     } finally {
       setSaving(false);
     }
   }
 
-  async function setTarget(bannerId) {
+  async function setTarget(bannerId: any) {
     const next = Number(profile?.target_banner_id) === Number(bannerId) ? null : bannerId;
     try {
       await onSaveProfile({ target_banner_id: next });
-    } catch (error) {
+    } catch (error: any) {
       setProfileError(error.message);
     }
   }
 
-  async function saveBanner(data) {
+  async function saveBanner(data: any) {
     await onSaveBanner(editingBanner?.id || null, data);
     setEditingBanner(null);
   }
 
   const addCandidates = (insights?.pullNext || [])
-    .filter(item => !wishlistByGameId.has(item.gameCharacterId))
+    .filter((item: any) => !wishlistByGameId.has(item.gameCharacterId))
     .slice(0, 5);
 
   return (
@@ -127,7 +138,7 @@ export default function GachaPlan({
               <span className="field-label">Banner target</span>
               <select value={draft.target_banner_id} onChange={event => setField('target_banner_id', event.target.value)}>
                 <option value="">Belum memilih</option>
-                {banners.map(banner => <option key={banner.id} value={banner.id}>{banner.name}</option>)}
+                {banners.map((banner: any) => <option key={banner.id} value={banner.id}>{banner.name}</option>)}
               </select>
             </label>
             <label className="checkbox-field full">
@@ -206,7 +217,7 @@ export default function GachaPlan({
         </div>
         {wishlist.length ? (
           <div className="wishlist-list">
-            {wishlist.map(item => (
+            {wishlist.map((item: any) => (
               <div className="wishlist-row" key={item.game_character_id}>
                 <Avatar name={item.name} imageUrl={item.image_url} size="sm" owned={item.owned} />
                 <div className="wishlist-row-main">
@@ -224,7 +235,7 @@ export default function GachaPlan({
                     onChange={event => onSaveWishlist(item.game_character_id, Number(event.target.value))}
                     aria-label={`Prioritas ${item.name}`}
                   >
-                    {[1, 2, 3, 4, 5].map(value => <option key={value} value={value}>{value} · {wishlistPriorityLabel(value)}</option>)}
+                    {[1, 2, 3, 4, 5].map((value: number) => <option key={value} value={value}>{value} · {wishlistPriorityLabel(value)}</option>)}
                   </select>
                 </label>
                 <button
@@ -248,7 +259,7 @@ export default function GachaPlan({
           <div className="add-wishlist">
             <span className="field-label">Saran incaran dari kebutuhan roster</span>
             <div className="add-wishlist-list">
-              {addCandidates.map(item => (
+              {addCandidates.map((item: any) => (
                 <button
                   type="button"
                   className="add-wishlist-row"
@@ -285,7 +296,7 @@ export default function GachaPlan({
         {editingBanner && (
           <BannerEditor
             key={editingBanner.id || 'new'}
-            banner={editingBanner.id ? banners.find(item => item.id === editingBanner.id) : null}
+            banner={editingBanner.id ? banners.find((item: any) => item.id === editingBanner.id) : null}
             gameChars={gameChars}
             wishlistByGameId={wishlistByGameId}
             onCancel={() => setEditingBanner(null)}
@@ -295,7 +306,7 @@ export default function GachaPlan({
 
         {banners.length ? (
           <div className="banner-list">
-            {banners.map(banner => (
+            {banners.map((banner: any) => (
               <BannerCard
                 key={banner.id}
                 banner={banner}
@@ -316,7 +327,13 @@ export default function GachaPlan({
   );
 }
 
-function BannerCard({ banner, isTarget, onSetTarget, onEdit, onDelete }) {
+function BannerCard({ banner, isTarget, onSetTarget, onEdit, onDelete }: {
+  banner: any;
+  isTarget: boolean;
+  onSetTarget: () => any;
+  onEdit: () => any;
+  onDelete: () => any;
+}) {
   const status = bannerStatus(banner);
   return (
     <article className={`banner-card ${status.status}`}>
@@ -348,7 +365,7 @@ function BannerCard({ banner, isTarget, onSetTarget, onEdit, onDelete }) {
 
       {banner.featured.length > 0 ? (
         <div className="banner-featured">
-          {banner.featured.map(character => (
+          {banner.featured.map((character: any) => (
             <span className={`featured-chip ${character.wishlistPriority ? 'wished' : ''}`} key={character.gameCharacterId}>
               <Avatar name={character.name} imageUrl={character.imageUrl} size="xs" owned={character.owned} />
               <span className="featured-chip-main">
@@ -366,8 +383,14 @@ function BannerCard({ banner, isTarget, onSetTarget, onEdit, onDelete }) {
   );
 }
 
-function BannerEditor({ banner, gameChars, wishlistByGameId, onCancel, onSave }) {
-  const [form, setForm] = useState(() => ({
+function BannerEditor({ banner, gameChars, wishlistByGameId, onCancel, onSave }: {
+  banner: any;
+  gameChars: any[];
+  wishlistByGameId: Map<any, any>;
+  onCancel: () => void;
+  onSave: (data: any) => any;
+}) {
+  const [form, setForm] = useState<any>(() => ({
     name: banner?.name || '',
     banner_type: banner?.banner_type || 'character',
     start_date: banner?.start_date || '',
@@ -383,27 +406,27 @@ function BannerEditor({ banner, gameChars, wishlistByGameId, onCancel, onSave })
   const filteredChars = useMemo(() => {
     const term = query.trim().toLowerCase();
     if (!term) return gameChars;
-    return gameChars.filter(character => (
+    return gameChars.filter((character: any) => (
       `${character.name} ${character.rarity || ''} ${character.role || ''} ${character.element || ''}`
         .toLowerCase()
         .includes(term)
     ));
   }, [gameChars, query]);
 
-  function setField(key, value) {
-    setForm(prev => ({ ...prev, [key]: value }));
+  function setField(key: string, value: any) {
+    setForm((prev: any) => ({ ...prev, [key]: value }));
   }
 
-  function toggleFeatured(id) {
-    setForm(prev => ({
+  function toggleFeatured(id: any) {
+    setForm((prev: any) => ({
       ...prev,
       featured: prev.featured.includes(id)
-        ? prev.featured.filter(item => item !== id)
+        ? prev.featured.filter((item: any) => item !== id)
         : [...prev.featured, id],
     }));
   }
 
-  async function submit(event) {
+  async function submit(event: any) {
     event.preventDefault();
     if (!form.name.trim()) {
       setError('Nama banner wajib diisi.');
@@ -413,7 +436,7 @@ function BannerEditor({ banner, gameChars, wishlistByGameId, onCancel, onSave })
     setError('');
     try {
       await onSave({ ...form, name: form.name.trim() });
-    } catch (saveError) {
+    } catch (saveError: any) {
       setError(saveError.message);
     } finally {
       setSaving(false);
@@ -455,8 +478,8 @@ function BannerEditor({ banner, gameChars, wishlistByGameId, onCancel, onSave })
         </div>
         {form.featured.length > 0 && (
           <div className="tag-row">
-            {form.featured.map(id => {
-              const character = gameChars.find(item => item.id === id);
+            {form.featured.map((id: any) => {
+              const character = gameChars.find((item: any) => item.id === id);
               return character
                 ? <span className="chip tiny" key={id}><Avatar name={character.name} imageUrl={character.image_url} size="xs" /> {character.name}</span>
                 : null;
@@ -464,7 +487,7 @@ function BannerEditor({ banner, gameChars, wishlistByGameId, onCancel, onSave })
           </div>
         )}
         <div className="featured-list">
-          {filteredChars.map(character => {
+          {filteredChars.map((character: any) => {
             const wished = wishlistByGameId.get(character.id);
             return (
               <label className={`featured-option ${form.featured.includes(character.id) ? 'selected' : ''}`} key={character.id}>

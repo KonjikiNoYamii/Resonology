@@ -4,7 +4,7 @@ import { Avatar, EmptyState, GearImage, RarityBadge } from './ui';
 import { SLOTS, SLOT_LABEL } from '../lib/constants';
 import { affixSummary } from '../lib/affix';
 
-const SLOT_ICON = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
+const SLOT_ICON: Record<string, string> = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
 
 export default function RecommendationsView({
   ownedChars,
@@ -14,6 +14,14 @@ export default function RecommendationsView({
   onAssign,
   onOpenAddEq,
   onGoCharacters,
+}: {
+  ownedChars: any[];
+  recCharId: any;
+  onSelectChar: (id: any) => void;
+  recs: any;
+  onAssign: (eqId: any, charId: any) => any;
+  onOpenAddEq: (slot?: any, assignTo?: any) => void;
+  onGoCharacters: () => void;
 }) {
   return (
     <div className="page">
@@ -30,7 +38,7 @@ export default function RecommendationsView({
           aria-label="Pilih karakter"
         >
           <option value="">Pilih karakter…</option>
-          {ownedChars.map(c => (
+          {ownedChars.map((c: any) => (
             <option key={c.id} value={c.id}>
               {c.name} · Lv {c.level} · R{c.resonance} · A{c.awakening ?? 0} · BT{c.break_level}
             </option>
@@ -70,7 +78,7 @@ export default function RecommendationsView({
               </div>
               {(recs.character.tags || []).length > 0 && (
                 <div className="tag-row">
-                  {recs.character.tags.map(tag => <span key={tag} className="chip tiny">{tag}</span>)}
+                  {recs.character.tags.map((tag: any) => <span key={tag} className="chip tiny">{tag}</span>)}
                 </div>
               )}
               </div>
@@ -78,9 +86,9 @@ export default function RecommendationsView({
           </section>
 
           <div className="recs-grid">
-            {SLOTS.map(slot => {
+            {SLOTS.map((slot: string) => {
               const candidates = recs.slots[slot] || [];
-              const maxScore = Math.max(1, ...candidates.map(c => c.score));
+              const maxScore = Math.max(1, ...candidates.map((c: any) => c.score));
               return (
                 <section className="panel rec-slot" key={slot}>
                   <div className="panel-head">
@@ -102,7 +110,7 @@ export default function RecommendationsView({
                     </div>
                   ) : (
                     <div className="rec-list">
-                      {candidates.slice(0, 6).map((candidate, index) => {
+                      {candidates.slice(0, 6).map((candidate: any, index: number) => {
                         const assignedHere = candidate.assigned_owned_character_id === recs.character.ownedCharacterId;
                         return (
                           <article className={`rec-card ${assignedHere ? 'assigned' : ''} ${index === 0 ? 'best' : ''}`} key={candidate.ownedEquipmentId}>
@@ -130,7 +138,7 @@ export default function RecommendationsView({
 
                             {candidate.effect && <p className="eq-effect clamp-2">{candidate.effect}</p>}
                             <ul className="reasons">
-                              {candidate.reasons.slice(0, 4).map((reason, i) => <li key={i}>{reason}</li>)}
+                              {candidate.reasons.slice(0, 4).map((reason: any, i: number) => <li key={i}>{reason}</li>)}
                             </ul>
                             {candidate.conflict && <div className="warn tiny">Dipakai: {candidate.conflict}</div>}
                             <div className="rec-actions">

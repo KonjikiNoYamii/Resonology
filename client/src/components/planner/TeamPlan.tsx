@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Icon from '../Icon';
 import { Avatar, EmptyState, RarityBadge } from '../ui';
 
-const GRADE_COLOR = { S: 'var(--good)', A: '#7dd3fc', B: 'var(--accent)', C: 'var(--warn)', D: 'var(--bad)' };
+const GRADE_COLOR: Record<string, string> = { S: 'var(--good)', A: '#7dd3fc', B: 'var(--accent)', C: 'var(--warn)', D: 'var(--bad)' };
 const MAX_MEMBERS = 5;
 
-function signature(memberIds) {
-  return [...(memberIds || [])].map(Number).sort((a, b) => a - b).join('-');
+function signature(memberIds: any[]) {
+  return [...(memberIds || [])].map(Number).sort((a: number, b: number) => a - b).join('-');
 }
 
 export default function TeamPlan({
@@ -17,15 +17,23 @@ export default function TeamPlan({
   onDeleteTeam,
   onOpenBuild,
   onGoCharacters,
+}: {
+  teams: any[];
+  insights: any;
+  ownedChars: any[];
+  onSaveTeam: (id: any, data: any) => any;
+  onDeleteTeam: (id: any) => any;
+  onOpenBuild: (id: any) => void;
+  onGoCharacters: () => void;
 }) {
   const suggestions = insights?.teamSuggestions || [];
   const [busy, setBusy] = useState('');
   const savedSignatures = useMemo(
-    () => new Set(teams.map(team => signature(team.memberIds)).filter(Boolean)),
+    () => new Set(teams.map((team: any) => signature(team.memberIds)).filter(Boolean)),
     [teams],
   );
 
-  async function run(key, action) {
+  async function run(key: string, action: () => any) {
     if (busy) return;
     setBusy(key);
     try {
@@ -37,7 +45,7 @@ export default function TeamPlan({
     }
   }
 
-  function addTeam(memberIds = [], extra = {}) {
+  function addTeam(memberIds: any[] = [], extra: any = {}) {
     return run('create', () => onSaveTeam(null, { members: memberIds, ...extra }));
   }
 
@@ -79,14 +87,14 @@ export default function TeamPlan({
 
         {teams.length ? (
           <div className="squad-grid">
-            {teams.map((team, index) => (
+            {teams.map((team: any, index: number) => (
               <SavedTeamCard
                 key={team.id}
                 team={team}
                 index={index}
                 ownedChars={ownedChars}
                 busy={busy}
-                onUpdate={(data) => run(`team-${team.id}`, () => onSaveTeam(team.id, data))}
+                onUpdate={(data: any) => run(`team-${team.id}`, () => onSaveTeam(team.id, data))}
                 onDelete={() => onDeleteTeam(team.id)}
                 onOpenBuild={onOpenBuild}
               />
@@ -118,8 +126,8 @@ export default function TeamPlan({
         </div>
         {suggestions.length ? (
           <div className="suggestion-grid">
-            {suggestions.map((team, index) => {
-              const sig = signature(team.members.map(member => member.ownedCharacterId));
+            {suggestions.map((team: any, index: number) => {
+              const sig = signature(team.members.map((member: any) => member.ownedCharacterId));
               const saved = savedSignatures.has(sig);
               return (
                 <article className="suggestion-card" key={team.key || index}>
@@ -141,7 +149,7 @@ export default function TeamPlan({
                       type="button"
                       className={`btn sm ${saved ? 'ghost' : 'subtle'}`}
                       onClick={() => addTeam(
-                        team.members.map(member => member.ownedCharacterId),
+                        team.members.map((member: any) => member.ownedCharacterId),
                         { leaderOwnedCharacterId: team.leaderOwnedCharacterId },
                       )}
                       disabled={saved || !!busy}
@@ -150,7 +158,7 @@ export default function TeamPlan({
                     </button>
                   </div>
                   <div className="suggestion-members">
-                    {team.members.map(member => (
+                    {team.members.map((member: any) => (
                       <button
                         type="button"
                         className="team-member"
@@ -172,7 +180,7 @@ export default function TeamPlan({
                     ))}
                   </div>
                   <ul className="reasons compact">
-                    {team.reasons.slice(0, 3).map((reason, reasonIndex) => <li key={reasonIndex}>{reason}</li>)}
+                    {team.reasons.slice(0, 3).map((reason: any, reasonIndex: number) => <li key={reasonIndex}>{reason}</li>)}
                   </ul>
                 </article>
               );
@@ -186,10 +194,18 @@ export default function TeamPlan({
   );
 }
 
-function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOpenBuild }) {
+function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOpenBuild }: {
+  team: any;
+  index: number;
+  ownedChars: any[];
+  busy: string;
+  onUpdate: (data: any) => void;
+  onDelete: () => void;
+  onOpenBuild: (id: any) => void;
+}) {
   const [nameDraft, setNameDraft] = useState(team.name || '');
   const [renaming, setRenaming] = useState(false);
-  const available = ownedChars.filter(char => !(team.memberIds || []).includes(Number(char.id)));
+  const available = ownedChars.filter((char: any) => !(team.memberIds || []).includes(Number(char.id)));
   const filled = (team.memberIds || []).length;
   const leaderId = Number(team.leaderOwnedCharacterId) || null;
 
@@ -203,7 +219,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
     if (nextName !== (team.name || '')) onUpdate({ name: nextName });
   }
 
-  function updateMembers(memberIds) {
+  function updateMembers(memberIds: any[]) {
     onUpdate({ members: memberIds });
   }
 
@@ -222,8 +238,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
                 placeholder="Nama tim (opsional)"
                 onChange={event => setNameDraft(event.target.value)}
                 onBlur={commitName}
-                onKeyDown={event => {
-                  if (event.key === 'Enter') commitName();
+                onKeyDown={event => {                  if (event.key === 'Enter') commitName();
                   if (event.key === 'Escape') {
                     setNameDraft(team.name || '');
                     setRenaming(false);
@@ -267,7 +282,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
             style={{
               '--pct': `${Math.max(0, Math.min(100, team.score))}%`,
               '--ring': GRADE_COLOR[team.grade] || 'var(--accent)',
-            }}
+            } as React.CSSProperties}
             title={`Skor Tim ${index + 1}: ${Number(team.score).toFixed(1)}/100`}
           >
             <span>{Math.round(team.score)}</span>
@@ -308,7 +323,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
             disabled={!!busy}
             onChange={event => onUpdate({ leaderOwnedCharacterId: Number(event.target.value) || null })}
           >
-            {team.members.map(member => (
+            {team.members.map((member: any) => (
               <option key={member.ownedCharacterId} value={member.ownedCharacterId}>
                 {member.name} · {member.role}
               </option>
@@ -347,7 +362,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
                 type="button"
                 className="icon-btn"
                 title={`Keluarkan ${member.name}`}
-                onClick={() => updateMembers((team.memberIds || []).filter(id => Number(id) !== ownedId))}
+                onClick={() => updateMembers((team.memberIds || []).filter((id: any) => Number(id) !== ownedId))}
                 disabled={!!busy}
               >
                 <Icon name="x" size={13} />
@@ -371,7 +386,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
           <option value="">
             {available.length ? 'Tambah anggota…' : 'Semua roster sudah masuk tim ini'}
           </option>
-          {available.map(char => (
+          {available.map((char: any) => (
             <option key={char.id} value={char.id}>
               {char.name} · {char.role} · Lv {char.level}
             </option>
@@ -382,7 +397,7 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
       {filled > 0 && (
         <>
           <div className="squad-breakdown">
-            {team.breakdown.map(item => (
+            {team.breakdown.map((item: any) => (
               <div className="squad-breakdown-item" key={item.key}>
                 <span>{item.label}</span>
                 <strong>{item.value}<small>/{item.max}</small></strong>
@@ -397,14 +412,14 @@ function SavedTeamCard({ team, index, ownedChars, busy, onUpdate, onDelete, onOp
             {team.missingRoles.length === 0
               ? <span className="chip tiny good"><Icon name="check" size={11} /> Semua role terisi</span>
               : <span className="chip tiny warn">Kurang {team.missingRoles.join(', ')}</span>}
-            {team.sharedElements.map(element => <span className="chip tiny" key={element}>{element}</span>)}
+            {team.sharedElements.map((element: any) => <span className="chip tiny" key={element}>{element}</span>)}
             {team.affixTotal > 0 && <span className="chip tiny">{team.affixTotal} affix</span>}
           </div>
 
           <details className="squad-details">
             <summary>Rincian skor</summary>
             <ul className="reasons compact">
-              {team.reasons.map((reason, reasonIndex) => <li key={reasonIndex}>{reason}</li>)}
+              {team.reasons.map((reason: any, reasonIndex: number) => <li key={reasonIndex}>{reason}</li>)}
             </ul>
           </details>
         </>

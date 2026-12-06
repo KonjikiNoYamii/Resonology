@@ -13,10 +13,17 @@ export default function EquipmentView({
   onSave,
   onDelete,
   onOpenAdd,
+}: {
+  ownedEq: any[];
+  ownedChars: any[];
+  focusId: any;
+  onSave: (id: any, patch: any) => any;
+  onDelete: (id: any) => any;
+  onOpenAdd: (slot?: any) => void;
 }) {
   const [query, setQuery] = useState('');
   const [slot, setSlot] = useState('all');
-  const [highlight, setHighlight] = useState(null);
+  const [highlight, setHighlight] = useState<any>(null);
 
   useEffect(() => {
     if (!focusId) return;
@@ -35,7 +42,7 @@ export default function EquipmentView({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ownedEq.filter(item => {
+    return ownedEq.filter((item: any) => {
       if (slot !== 'all' && item.slot !== slot) return false;
       if (!q) return true;
       return `${item.name} ${item.effect || ''} ${item.affix || ''} ${item.assigned_character_name || ''}`
@@ -44,7 +51,7 @@ export default function EquipmentView({
     });
   }, [ownedEq, query, slot]);
 
-  const ownedCharsList = ownedChars.filter(c => c.owned);
+  const ownedCharsList = ownedChars.filter((c: any) => c.owned);
 
   return (
     <div className="page">
@@ -65,9 +72,9 @@ export default function EquipmentView({
           <button type="button" className={slot === 'all' ? 'active' : ''} onClick={() => setSlot('all')}>
             Semua <span className="count-badge">{ownedEq.length}</span>
           </button>
-          {SLOTS.map(s => (
+          {SLOTS.map((s: any) => (
             <button type="button" key={s} className={slot === s ? 'active' : ''} onClick={() => setSlot(s)}>
-              {SLOT_LABEL[s]} <span className="count-badge">{ownedEq.filter(e => e.slot === s).length}</span>
+              {SLOT_LABEL[s]} <span className="count-badge">{ownedEq.filter((e: any) => e.slot === s).length}</span>
             </button>
           ))}
         </div>
@@ -87,8 +94,8 @@ export default function EquipmentView({
         </EmptyState>
       ) : (
         <div className="equipment-sections">
-          {SLOTS.map(s => {
-            const items = filtered.filter(item => item.slot === s);
+          {SLOTS.map((s: string) => {
+            const items = filtered.filter((item: any) => item.slot === s);
             if (!items.length) return null;
             return (
               <section key={s} className="equipment-section">
@@ -103,7 +110,7 @@ export default function EquipmentView({
                   </button>
                 </div>
                 <div className="equipment-list">
-                  {items.map(item => (
+                  {items.map((item: any) => (
                     <EquipmentCard
                       key={item.id}
                       item={item}
@@ -124,7 +131,13 @@ export default function EquipmentView({
   );
 }
 
-function EquipmentCard({ item, ownedChars, highlighted, onSave, onDelete }) {
+function EquipmentCard({ item, ownedChars, highlighted, onSave, onDelete }: {
+  item: any;
+  ownedChars: any[];
+  highlighted: boolean;
+  onSave: (id: any, patch: any) => any;
+  onDelete: (id: any) => any;
+}) {
   const serverValue = {
     level: item.level ?? 1,
     break_level: item.break_level ?? 0,
@@ -132,9 +145,9 @@ function EquipmentCard({ item, ownedChars, highlighted, onSave, onDelete }) {
     assigned_owned_character_id: item.assigned_owned_character_id || null,
     notes: item.notes || '',
   };
-  const { draft, setDraft, status } = useDraft(serverValue, value => onSave(item.id, value));
+  const { draft, setDraft, status } = useDraft(serverValue, (value: any) => onSave(item.id, value));
   const count = affixCount(draft.affix);
-  const assignedName = ownedChars.find(c => c.id === draft.assigned_owned_character_id)?.name || '';
+  const assignedName = ownedChars.find((c: any) => c.id === draft.assigned_owned_character_id)?.name || '';
 
   return (
     <article id={`owned-eq-${item.id}`} className={`equipment-card ${highlighted ? 'highlight' : ''}`}>
@@ -170,33 +183,33 @@ function EquipmentCard({ item, ownedChars, highlighted, onSave, onDelete }) {
           value={draft.level}
           min={1}
           max={80}
-          onChange={v => setDraft(prev => ({ ...prev, level: v }))}
+          onChange={(v: any) => setDraft((prev: any) => ({ ...prev, level: v }))}
         />
         <NumberField
           label="Breakthrough"
           value={draft.break_level}
           min={0}
           max={10}
-          onChange={v => setDraft(prev => ({ ...prev, break_level: v }))}
+          onChange={(v: any) => setDraft((prev: any) => ({ ...prev, break_level: v }))}
         />
         <label className="select-field">
           <span className="field-label">Dipakai oleh</span>
           <select
             value={draft.assigned_owned_character_id || ''}
-            onChange={e => setDraft(prev => ({
+            onChange={e => setDraft((prev: any) => ({
               ...prev,
               assigned_owned_character_id: e.target.value ? Number(e.target.value) : null,
             }))}
           >
             <option value="">Belum dipakai</option>
-            {ownedChars.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+            {ownedChars.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </label>
         <label className="select-field wide">
           <span className="field-label">Catatan</span>
           <input
             value={draft.notes}
-            onChange={e => setDraft(prev => ({ ...prev, notes: e.target.value }))}
+            onChange={e => setDraft((prev: any) => ({ ...prev, notes: e.target.value }))}
             placeholder="Opsional…"
           />
         </label>
@@ -210,7 +223,7 @@ function EquipmentCard({ item, ownedChars, highlighted, onSave, onDelete }) {
         </summary>
         <AffixEditor
           value={draft.affix}
-          onChange={next => setDraft(prev => ({ ...prev, affix: next }))}
+          onChange={next => setDraft((prev: any) => ({ ...prev, affix: next }))}
           slot={item.slot}
           faction={item.faction}
           affixCount={item.affix_count}

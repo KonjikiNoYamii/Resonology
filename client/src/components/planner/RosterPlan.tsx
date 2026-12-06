@@ -9,9 +9,15 @@ export default function RosterPlan({
   onToggleWishlist,
   onOpenBuild,
   onOpenGacha,
+}: {
+  insights: any;
+  wishlistByGameId: Map<any, any>;
+  onToggleWishlist: (id: any) => any;
+  onOpenBuild: (id: any) => void;
+  onOpenGacha: () => void;
 }) {
   const coverage = insights.coverage;
-  const maxElement = Math.max(1, ...coverage.elements.map(item => item.count));
+  const maxElement = Math.max(1, ...coverage.elements.map((item: any) => item.count));
 
   return (
     <div className="roster-plan">
@@ -43,7 +49,7 @@ export default function RosterPlan({
             </div>
           </div>
           <div className="coverage-list">
-            {coverage.roles.map(role => {
+            {coverage.roles.map((role: any) => {
               const pct = Math.min(100, Math.round((role.count / role.target) * 100));
               const tone = role.gap === 0 ? 'full' : role.count === 0 ? 'low' : '';
               return (
@@ -70,7 +76,7 @@ export default function RosterPlan({
           </div>
           {coverage.elements.length ? (
             <div className="coverage-list">
-              {coverage.elements.map(item => (
+              {coverage.elements.map((item: any) => (
                 <div className="coverage-row" key={item.element}>
                   <div className="coverage-label">
                     <span>{item.element}</span>
@@ -85,7 +91,7 @@ export default function RosterPlan({
           ) : <p className="muted tiny">Belum ada data elemen.</p>}
           {coverage.factions.length > 0 && (
             <div className="tag-row faction-row">
-              {coverage.factions.map(item => (
+              {coverage.factions.map((item: any) => (
                 <span className="chip tiny" key={item.faction}>{item.faction} · {item.count}</span>
               ))}
             </div>
@@ -101,7 +107,7 @@ export default function RosterPlan({
           </div>
         </div>
         <div className="plan-card-grid">
-          {insights.buildNext.map(item => (
+          {insights.buildNext.map((item: any) => (
             <article className="plan-card" key={item.ownedCharacterId}>
               <div className="plan-card-head">
                 <Avatar name={item.name} imageUrl={item.imageUrl} size="sm" owned />
@@ -115,7 +121,7 @@ export default function RosterPlan({
                 <span className="plan-score">{Math.round(item.score)}</span>
               </div>
               <ul className="reasons compact">
-                {item.reasons.slice(0, 4).map((reason, index) => <li key={index}>{reason}</li>)}
+                {item.reasons.slice(0, 4).map((reason: any, index: number) => <li key={index}>{reason}</li>)}
               </ul>
               <button type="button" className="btn sm subtle" onClick={() => onOpenBuild(item.ownedCharacterId)}>
                 Buka build <Icon name="arrowRight" size={13} />
@@ -134,7 +140,7 @@ export default function RosterPlan({
           <button type="button" className="btn ghost sm" onClick={onOpenGacha}>Atur banner <Icon name="arrowRight" size={13} /></button>
         </div>
         <div className="pull-list">
-          {insights.pullNext.slice(0, 8).map(item => {
+          {insights.pullNext.slice(0, 8).map((item: any) => {
             const wished = wishlistByGameId.get(item.gameCharacterId);
             return (
               <article className="pull-row" key={item.gameCharacterId}>
@@ -149,7 +155,7 @@ export default function RosterPlan({
                   </div>
                   {item.faction && <span className="muted tiny">{item.faction}</span>}
                   <ul className="reasons compact">
-                    {item.reasons.slice(0, 3).map((reason, index) => <li key={index}>{reason}</li>)}
+                    {item.reasons.slice(0, 3).map((reason: any, index: number) => <li key={index}>{reason}</li>)}
                   </ul>
                 </div>
                 <div className="pull-row-side">

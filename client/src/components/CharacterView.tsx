@@ -6,7 +6,7 @@ import { affixCount, affixSummary } from '../lib/affix';
 import { wishlistPriorityLabel } from '../lib/planner';
 import { useDraft } from '../lib/useDraft';
 
-const SLOT_ICON = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
+const SLOT_ICON: Record<string, string> = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
 
 export default function CharacterView({
   gameChars,
@@ -22,22 +22,36 @@ export default function CharacterView({
   onUnequip,
   onOpenAddEq,
   onOpenEquipment,
+}: {
+  gameChars: any[];
+  ownedChars: any[];
+  ownedEq: any[];
+  wishlist?: any[];
+  selectedId: string;
+  onSelect: (id: any) => void;
+  onToggleOwned: (gc: any) => void;
+  onToggleWishlist: (id: any) => void;
+  onSaveChar: (id: any, patch: any) => any;
+  onEquip: (eqId: any, charId: any) => any;
+  onUnequip: (eqId: any) => any;
+  onOpenAddEq: (slot?: any, assignTo?: any) => void;
+  onOpenEquipment: (id: any) => void;
 }) {
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState(ownedChars.length ? 'owned' : 'all');
   const [role, setRole] = useState('all');
 
   const ownedByGameId = useMemo(
-    () => new Map(ownedChars.map(c => [c.game_character_id, c])),
+    () => new Map<any, any>(ownedChars.map(c => [c.game_character_id, c])),
     [ownedChars],
   );
   const wishlistByGameId = useMemo(
-    () => new Map(wishlist.map(item => [item.game_character_id, item])),
+    () => new Map<any, any>(wishlist.map(item => [item.game_character_id, item])),
     [wishlist],
   );
 
   const equippedByChar = useMemo(() => {
-    const map = new Map();
+    const map = new Map<any, number>();
     for (const item of ownedEq) {
       if (!item.owned || !item.assigned_owned_character_id) continue;
       map.set(item.assigned_owned_character_id, (map.get(item.assigned_owned_character_id) || 0) + 1);
@@ -46,21 +60,21 @@ export default function CharacterView({
   }, [ownedEq]);
 
   const roles = useMemo(
-    () => [...new Set(gameChars.map(c => c.role).filter(Boolean))].sort(),
+    () => [...new Set(gameChars.map((c: any) => c.role).filter(Boolean))].sort(),
     [gameChars],
   );
 
   useEffect(() => {
     if (!gameChars.length) return;
-    if (selectedId && gameChars.some(c => c.id === selectedId)) return;
-    const firstOwned = ownedChars.find(c => c.owned);
+    if (selectedId && gameChars.some((c: any) => c.id === selectedId)) return;
+    const firstOwned = ownedChars.find((c: any) => c.owned);
     onSelect(firstOwned?.game_character_id || gameChars[0].id);
   }, [gameChars, ownedChars, selectedId]);
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return gameChars
-      .filter(c => {
+      .filter((c: any) => {
         const own = ownedByGameId.get(c.id);
         if (mode === 'owned' && !own?.owned) return false;
         if (role !== 'all' && c.role !== role) return false;
@@ -69,7 +83,7 @@ export default function CharacterView({
           .toLowerCase()
           .includes(q);
       })
-      .sort((a, b) => {
+      .sort((a: any, b: any) => {
         const aOwned = ownedByGameId.get(a.id)?.owned ? 0 : 1;
         const bOwned = ownedByGameId.get(b.id)?.owned ? 0 : 1;
         if (aOwned !== bOwned) return aOwned - bOwned;
@@ -77,7 +91,7 @@ export default function CharacterView({
       });
   }, [gameChars, ownedByGameId, query, mode, role]);
 
-  const selected = gameChars.find(c => c.id === selectedId) || list[0] || null;
+  const selected = gameChars.find((c: any) => c.id === selectedId) || list[0] || null;
   const selectedOwned = selected ? ownedByGameId.get(selected.id) : null;
   const selectedWish = selected ? wishlistByGameId.get(selected.id) : null;
 
@@ -96,7 +110,7 @@ export default function CharacterView({
         <div className="roster-toolbar-filters">
           <div className="segmented small">
             <button type="button" className={mode === 'owned' ? 'active' : ''} onClick={() => setMode('owned')}>
-              Punya <span className="count-badge">{ownedChars.filter(c => c.owned).length}</span>
+              Punya <span className="count-badge">{ownedChars.filter((c: any) => c.owned).length}</span>
             </button>
             <button type="button" className={mode === 'all' ? 'active' : ''} onClick={() => setMode('all')}>
               Semua <span className="count-badge">{gameChars.length}</span>
@@ -105,7 +119,7 @@ export default function CharacterView({
           {roles.length > 0 && (
             <select value={role} onChange={e => setRole(e.target.value)} aria-label="Filter role">
               <option value="all">Semua role</option>
-              {roles.map(r => <option key={r} value={r}>{r}</option>)}
+              {roles.map((r: any) => <option key={r} value={r}>{r}</option>)}
             </select>
           )}
         </div>
@@ -114,7 +128,7 @@ export default function CharacterView({
       <div className="roster-layout">
         <aside className="roster-pane panel">
           <div className="roster-list">
-            {list.map(gc => {
+            {list.map((gc: any) => {
               const own = ownedByGameId.get(gc.id);
               const gear = equippedByChar.get(own?.id) || 0;
               const wished = wishlistByGameId.get(gc.id);
@@ -168,7 +182,7 @@ export default function CharacterView({
                   </div>
                   {(selected.tags || []).length > 0 && (
                     <div className="tag-row">
-                      {selected.tags.slice(0, 12).map(tag => <span key={tag} className="chip tiny">{tag}</span>)}
+                      {selected.tags.slice(0, 12).map((tag: any) => <span key={tag} className="chip tiny">{tag}</span>)}
                     </div>
                   )}
                 </div>
@@ -236,6 +250,15 @@ function CharacterEditor({
   onUnequip,
   onOpenAddEq,
   onOpenEquipment,
+}: {
+  gameCharacter: any;
+  ownedCharacter: any;
+  ownedEq: any[];
+  onSave: (id: any, value: any) => any;
+  onEquip: (eqId: any, charId: any) => any;
+  onUnequip: (eqId: any) => any;
+  onOpenAddEq: (slot?: any, assignTo?: any) => void;
+  onOpenEquipment: (id: any) => void;
 }) {
   const serverValue = {
     level: ownedCharacter.level ?? 1,
@@ -244,10 +267,10 @@ function CharacterEditor({
     break_level: ownedCharacter.break_level ?? 0,
     notes: ownedCharacter.notes || '',
   };
-  const { draft, setDraft, status } = useDraft(serverValue, value => onSave(gameCharacter.id, value));
+  const { draft, setDraft, status } = useDraft(serverValue, (value: any) => onSave(gameCharacter.id, value));
 
   const equippedBySlot = useMemo(() => {
-    const map = {};
+    const map: Record<string, any> = {};
     for (const item of ownedEq) {
       if (!item.owned) continue;
       if (item.assigned_owned_character_id !== ownedCharacter.id) continue;
@@ -257,11 +280,11 @@ function CharacterEditor({
   }, [ownedEq, ownedCharacter.id]);
 
   const optionsBySlot = useMemo(() => {
-    const map = {};
+    const map: Record<string, any[]> = {};
     for (const slot of SLOTS) {
       map[slot] = ownedEq
-        .filter(item => item.owned && item.slot === slot)
-        .sort((a, b) => {
+        .filter((item: any) => item.owned && item.slot === slot)
+        .sort((a: any, b: any) => {
           const aThis = a.assigned_owned_character_id === ownedCharacter.id ? 0 : 1;
           const bThis = b.assigned_owned_character_id === ownedCharacter.id ? 0 : 1;
           if (aThis !== bThis) return aThis - bThis;
@@ -290,7 +313,8 @@ function CharacterEditor({
             value={draft.level}
             min={1}
             max={80}
-            onChange={v => setDraft(prev => ({ ...prev, level: v }))}
+            hint="1–80"
+            onChange={(v: any) => setDraft((prev: any) => ({ ...prev, level: v }))}
           />
           <NumberField
             label="Breakthrough"
@@ -298,7 +322,7 @@ function CharacterEditor({
             value={draft.break_level}
             min={0}
             max={10}
-            onChange={v => setDraft(prev => ({ ...prev, break_level: v }))}
+            onChange={(v: any) => setDraft((prev: any) => ({ ...prev, break_level: v }))}
           />
         </div>
 
@@ -308,7 +332,7 @@ function CharacterEditor({
           hint="Progres stat karakter (mirip Trace di HSR)."
           data={gameCharacter.resonance_data}
           value={draft.resonance}
-          onChange={v => setDraft(prev => ({ ...prev, resonance: v }))}
+          onChange={(v: any) => setDraft((prev: any) => ({ ...prev, resonance: v }))}
         />
         <ProgressPicker
           label="Awakening"
@@ -316,7 +340,7 @@ function CharacterEditor({
           hint="Efek duplikat/dupe karakter."
           data={gameCharacter.awakening_data}
           value={draft.awakening}
-          onChange={v => setDraft(prev => ({ ...prev, awakening: v }))}
+          onChange={(v: any) => setDraft((prev: any) => ({ ...prev, awakening: v }))}
         />
 
         <p className="stat-help muted tiny">
@@ -335,7 +359,7 @@ function CharacterEditor({
           </button>
         </div>
         <div className="loadout-grid">
-          {SLOTS.map(slot => (
+          {SLOTS.map((slot: string) => (
             <SlotCard
               key={slot}
               slot={slot}
@@ -354,10 +378,17 @@ function CharacterEditor({
   );
 }
 
-function ProgressPicker({ label, tier, hint, data, value, onChange }) {
-  const items = Array.isArray(data) ? data.filter(item => item && item.level) : [];
+function ProgressPicker({ label, tier, hint, data, value, onChange }: {
+  label: string;
+  tier: string;
+  hint?: string;
+  data: any;
+  value: any;
+  onChange: (value: string) => void;
+}) {
+  const items = Array.isArray(data) ? data.filter((item: any) => item && item.level) : [];
   const current = Number(value) || 0;
-  const selected = items.find(item => item.level === current) || null;
+  const selected = items.find((item: any) => item.level === current) || null;
   const levels = items.length
     ? items
     : [1, 2, 3, 4, 5].map(level => ({ level, name: '', description: '' }));
@@ -385,7 +416,7 @@ function ProgressPicker({ label, tier, hint, data, value, onChange }) {
           <span className="progress-icon progress-icon-sm progress-icon-none">—</span>
           <span className="progress-rank-label">0</span>
         </button>
-        {levels.map(item => (
+        {levels.map((item: any) => (
           <button
             type="button"
             key={item.level}
@@ -429,7 +460,7 @@ function ProgressPicker({ label, tier, hint, data, value, onChange }) {
             <span className="count-badge">{items.length}</span>
           </summary>
           <div className="progress-all-list">
-            {items.map(item => (
+            {items.map((item: any) => (
               <button
                 type="button"
                 key={item.level}
@@ -458,7 +489,7 @@ function ProgressPicker({ label, tier, hint, data, value, onChange }) {
   );
 }
 
-function ProgressIcon({ item, tier, size = 'sm' }) {
+function ProgressIcon({ item, tier, size = 'sm' }: { item: any; tier: string; size?: string }) {
   const src = item?.imageUrl || '';
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
@@ -483,11 +514,20 @@ function SlotCard({
   onUnequip,
   onOpenAddEq,
   onOpenEquipment,
+}: {
+  slot: string;
+  item: any;
+  options: any[];
+  characterId: any;
+  onEquip: (eqId: any, charId: any) => any;
+  onUnequip: (eqId: any) => any;
+  onOpenAddEq: (slot?: any, assignTo?: any) => void;
+  onOpenEquipment: (id: any) => void;
 }) {
   const count = item ? affixCount(item.affix) : 0;
   const summary = item ? affixSummary(item.affix, 1) : '';
 
-  function handleChange(event) {
+  function handleChange(event: any) {
     const value = event.target.value;
     if (value === '__add') {
       onOpenAddEq(slot, characterId);
@@ -532,7 +572,7 @@ function SlotCard({
 
       <select className="slot-select" value={item?.id || ''} onChange={handleChange} aria-label={`Pilih ${SLOT_LABEL[slot]}`}>
         <option value="">{item ? '— Lepas gear —' : '— Pilih gear —'}</option>
-        {options.map(option => (
+        {options.map((option: any) => (
           <option key={option.id} value={option.id}>
             {option.name} · {option.rarity} · Lv {option.level}
             {option.assigned_owned_character_id && option.assigned_owned_character_id !== characterId

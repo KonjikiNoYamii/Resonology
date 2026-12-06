@@ -3,8 +3,16 @@ import Icon from './Icon';
 import { clampNum, initialOf, rarityKey } from '../lib/constants';
 import { statusLabel } from '../lib/useDraft';
 
-export function NumberField({ label, value, onChange, min = 0, max = 999, step = 1, hint }) {
-  function bump(delta) {
+export function NumberField({ label, value, onChange, min = 0, max = 999, step = 1, hint }: {
+  label: React.ReactNode;
+  value: any;
+  onChange: (value: string) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  hint?: React.ReactNode;
+}) {
+  function bump(delta: number) {
     onChange(String(clampNum(Number(value || 0) + delta, min, max)));
   }
   return (
@@ -26,7 +34,12 @@ export function NumberField({ label, value, onChange, min = 0, max = 999, step =
   );
 }
 
-export function SearchBox({ value, onChange, placeholder = 'Cari…', autoFocus = false }) {
+export function SearchBox({ value, onChange, placeholder = 'Cari…', autoFocus = false }: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  autoFocus?: boolean;
+}) {
   return (
     <label className="search-box">
       <Icon name="search" size={16} />
@@ -40,18 +53,24 @@ export function SearchBox({ value, onChange, placeholder = 'Cari…', autoFocus 
   );
 }
 
-export function StatusPill({ status }) {
+export function StatusPill({ status }: { status: string }) {
   const text = statusLabel(status);
   if (!text) return null;
   return <span className={`save-status ${status}`}>{text}</span>;
 }
 
-export function RarityBadge({ rarity }) {
+export function RarityBadge({ rarity }: { rarity?: string }) {
   if (!rarity) return null;
   return <span className={`rarity-badge ${rarityKey(rarity)}`}>{rarity}</span>;
 }
 
-export function Avatar({ name, imageUrl, image_url, size = 'md', owned = false }) {
+export function Avatar({ name, imageUrl, image_url, size = 'md', owned = false }: {
+  name?: string;
+  imageUrl?: string;
+  image_url?: string;
+  size?: string;
+  owned?: boolean;
+}) {
   const src = imageUrl || image_url || '';
   const [failed, setFailed] = useState(false);
 
@@ -72,9 +91,16 @@ export function Avatar({ name, imageUrl, image_url, size = 'md', owned = false }
   );
 }
 
-const GEAR_ICON = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
+const GEAR_ICON: Record<string, string> = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
 
-export function GearImage({ name, imageUrl, image_url, slot = '', size = 'md', className = '' }) {
+export function GearImage({ name, imageUrl, image_url, slot = '', size = 'md', className = '' }: {
+  name?: string;
+  imageUrl?: string;
+  image_url?: string;
+  slot?: string;
+  size?: string;
+  className?: string;
+}) {
   const src = imageUrl || image_url || '';
   const [failed, setFailed] = useState(false);
 
@@ -97,7 +123,12 @@ export function GearImage({ name, imageUrl, image_url, slot = '', size = 'md', c
   );
 }
 
-export function EmptyState({ icon = 'sparkles', title, children, action }) {
+export function EmptyState({ icon = 'sparkles', title, children, action }: {
+  icon?: string;
+  title: React.ReactNode;
+  children?: React.ReactNode;
+  action?: React.ReactNode;
+}) {
   return (
     <div className="empty-state">
       <span className="empty-icon"><Icon name={icon} size={26} /></span>
@@ -108,6 +139,6 @@ export function EmptyState({ icon = 'sparkles', title, children, action }) {
   );
 }
 
-export function Chip({ children, tone = '' }) {
+export function Chip({ children, tone = '' }: { children?: React.ReactNode; tone?: string }) {
   return <span className={`chip ${tone}`}>{children}</span>;
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
  * Keeps a local, editable copy of server data and saves it automatically
  * after the user stops typing. Safe against the refresh that follows a save.
  */
-export function useDraft(serverValue, save, { delay = 450 } = {}) {
+export function useDraft(serverValue: any, save: (value: any) => any, { delay = 450 }: { delay?: number } = {}) {
   const [draft, setDraft] = useState(serverValue);
   const [status, setStatus] = useState('idle');
   const lastServer = useRef(JSON.stringify(serverValue));
@@ -17,7 +17,7 @@ export function useDraft(serverValue, save, { delay = 450 } = {}) {
     if (incoming === lastServer.current) return;
     const previousServer = lastServer.current;
     lastServer.current = incoming;
-    setDraft(prev => (JSON.stringify(prev) === previousServer ? serverValue : prev));
+    setDraft((prev: any) => (JSON.stringify(prev) === previousServer ? serverValue : prev));
   }, [serverValue]);
 
   // Debounced autosave.
@@ -44,7 +44,7 @@ export function useDraft(serverValue, save, { delay = 450 } = {}) {
   return { draft, setDraft, status };
 }
 
-export function statusLabel(status) {
+export function statusLabel(status: string) {
   if (status === 'dirty') return 'Belum disimpan';
   if (status === 'saving') return 'Menyimpan…';
   if (status === 'saved') return 'Tersimpan';

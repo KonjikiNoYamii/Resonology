@@ -12,12 +12,21 @@ export default function EquipmentAddModal({
   assignToName = '',
   onClose,
   onAdd,
+}: {
+  open: boolean;
+  initialSlot?: string;
+  gameEq: any[];
+  ownedEq: any[];
+  assignTo?: any;
+  assignToName?: string;
+  onClose: () => void;
+  onAdd: (id: any, assignTo: any) => any;
 }) {
   const [query, setQuery] = useState('');
   const [slot, setSlot] = useState(initialSlot || 'all');
   const [rarity, setRarity] = useState('all');
-  const [busyId, setBusyId] = useState(null);
-  const [justAdded, setJustAdded] = useState([]);
+  const [busyId, setBusyId] = useState<any>(null);
+  const [justAdded, setJustAdded] = useState<any[]>([]);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -31,7 +40,7 @@ export default function EquipmentAddModal({
   }, [open, initialSlot]);
 
   const ownedCounts = useMemo(() => {
-    const map = new Map();
+    const map = new Map<any, number>();
     for (const item of ownedEq) {
       map.set(item.game_equipment_id, (map.get(item.game_equipment_id) || 0) + 1);
     }
@@ -41,13 +50,13 @@ export default function EquipmentAddModal({
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return gameEq
-      .filter(item => {
+      .filter((item: any) => {
         if (slot !== 'all' && item.slot !== slot) return false;
         if (rarity !== 'all' && item.rarity !== rarity) return false;
         if (!q) return true;
         return `${item.name} ${item.effect || ''} ${item.source || ''} ${item.rarity || ''}`.toLowerCase().includes(q);
       })
-      .sort((a, b) => {
+      .sort((a: any, b: any) => {
         const slotDiff = SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot);
         if (slotDiff) return slotDiff;
         const rarityDiff = (RARITY_ORDER[a.rarity] ?? 9) - (RARITY_ORDER[b.rarity] ?? 9);
@@ -58,7 +67,7 @@ export default function EquipmentAddModal({
 
   if (!open) return null;
 
-  async function add(item) {
+  async function add(item: any) {
     setBusyId(item.id);
     setError('');
     try {
@@ -68,7 +77,7 @@ export default function EquipmentAddModal({
         onClose();
         return;
       }
-    } catch (e) {
+    } catch (e: any) {
       setError(e.message);
     } finally {
       setBusyId(null);
@@ -94,7 +103,7 @@ export default function EquipmentAddModal({
           <SearchBox value={query} onChange={setQuery} placeholder="Cari nama equipment / efek…" autoFocus />
           <div className="segmented small">
             <button type="button" className={slot === 'all' ? 'active' : ''} onClick={() => setSlot('all')}>Semua</button>
-            {SLOTS.map(s => (
+            {SLOTS.map((s: any) => (
               <button type="button" key={s} className={slot === s ? 'active' : ''} onClick={() => setSlot(s)}>
                 {SLOT_LABEL[s]}
               </button>
@@ -102,16 +111,16 @@ export default function EquipmentAddModal({
           </div>
           <select value={rarity} onChange={e => setRarity(e.target.value)} aria-label="Filter rarity">
             <option value="all">Semua rarity</option>
-            {['UR', 'SSR', 'SR', 'R'].map(r => <option key={r} value={r}>{r}</option>)}
+            {['UR', 'SSR', 'SR', 'R'].map((r: any) => <option key={r} value={r}>{r}</option>)}
           </select>
         </div>
 
         {error && <div className="inline-error">{error}</div>}
 
         <div className="picker-results add-results">
-          {results.map(item => {
+          {results.map((item: any) => {
             const count = ownedCounts.get(item.id) || 0;
-            const addedNow = justAdded.filter(id => id === item.id).length;
+            const addedNow = justAdded.filter((id: any) => id === item.id).length;
             return (
               <div className="catalog-row" key={item.id}>
                 <GearImage name={item.name} imageUrl={item.image_url} slot={item.slot} size="sm" />

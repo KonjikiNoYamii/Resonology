@@ -5,7 +5,7 @@ import TeamPlan from './planner/TeamPlan';
 import RosterPlan from './planner/RosterPlan';
 import GachaPlan from './planner/GachaPlan';
 
-const TABS = [
+const TABS: { id: string; label: string; icon: string }[] = [
   { id: 'build', label: 'Build & Gear', icon: 'sliders' },
   { id: 'teams', label: 'Tim & Squad', icon: 'characters' },
   { id: 'roster', label: 'Roster & Pull', icon: 'characters' },
@@ -39,9 +39,36 @@ export default function PlannerView({
   onDeleteBanner,
   onRefresh,
   refreshing,
+}: {
+  tab: string;
+  onTab: (id: string) => void;
+  insights: any;
+  recs: any;
+  recCharId: any;
+  ownedChars: any[];
+  ownedEq: any[];
+  wishlist: any[];
+  banners: any[];
+  gachaProfile: any;
+  gameChars: any[];
+  teams: any[];
+  onSelectChar: (id: any) => void;
+  onAssign: (eqId: any, charId: any) => any;
+  onAddCatalogGear: (gearId: any, charId: any) => any;
+  onToggleWishlist: (id: any) => any;
+  onSaveWishlist: (id: any, priority: any) => any;
+  onSaveTeam: (id: any, data: any) => any;
+  onDeleteTeam: (id: any) => any;
+  onOpenBuild: (id: any) => void;
+  onGoCharacters: () => void;
+  onSaveProfile: (data: any) => any;
+  onSaveBanner: (id: any, data: any) => any;
+  onDeleteBanner: (id: any) => any;
+  onRefresh: () => any;
+  refreshing: boolean;
 }) {
   const wishlistByGameId = React.useMemo(
-    () => new Map(wishlist.map(item => [item.game_character_id, item])),
+    () => new Map<any, any>(wishlist.map((item: any) => [item.game_character_id, item])),
     [wishlist],
   );
 
@@ -61,7 +88,7 @@ export default function PlannerView({
       </div>
 
       <div className="planner-tabs segmented" role="tablist" aria-label="Bagian rencana">
-        {TABS.map(item => (
+        {TABS.map((item: any) => (
           <button
             type="button"
             role="tab"

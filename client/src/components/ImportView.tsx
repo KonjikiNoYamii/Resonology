@@ -2,10 +2,14 @@ import React, { useState } from 'react';
 import Icon from './Icon';
 import { SLOT_LABEL } from '../lib/constants';
 
-export default function ImportView({ onImport, onGoCharacters, onOpenAddEq }) {
+export default function ImportView({ onImport, onGoCharacters, onOpenAddEq }: {
+  onImport: (code: string) => any;
+  onGoCharacters: () => void;
+  onOpenAddEq: (slot?: any, assignTo?: any) => void;
+}) {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
-  const [report, setReport] = useState(null);
+  const [report, setReport] = useState<any>(null);
   const [error, setError] = useState('');
   const [pasteError, setPasteError] = useState('');
 
@@ -16,7 +20,7 @@ export default function ImportView({ onImport, onGoCharacters, onOpenAddEq }) {
     try {
       setReport(await onImport(code));
       setCode('');
-    } catch (e) {
+    } catch (e: any) {
       setError(e.message);
     } finally {
       setBusy(false);
@@ -125,7 +129,7 @@ export default function ImportView({ onImport, onGoCharacters, onOpenAddEq }) {
           )}
 
           <div className="team-list">
-            {report.teams.map(team => (
+            {report.teams.map((team: any) => (
               <article className="team-card" key={team.index}>
                 <div className="row between wrap">
                   <strong>Tim {team.index}</strong>
@@ -133,12 +137,12 @@ export default function ImportView({ onImport, onGoCharacters, onOpenAddEq }) {
                 </div>
                 <div className="team-chars">
                   {team.characters.length
-                    ? team.characters.map(c => <span key={c.gameId || c.id || c.name} className="chip tiny">{c.name}</span>)
+                    ? team.characters.map((c: any) => <span key={c.gameId || c.id || c.name} className="chip tiny">{c.name}</span>)
                     : <span className="muted small">Tidak ada karakter yang cocok.</span>}
                 </div>
                 {team.equipment.length > 0 && (
                   <ul className="team-equipment">
-                    {team.equipment.map((item, i) => (
+                    {team.equipment.map((item: any, i: number) => (
                       <li key={`${item.gameId}-${i}`}>
                         {item.name}
                         <span className="muted">
@@ -156,7 +160,7 @@ export default function ImportView({ onImport, onGoCharacters, onOpenAddEq }) {
 
           {(report.notes || []).length > 0 && (
             <ul className="reasons">
-              {report.notes.map((note, i) => <li key={i}>{note}</li>)}
+              {report.notes.map((note: any, i: number) => <li key={i}>{note}</li>)}
             </ul>
           )}
         </section>

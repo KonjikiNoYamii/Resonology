@@ -19,28 +19,28 @@ const NAV = [
 
 export default function App() {
   const [page, setPage] = useState('characters');
-  const [gameChars, setGameChars] = useState([]);
-  const [gameEq, setGameEq] = useState([]);
-  const [ownedChars, setOwnedChars] = useState([]);
-  const [ownedEq, setOwnedEq] = useState([]);
+  const [gameChars, setGameChars] = useState<any[]>([]);
+  const [gameEq, setGameEq] = useState<any[]>([]);
+  const [ownedChars, setOwnedChars] = useState<any[]>([]);
+  const [ownedEq, setOwnedEq] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
 
   const [selectedCharId, setSelectedCharId] = useState('');
   const [recCharId, setRecCharId] = useState('');
-  const [recs, setRecs] = useState(null);
-  const [focusEqId, setFocusEqId] = useState(null);
-  const [addModal, setAddModal] = useState(null);
+  const [recs, setRecs] = useState<any>(null);
+  const [focusEqId, setFocusEqId] = useState<any>(null);
+  const [addModal, setAddModal] = useState<any>(null);
 
   const [plannerTab, setPlannerTab] = useState('build');
-  const [wishlist, setWishlist] = useState([]);
-  const [banners, setBanners] = useState([]);
-  const [gachaProfile, setGachaProfile] = useState(null);
-  const [insights, setInsights] = useState(null);
-  const [teams, setTeams] = useState([]);
+  const [wishlist, setWishlist] = useState<any[]>([]);
+  const [banners, setBanners] = useState<any[]>([]);
+  const [gachaProfile, setGachaProfile] = useState<any>(null);
+  const [insights, setInsights] = useState<any>(null);
+  const [teams, setTeams] = useState<any[]>([]);
   const [plannerLoading, setPlannerLoading] = useState(false);
 
-  async function refresh({ quiet = false } = {}) {
+  async function refresh({ quiet = false }: { quiet?: boolean } = {}) {
     if (!quiet) setLoading(true);
     setErr('');
     try {
@@ -56,8 +56,8 @@ export default function App() {
       setOwnedChars(oc);
       setOwnedEq(oe);
       setWishlist(wl);
-      setRecCharId(prev => prev || (oc.find(c => c.owned)?.id ? String(oc.find(c => c.owned).id) : ''));
-    } catch (e) {
+      setRecCharId(prev => prev || (oc.find((c: any) => c.owned)?.id ? String(oc.find((c: any) => c.owned).id) : ''));
+    } catch (e: any) {
       setErr(e.message);
     } finally {
       if (!quiet) setLoading(false);
@@ -76,7 +76,7 @@ export default function App() {
   const importCharacterCount = ownedCharsList.length;
   const equippedCount = ownedEqList.filter(e => e.assigned_owned_character_id).length;
 
-  async function toggleOwnedChar(gc) {
+  async function toggleOwnedChar(gc: any) {
     const existing = ownedByGameId.get(gc.id);
     setErr('');
     try {
@@ -94,12 +94,12 @@ export default function App() {
         setSelectedCharId(gc.id);
       }
       await refresh({ quiet: true });
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     }
   }
 
-  async function saveOwnedChar(gameCharacterId, patch) {
+  async function saveOwnedChar(gameCharacterId: any, patch: any) {
     try {
       await api.saveOwnedCharacter(gameCharacterId, {
         ...patch,
@@ -110,13 +110,13 @@ export default function App() {
         notes: patch.notes || '',
       });
       await refresh({ quiet: true });
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
       throw e;
     }
   }
 
-  async function saveOwnedEq(id, patch) {
+  async function saveOwnedEq(id: any, patch: any) {
     const body = { ...patch };
     if (body.level !== undefined) body.level = toInt(body.level, 1);
     if (body.break_level !== undefined) body.break_level = toInt(body.break_level, 0);
@@ -128,31 +128,31 @@ export default function App() {
     try {
       await api.saveOwnedEquipment(id, body);
       await refresh({ quiet: true });
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
       throw e;
     }
   }
 
-  async function deleteOwnedEq(id) {
+  async function deleteOwnedEq(id: any) {
     if (!confirm('Hapus equipment ini dari inventory?')) return;
     try {
       await api.deleteOwnedEquipment(id);
       await refresh({ quiet: true });
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     }
   }
 
-  async function equip(ownedEqId, ownedCharId) {
+  async function equip(ownedEqId: any, ownedCharId: any) {
     await saveOwnedEq(ownedEqId, { assigned_owned_character_id: ownedCharId });
   }
 
-  async function unequip(ownedEqId) {
+  async function unequip(ownedEqId: any) {
     await saveOwnedEq(ownedEqId, { assigned_owned_character_id: null });
   }
 
-  async function addEquipment(gameEquipmentId, assignTo = null) {
+  async function addEquipment(gameEquipmentId: any, assignTo: any = null) {
     const created = await api.addOwnedEquipment({
       game_equipment_id: gameEquipmentId,
       owned: 1,
@@ -165,13 +165,13 @@ export default function App() {
     return created;
   }
 
-  async function importTeamCode(code) {
+  async function importTeamCode(code: string) {
     const result = await api.importTeamCode(code);
     await refresh({ quiet: true });
     return result;
   }
 
-  async function loadRecs(id) {
+  async function loadRecs(id: any) {
     setRecCharId(String(id || ''));
     if (!id) {
       setRecs(null);
@@ -179,12 +179,12 @@ export default function App() {
     }
     try {
       setRecs(await api.recommendations(id));
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     }
   }
 
-  async function loadPlanner({ quiet = false } = {}) {
+  async function loadPlanner({ quiet = false }: { quiet?: boolean } = {}) {
     if (!quiet) setPlannerLoading(true);
     setErr('');
     try {
@@ -200,7 +200,7 @@ export default function App() {
       setGachaProfile(profile);
       setInsights(result);
       setTeams(savedTeams);
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     } finally {
       if (!quiet) setPlannerLoading(false);
@@ -216,66 +216,66 @@ export default function App() {
     if (page === 'planner' && plannerTab === 'build' && recCharId) loadRecs(recCharId);
   }, [page, plannerTab, recCharId, ownedEq, ownedChars]);
 
-  async function toggleWishlist(gameCharacterId) {
+  async function toggleWishlist(gameCharacterId: any) {
     setErr('');
     try {
-      const existing = wishlist.find(item => item.game_character_id === gameCharacterId);
+      const existing = wishlist.find((item: any) => item.game_character_id === gameCharacterId);
       if (existing) await api.deleteWishlist(gameCharacterId);
       else await api.saveWishlist(gameCharacterId, { priority: 3 });
       await loadPlanner({ quiet: true });
       if (recCharId) await loadRecs(recCharId);
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     }
   }
 
-  async function saveWishlistPriority(gameCharacterId, priority) {
+  async function saveWishlistPriority(gameCharacterId: any, priority: any) {
     setErr('');
     try {
       await api.saveWishlist(gameCharacterId, { priority });
       await loadPlanner({ quiet: true });
       if (recCharId) await loadRecs(recCharId);
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     }
   }
 
-  async function savePlannerBanner(id, data) {
+  async function savePlannerBanner(id: any, data: any) {
     setErr('');
     try {
       if (id) await api.saveBanner(id, data);
       else await api.addBanner(data);
       await loadPlanner({ quiet: true });
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
       throw e;
     }
   }
 
-  async function deletePlannerBanner(id) {
+  async function deletePlannerBanner(id: any) {
     if (!confirm('Hapus banner ini dari rencana?')) return;
     setErr('');
     try {
       await api.deleteBanner(id);
       await loadPlanner({ quiet: true });
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     }
   }
 
-  async function saveGachaProfile(patch) {
+  async function saveGachaProfile(patch: any) {
     setErr('');
     try {
       const saved = await api.saveGachaProfile(patch);
       setGachaProfile(saved);
       await loadPlanner({ quiet: true });
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
       throw e;
     }
   }
 
-  async function saveSquad(id, data) {
+  async function saveSquad(id: any, data: any) {
     setErr('');
     try {
       const saved = id ? await api.saveTeam(id, data) : await api.addTeam(data);
@@ -286,41 +286,40 @@ export default function App() {
         return next.sort((a, b) => a.position - b.position || a.id - b.id);
       });
       return saved;
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
       throw e;
     }
   }
 
-  async function deleteSquad(id) {
+  async function deleteSquad(id: any) {
     if (!confirm('Hapus tim ini dari daftar?')) return;
     setErr('');
     try {
       await api.deleteTeam(id);
       setTeams(prev => prev.filter(team => team.id !== id));
-    } catch (e) {
+    } catch (e: any) {
       setErr(e.message);
     }
   }
 
-  function openBuild(ownedCharacterId) {
+  function openBuild(ownedCharacterId: any) {
     setRecCharId(String(ownedCharacterId));
     setPlannerTab('build');
     setPage('planner');
   }
 
-  function openAdd(slot = '', assignTo = null) {
+  function openAdd(slot: any = '', assignTo: any = null) {
     setAddModal({ slot, assignTo });
   }
 
-  function goEquipment(id) {
+  function goEquipment(id: any) {
     setFocusEqId(id);
     setPage('equipment');
   }
 
   const assignToName = addModal?.assignTo
-    ? ownedChars.find(c => c.id === addModal.assignTo)?.name || ''
-    : '';
+    ? ownedChars.find(c => c.id === addModal.assignTo)?.name || ''    : '';
 
   return (
     <div className="app-shell">
@@ -448,8 +447,8 @@ export default function App() {
               <CatalogView
                 gameChars={gameChars}
                 gameEq={gameEq}
-                onSaveChar={async data => { await api.saveGameCharacter(data); await refresh({ quiet: true }); }}
-                onSaveEq={async data => { await api.saveGameEquipment(data); await refresh({ quiet: true }); }}
+                onSaveChar={async (data: any) => { await api.saveGameCharacter(data); await refresh({ quiet: true }); }}
+                onSaveEq={async (data: any) => { await api.saveGameEquipment(data); await refresh({ quiet: true }); }}
               />
             )}
           </>

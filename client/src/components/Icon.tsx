@@ -1,6 +1,6 @@
 import React from 'react';
 
-const PATHS = {
+const PATHS: Record<string, React.ReactElement> = {
   characters: (
     <>
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -110,7 +110,7 @@ const PATHS = {
   ),
 };
 
-export default function Icon({ name, size = 18, className = '' }) {
+export default function Icon({ name, size = 18, className = '' }: { name: string; size?: number; className?: string }) {
   return (
     <svg
       className={className}

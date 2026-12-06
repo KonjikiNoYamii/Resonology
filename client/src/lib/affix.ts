@@ -10,13 +10,13 @@ export function hasAffixValue(text = '') {
   return VALUE_RE.test(text);
 }
 
-function countDecimals(value) {
+function countDecimals(value: any) {
   const text = String(value);
   const dot = text.indexOf('.');
   return dot < 0 ? 0 : text.length - dot - 1;
 }
 
-function gcd(a, b) {
+function gcd(a: number, b: number) {
   let x = Math.abs(Math.round(a));
   let y = Math.abs(Math.round(b));
   while (y) [x, y] = [y, x % y];
@@ -29,7 +29,7 @@ function gcd(a, b) {
  * divisor of both endpoints gives the intended step instead of inventing
  * every number in between.
  */
-export function affixRolls(entry = {}) {
+export function affixRolls(entry: any = {}) {
   const minText = String(entry.min ?? '').trim();
   const maxText = String(entry.max ?? '').trim();
   const min = Number.parseFloat(minText);
@@ -56,7 +56,7 @@ export function affixRolls(entry = {}) {
     stepInt = Math.max(1, Math.round(niceStep * scale));
   }
 
-  const values = [];
+  const values: number[] = [];
   for (let value = lowInt; value <= highInt; value += stepInt) {
     values.push(Number((value / scale).toFixed(decimals)));
   }
@@ -66,16 +66,16 @@ export function affixRolls(entry = {}) {
   return { values, unit };
 }
 
-export function defaultAffixCount(slot) {
+export function defaultAffixCount(slot: string) {
   return slot === 'accessory' ? 6 : 4;
 }
 
-export function subAffixCount(slot, affixCount) {
+export function subAffixCount(slot: string, affixCount: any) {
   const total = Number(affixCount) || defaultAffixCount(slot);
   return Math.max(0, total - 1);
 }
 
-export function sameFaction(left, right) {
+export function sameFaction(left: any, right: any) {
   const a = normalizedFaction(left);
   const b = normalizedFaction(right);
   if (!a || !b) return false;
@@ -84,9 +84,9 @@ export function sameFaction(left, right) {
   return a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a));
 }
 
-export function buildAffixPools(slot, faction) {
+export function buildAffixPools(slot: string, faction: any) {
   const eligible = AFFIXES.filter(affix => !slot || (affix.slots || []).includes(slot));
-  const seen = new Set();
+  const seen = new Set<string>();
   const unique = eligible.filter(affix => {
     const key = `${affix.faction}|${affix.slots.join(',')}|${affix.text}`;
     if (seen.has(key)) return false;
@@ -96,7 +96,7 @@ export function buildAffixPools(slot, faction) {
   const general = unique
     .filter(affix => affix.faction === 'General')
     .sort((a, b) => a.text.localeCompare(b.text));
-  const factionGroups = [];
+  const factionGroups: { label: string; options: any[] }[] = [];
   if (faction) {
     const matching = unique
       .filter(affix => affix.faction !== 'General' && sameFaction(affix.faction, faction))
@@ -115,23 +115,23 @@ export function buildAffixPools(slot, faction) {
 }
 
 
-export function formatAffixText(text = '', value = '') {
+export function formatAffixText(text = '', value: any = '') {
   if (!value && value !== 0) return text;
   return text.replace(/(^|[^A-Za-z])x(?![A-Za-z])/g, (_, before) => `${before}${value}`);
 }
 
 /** Convert an affix min/max like `10%` into the bare number used by `x`. */
-export function affixValueText(value, fallback = 'x') {
+export function affixValueText(value: any, fallback = 'x') {
   const numeric = Number.parseFloat(String(value ?? ''));
   return Number.isFinite(numeric) ? String(numeric) : fallback;
 }
 
 /** Trailing unit such as `%` from a roll value like `10%`. */
-function trailingUnit(value) {
+function trailingUnit(value: any) {
   return (String(value ?? '').match(/[^\d.\-\s]+$/) || [''])[0];
 }
 
-function escapeRegExp(value) {
+function escapeRegExp(value: any) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
@@ -140,7 +140,7 @@ function escapeRegExp(value) {
  * carries the unit (`x%`), the unit is removed from the range to avoid
  * producing values like `5%–10%%`.
  */
-export function affixRangeValue(entry = {}, text = '') {
+export function affixRangeValue(entry: any = {}, text = '') {
   const rawMin = String(entry.min ?? '').trim();
   const rawMax = String(entry.max ?? '').trim();
   if (!rawMin && !rawMax) return '';
@@ -161,7 +161,7 @@ export function affixRangeValue(entry = {}, text = '') {
   return Number.isFinite(min) && Number.isFinite(max) && min === max ? lowText : `${lowText}–${highText}`;
 }
 
-export function parseAffix(raw) {
+export function parseAffix(raw: any) {
   if (!raw) return { entries: [], legacy: '' };
   try {
     const parsed = JSON.parse(raw);
@@ -175,11 +175,11 @@ export function parseAffix(raw) {
   return { entries: [], legacy: String(raw) };
 }
 
-export function serializeAffix(entries) {
+export function serializeAffix(entries: any[]) {
   return entries.length ? JSON.stringify(entries) : '';
 }
 
-export function makeAffixEntry(affix) {
+export function makeAffixEntry(affix: any) {
   return {
     id: affix.id,
     text: affix.text,
@@ -191,7 +191,7 @@ export function makeAffixEntry(affix) {
   };
 }
 
-export function affixSummary(raw, limit = 2) {
+export function affixSummary(raw: any, limit = 2) {
   const { entries, legacy } = parseAffix(raw);
   if (entries.length) {
     const parts = entries.map(e => formatAffixText(e.text, e.value || '?'));
@@ -200,18 +200,18 @@ export function affixSummary(raw, limit = 2) {
   return legacy;
 }
 
-export function affixCount(raw) {
+export function affixCount(raw: any) {
   return parseAffix(raw).entries.length || (parseAffix(raw).legacy ? 1 : 0);
 }
 
-const ROLE_KEYWORDS = {
+const ROLE_KEYWORDS: Record<string, string[]> = {
   Offense: ['damage', 'atk', 'attack', 'crit', 'penetrate', 'explosive', 'break', 'ultimate', 'skill', 'kill', 'offense'],
   Defense: ['damage reduction', 'def', 'defense', 'shield', 'guard', 'block', 'survive', 'invincible', 'max hp', 'hp'],
   Healing: ['heal', 'healing', 'restore', 'recovery', 'max hp', 'all allies'],
   Support: ['draw', 'cost', 'buff', 'debuff', 'all allies', 'duration', 'skill', 'control', 'stun', 'freeze', 'cost'],
 };
 
-const ELEMENT_KEYWORDS = {
+const ELEMENT_KEYWORDS: Record<string, string[]> = {
   fire: ['fire', 'burn', 'ignite', 'blaze', 'wildfire', 'inferno', 'pyro'],
   frost: ['frost', 'ice', 'freeze', 'chill', 'frozen', 'snow'],
   electro: ['electro', 'lightning', 'thunder', 'electrify'],
@@ -220,11 +220,11 @@ const ELEMENT_KEYWORDS = {
   physical: ['physical', 'slash', 'pierce', 'blunt', 'penetrate'],
 };
 
-function normalizedFaction(value) {
+function normalizedFaction(value: any) {
   return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-function factionMatches(left, right) {
+function factionMatches(left: any, right: any) {
   const a = normalizedFaction(left);
   const b = normalizedFaction(right);
   if (!a || !b) return false;
@@ -233,7 +233,7 @@ function factionMatches(left, right) {
   return a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a));
 }
 
-function splitElements(value) {
+function splitElements(value: any) {
   return String(value || '')
     .split(/[,;/]+/)
     .map(item => item.trim().toLowerCase())
@@ -244,11 +244,11 @@ function splitElements(value) {
  * Suggests affixes for a slot using only catalog data plus the character's
  * role, elements, tags, and faction. Returns the strongest matches first.
  */
-export function suggestAffixes(character = {}, slot, limit = 2) {
+export function suggestAffixes(character: any = {}, slot: string, limit = 2) {
   const role = character.role || '';
   const elements = splitElements(character.element);
   const tags = (Array.isArray(character.tags) ? character.tags : [])
-    .map(tag => String(tag || '').toLowerCase())
+    .map((tag: any) => String(tag || '').toLowerCase())
     .filter(Boolean);
   const faction = character.faction || '';
   const roleWords = ROLE_KEYWORDS[role] || [];
@@ -258,7 +258,7 @@ export function suggestAffixes(character = {}, slot, limit = 2) {
     .map(affix => {
       const text = String(affix.text || '').toLowerCase();
       let score = 0;
-      const reasons = [];
+      const reasons: string[] = [];
 
       if (affix.faction === 'General') {
         score += 2;
@@ -275,7 +275,7 @@ export function suggestAffixes(character = {}, slot, limit = 2) {
         reasons.push(`Cocok role ${role}`);
       }
 
-      const elementHits = [];
+      const elementHits: string[] = [];
       for (const element of elements) {
         const words = ELEMENT_KEYWORDS[element] || [element];
         if (words.some(word => text.includes(word))) elementHits.push(element);
@@ -285,7 +285,7 @@ export function suggestAffixes(character = {}, slot, limit = 2) {
         reasons.push(`Elemen ${elementHits.join(', ')}`);
       }
 
-      const tagHits = [...new Set(tags.filter(tag => tag.length >= 3 && text.includes(tag)))];
+      const tagHits = [...new Set(tags.filter((tag: string) => tag.length >= 3 && text.includes(tag)))];
       if (tagHits.length) {
         score += Math.min(9, tagHits.length * 3);
         reasons.push(`Mekanik ${tagHits.slice(0, 3).join(', ')}`);

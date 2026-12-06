@@ -5,8 +5,8 @@ import { SLOTS, SLOT_LABEL } from '../../lib/constants';
 import { affixValueText, formatAffixText, suggestAffixes } from '../../lib/affix';
 import { relativeScore, wishlistPriorityLabel } from '../../lib/planner';
 
-const SLOT_ICON = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
-const GRADE_COLOR = { S: 'var(--good)', A: '#7dd3fc', B: 'var(--accent)', C: 'var(--warn)', D: 'var(--bad)' };
+const SLOT_ICON: Record<string, string> = { weapon: 'sword', armor: 'shield', accessory: 'gem' };
+const GRADE_COLOR: Record<string, string> = { S: 'var(--good)', A: '#7dd3fc', B: 'var(--accent)', C: 'var(--warn)', D: 'var(--bad)' };
 
 export default function BuildPlan({
   recs,
@@ -20,12 +20,24 @@ export default function BuildPlan({
   onToggleWishlist,
   onGoCharacters,
   onOpenTeams,
+}: {
+  recs: any;
+  recCharId: any;
+  ownedChars: any[];
+  ownedEq: any[];
+  wishlistByGameId: Map<any, any>;
+  onSelectChar: (id: any) => void;
+  onAssign: (eqId: any, charId: any) => any;
+  onAddCatalogGear: (gearId: any, charId: any) => any;
+  onToggleWishlist: (id: any) => any;
+  onGoCharacters: () => void;
+  onOpenTeams: () => void;
 }) {
   const characterId = Number(recCharId) || null;
   const ready = !!recs && Number(recs.character?.ownedCharacterId) === characterId;
 
   const ownedBySlot = useMemo(() => {
-    const counts = { weapon: 0, armor: 0, accessory: 0 };
+    const counts: Record<string, number> = { weapon: 0, armor: 0, accessory: 0 };
     for (const item of ownedEq || []) {
       if (item.owned && counts[item.slot] !== undefined) counts[item.slot] += 1;
     }
@@ -59,7 +71,7 @@ export default function BuildPlan({
             aria-label="Pilih karakter untuk rekomendasi build"
           >
             <option value="">Pilih karakter…</option>
-            {ownedChars.map(character => (
+            {ownedChars.map((character: any) => (
               <option key={character.id} value={character.id}>
                 {character.name} · {character.rarity} · {character.role} · Lv {character.level}
               </option>
@@ -79,7 +91,7 @@ export default function BuildPlan({
                 style={{
                   '--pct': `${Math.max(0, Math.min(100, recs.readiness.score))}%`,
                   '--ring': GRADE_COLOR[recs.readiness.grade] || 'var(--accent)',
-                }}
+                } as React.CSSProperties}
                 title={`Skor karakter ${recs.readiness.score}/100`}
               >
                 <span>{Math.round(recs.readiness.score)}</span>
@@ -102,7 +114,7 @@ export default function BuildPlan({
                 </div>
                 {recs.readiness.missingSlots.length > 0 && (
                   <p className="muted tiny missing-slots">
-                    Slot kosong: {recs.readiness.missingSlots.map(slot => SLOT_LABEL[slot]).join(', ')}
+                    Slot kosong: {recs.readiness.missingSlots.map((slot: any) => SLOT_LABEL[slot]).join(', ')}
                   </p>
                 )}
                 <button type="button" className="btn sm ghost readiness-team-link" onClick={onOpenTeams}>
@@ -127,7 +139,7 @@ export default function BuildPlan({
           </div>
 
           <div className="plan-slots">
-            {SLOTS.map(slot => {
+            {SLOTS.map((slot: string) => {
               const candidates = recs.slots[slot] || [];
               const topScore = candidates[0]?.score || 1;
               return (
@@ -141,7 +153,7 @@ export default function BuildPlan({
                   </div>
 
                   <div className="plan-list">
-                    {candidates.slice(0, 5).map(candidate => (
+                    {candidates.slice(0, 5).map((candidate: any) => (
                       <PlanGearCard
                         key={`${slot}-${candidate.gameEquipmentId}`}
                         candidate={candidate}
@@ -168,7 +180,7 @@ export default function BuildPlan({
               </div>
             </div>
             <div className="teammate-grid">
-              {recs.teammates.map(mate => {
+              {recs.teammates.map((mate: any) => {
                 const wished = wishlistByGameId.get(mate.gameCharacterId);
                 return (
                   <article className="teammate-card" key={mate.gameCharacterId}>
@@ -184,7 +196,7 @@ export default function BuildPlan({
                       <span className="plan-score">{Math.round(mate.score)}</span>
                     </div>
                     <ul className="reasons compact">
-                      {mate.reasons.slice(0, 3).map((reason, index) => <li key={index}>{reason}</li>)}
+                      {mate.reasons.slice(0, 3).map((reason: any, index: number) => <li key={index}>{reason}</li>)}
                     </ul>
                     <div className="teammate-actions">
                       {mate.owned ? (
@@ -211,7 +223,13 @@ export default function BuildPlan({
   );
 }
 
-function PlanGearCard({ candidate, topScore, characterId, onAssign, onAddCatalogGear }) {
+function PlanGearCard({ candidate, topScore, characterId, onAssign, onAddCatalogGear }: {
+  candidate: any;
+  topScore: number;
+  characterId: any;
+  onAssign: (eqId: any, charId: any) => any;
+  onAddCatalogGear: (gearId: any, charId: any) => any;
+}) {
   const equippedHere = candidate.assignedOwnedCharacterId === characterId;
   const width = relativeScore(candidate.score, topScore);
   return (
@@ -236,7 +254,7 @@ function PlanGearCard({ candidate, topScore, characterId, onAssign, onAddCatalog
       <div className="score-track"><span style={{ width: `${width}%` }} /></div>
       {candidate.conflict && <p className="muted tiny conflict-note">Dipakai {candidate.conflict}</p>}
       <ul className="reasons compact">
-        {candidate.reasons.slice(0, 3).map((reason, index) => <li key={index}>{reason}</li>)}
+        {candidate.reasons.slice(0, 3).map((reason: any, index: number) => <li key={index}>{reason}</li>)}
       </ul>
       {!candidate.owned && candidate.source && <p className="muted tiny source-note">Sumber: {candidate.source}</p>}
       <div className="plan-gear-actions">
@@ -256,7 +274,7 @@ function PlanGearCard({ candidate, topScore, characterId, onAssign, onAddCatalog
   );
 }
 
-function AffixTargets({ character, slot }) {
+function AffixTargets({ character, slot }: { character: any; slot: string }) {
   const targets = useMemo(
     () => suggestAffixes({
       role: character.role,
@@ -270,13 +288,13 @@ function AffixTargets({ character, slot }) {
   return (
     <div className="target-affix">
       <span className="field-label">Target affix</span>
-      {targets.length ? targets.map((affix, index) => (
+      {targets.length ? targets.map((affix: any, index: number) => (
         <div className="target-affix-row" key={`${affix.id}-${index}`}>
           <span className="target-affix-text">{formatAffixText(affix.text, affixValueText(affix.max))}</span>
           <span className="target-affix-meta">
             <span className="chip tiny">{affix.faction}</span>
             <span>{affix.min}–{affix.max}</span>
-            {affix.reasons.slice(0, 2).map((reason, reasonIndex) => (
+            {affix.reasons.slice(0, 2).map((reason: any, reasonIndex: number) => (
               <span key={reasonIndex}>{reason}</span>
             ))}
           </span>

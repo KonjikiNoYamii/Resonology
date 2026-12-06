@@ -10,24 +10,29 @@ import { createPortal } from 'react-dom';
 import Icon from './Icon';
 import { affixRangeValue, affixValueText, formatAffixText } from '../lib/affix';
 
-function affixLabel(affix) {
+function affixLabel(affix: any) {
   return formatAffixText(affix.text, affixRangeValue(affix, affix.text) || affixValueText(affix.max));
 }
 
-function selectedLabel(entry) {
+function selectedLabel(entry: any) {
   if (!entry) return '';
   return formatAffixText(entry.text, entry.value || affixRangeValue(entry, entry.text) || 'x');
 }
 
-export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pilih sub-affix' }) {
+export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pilih sub-affix' }: {
+  value: any;
+  pools: any[];
+  onSelect: (affix: any) => void;
+  placeholder?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
-  const [pos, setPos] = useState(null);
-  const triggerRef = useRef(null);
-  const popoverRef = useRef(null);
-  const searchRef = useRef(null);
-  const listRef = useRef(null);
+  const [pos, setPos] = useState<any>(null);
+  const triggerRef = useRef<any>(null);
+  const popoverRef = useRef<any>(null);
+  const searchRef = useRef<any>(null);
+  const listRef = useRef<any>(null);
   const focusSearchRef = useRef(false);
   const listId = React.useId();
 
@@ -35,18 +40,18 @@ export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pil
     const q = query.trim().toLowerCase();
     let index = 0;
     const filtered = pools
-      .map(group => ({
+      .map((group: any) => ({
         label: group.label,
         options: group.options
-          .filter(affix => (
+          .filter((affix: any) => (
             !q
             || affixLabel(affix).toLowerCase().includes(q)
             || String(affix.faction || '').toLowerCase().includes(q)
           ))
-          .map(affix => ({ affix, index: index++ })),
+          .map((affix: any) => ({ affix, index: index++ })),
       }))
-      .filter(group => group.options.length);
-    return { groups: filtered, flat: filtered.flatMap(group => group.options.map(option => option.affix)) };
+      .filter((group: any) => group.options.length);
+    return { groups: filtered, flat: filtered.flatMap((group: any) => group.options.map((option: any) => option.affix)) };
   }, [pools, query]);
 
   const close = useCallback((refocus = false) => {
@@ -87,8 +92,8 @@ export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pil
 
   useEffect(() => {
     if (!open) return undefined;
-    const onScroll = event => {
-      const target = event.target;
+    const onScroll = (event: Event) => {
+      const target: any = event.target;
       if (target instanceof Node && popoverRef.current?.contains(target)) return;
       updatePosition();
     };
@@ -109,7 +114,7 @@ export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pil
 
   useEffect(() => {
     if (!open) return undefined;
-    const onPointerDown = event => {
+    const onPointerDown = (event: any) => {
       if (triggerRef.current?.contains(event.target)) return;
       if (popoverRef.current?.contains(event.target)) return;
       close();
@@ -124,7 +129,7 @@ export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pil
     node?.scrollIntoView({ block: 'nearest' });
   }, [active, open, groups]);
 
-  function handleTriggerKeyDown(event) {
+  function handleTriggerKeyDown(event: any) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       if (open) close(true);
@@ -135,7 +140,7 @@ export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pil
     }
   }
 
-  function handlePopoverKeyDown(event) {
+  function handlePopoverKeyDown(event: any) {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActive(current => Math.min(flat.length - 1, current + 1));
@@ -162,7 +167,7 @@ export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pil
     }
   }
 
-  function choose(affix) {
+  function choose(affix: any) {
     onSelect(affix);
     close(true);
   }
@@ -233,13 +238,13 @@ export default function AffixPicker({ value, pools, onSelect, placeholder = 'Pil
             {!groups.length && (
               <p className="affix-popover-empty">Tidak ada affix yang cocok.</p>
             )}
-            {groups.map(group => (
+            {groups.map((group: any) => (
               <div className="affix-group" key={group.label} role="group" aria-label={group.label}>
                 <div className="affix-group-head">
                   <span>{group.label}</span>
                   <span className="count-badge">{group.options.length}</span>
                 </div>
-                {group.options.map(({ affix, index }) => {
+                {group.options.map(({ affix, index }: any) => {
                   const selected = value?.id === affix.id;
                   return (
                     <button
