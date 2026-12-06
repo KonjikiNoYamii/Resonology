@@ -1,0 +1,11 @@
+# Pastikan GitHub Linguist mengklasifikasikan sumber dengan benar.
+*.ts linguist-language=TypeScript
+*.tsx linguist-language=TypeScript
+*.js linguist-language=JavaScript
+*.jsx linguist-language=JavaScript
+*.css linguist-language=CSS
+*.html linguist-language=HTML
+
+# File generated tidak dihitung sebagai bahasa utama repo.
+package-lock.json linguist-generated=true
+client/dist/** linguist-generated=true
